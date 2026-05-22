@@ -9,12 +9,40 @@
 
 			<class name="com.focus.testcases.URLBrowserTest" />
 			<!-- <class name="com.focus.testcases.LoginPageTest" /> -->
-			<!-- <class name="com.focus.testcases.RestoreCompanyTest" /> -->
+			<!-- <class name="com.focuss.testcases.RestoreCompanyTest" /> -->
+			
+			<!-- <class name="com.focus.testcases.ItemQueryPageReortsChangeCodeTest" /> -->
+			
+			<!--  <class name="com.focus.testcases.ItemQueryPageReortChangeCodeTest" />-->
+			<!-- <class name="com.focus.testcases.UnitConverstionTestPage" /> -->
+						
+			<class name="com.focus.testcases.BatchNegativeTestingOptionsTest" /> 
+			<!-- <class name="com.focus.testcases.ItemQueryPageReortsChangeCodeTest" /> -->          			
+			<!-- <class name="com.focus.testcases.ItemQueryPageReortsChangeCodeTest" /> -->      
+			<!-- <class name="com.focus.testcases.BatchNegativeTestingOptionsTest" /> -->
+			
+			<!-- <class name="com.focus.testcases.DesignWorkFlowOptionsTest"/> 
+			<class name="com.focus.testcases.BatchNegativeTestingOptionsTest" /> --> 
+			
+			<!-- <class name="com.focus.testcases.DonotRestrictTagOptionPageTest" /> 		
+			<class name="com.focus.testcases.LinksReportsPageTest" /> 
+			<class name="com.focus.testcases.UnitConverstionTestPage" /> --> 
+			<!-- <class name="com.focus.testcases.ItemQueryPageReortsChangeCodeTest" /> -->
 			
 			
-			<class name="com.focus.testcases.ItemQueryPageTest" />
-			<class name="com.focus.testcases.BatchNegativeTestingOptionsTest" />
-			<class name="com.focus.testcases.DesignWorkFlowOptionsTest" />
+						
+			
+											
+			<!-- <class name="com.focus.testcases.DesignWorkFlowOptionsTest"/> -->	
+			
+			
+			<!-- <class name="com.focus.testcases.TransactionAuthorizationDefinitionOptionsTest"/> -->
+			<!-- <class name="com.focus.testcases.LinksReportsPageTest" /> -->	
+			
+			
+			<!-- Maintain Quantity by Warehouse and Value Overall -->
+			<!-- <class name="com.focus.testcases.MaintainQuantityByWarehouseTest" /> -->
+
 
 		</classes>
 	</test> <!-- Test -->

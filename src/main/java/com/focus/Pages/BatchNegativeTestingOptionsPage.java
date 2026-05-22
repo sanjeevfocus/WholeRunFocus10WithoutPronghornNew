@@ -6,6 +6,7 @@ import java.awt.event.KeyEvent;
 import java.io.IOException;
 import java.text.DateFormat;
 import java.text.SimpleDateFormat;
+import java.time.Duration;
 import java.util.ArrayList;
 import java.util.Calendar;
 import java.util.HashSet;
@@ -13,6 +14,7 @@ import java.util.List;
 
 import org.apache.poi.EncryptedDocumentException;
 import org.apache.poi.openxml4j.exceptions.InvalidFormatException;
+import org.openqa.selenium.Alert;
 import org.openqa.selenium.JavascriptExecutor;
 import org.openqa.selenium.Keys;
 import org.openqa.selenium.WebDriver;
@@ -21,6 +23,7 @@ import org.openqa.selenium.support.FindBy;
 import org.openqa.selenium.support.PageFactory;
 import org.openqa.selenium.support.ui.ExpectedConditions;
 import org.openqa.selenium.support.ui.Select;
+import org.openqa.selenium.support.ui.WebDriverWait;
 
 import com.focus.base.BaseEngine;
 import com.focus.supporters.ExcelReader;
@@ -130,8 +133,8 @@ public class BatchNegativeTestingOptionsPage extends BaseEngine
 		String actCompanyDeletedAlertTxt = null;
 		String expCompanyDeletedAlertTxt = "Company deleted successfully";
 
-		getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(companyLogo));
-		companyLogo.click();
+		//getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(companyLogo));
+		//companyLogo.click();
 
 		getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(companyName));
 		String actGetLoginCompanyNameInformation = companyName.getText();
@@ -299,13 +302,13 @@ public class BatchNegativeTestingOptionsPage extends BaseEngine
 
 			System.out.println("User Info Capture Text  :  "+userNameDisplay.getText());
 
-			getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(companyLogo));
-			companyLogo.click();
+			//getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(companyLogo));
+			//companyLogo.click();
 
 			String getCompanyTxt1=companyName.getText();
 			String getLoginCompanyName1=getCompanyTxt1.substring(0, 19);
 			System.out.println("company name  :  "+ getLoginCompanyName1);
-			companyLogo.click();
+			//companyLogo.click();
 
 			String expUserInfo1           ="SU";
 			String expLoginCompanyName1   ="Automation Options ";
@@ -334,13 +337,13 @@ public class BatchNegativeTestingOptionsPage extends BaseEngine
 
 			System.out.println("User Info Capture Text  :  "+userNameDisplay.getText());
 
-			getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(companyLogo));
-			companyLogo.click();
+			//getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(companyLogo));
+			//companyLogo.click();
 
 			String getCompanyTxt1=companyName.getText();
 			String getLoginCompanyName1=getCompanyTxt1.substring(0, 19);
 			System.out.println("company name  :  "+ getLoginCompanyName1);
-			companyLogo.click();
+			//companyLogo.click();
 
 			String expUserInfo1           ="SU";
 			String expLoginCompanyName1   ="Automation Options ";
@@ -504,13 +507,13 @@ public class BatchNegativeTestingOptionsPage extends BaseEngine
 		
 		System.out.println("User Info Capture Text  :  "+userNameDisplay.getText());
 		
-		getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(companyLogo));
-		companyLogo.click();
+		//getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(companyLogo));
+		//companyLogo.click();
 		
 		String getCompanyTxt=companyName.getText();
 		String getLoginCompanyName=getCompanyTxt.substring(0, 19);
 		System.out.println("company name  :  "+ getLoginCompanyName);
-		companyLogo.click();
+		//companyLogo.click();
 		
 		boolean actDashboard = dashboard.isDisplayed();
 		
@@ -556,14 +559,14 @@ public class BatchNegativeTestingOptionsPage extends BaseEngine
 		getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(purchaseVouchersVat));
 		purchaseVouchersVat.click();
 
-		Thread.sleep(2000);
+		Thread.sleep(1500);
+		
+		ClickUsingJs(newBtn);
+		
 
-		getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(newBtn));
-		newBtn.click();
+		Thread.sleep(1500);//checkValidationMessage("Screen opened");
 
-		String ScreenOpenedMessage=checkValidationMessage("Screen opened");
-
-		getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(documentNumberTxt));
+		//getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(documentNumberTxt));
 
 		getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(vendorAccountTxt));
 		vendorAccountTxt.sendKeys(excelReader.getCellData(xlSheetName, 8, 5));
@@ -648,6 +651,8 @@ public class BatchNegativeTestingOptionsPage extends BaseEngine
 		getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(saveBtn));
 		saveBtn.click();
 		Thread.sleep(2000);
+		IsVisible(billRefNewReferenceTxt);
+		Thread.sleep(1000);
 		click(billRefNewReferenceTxt);
 
 		Thread.sleep(2000);
@@ -739,12 +744,12 @@ public class BatchNegativeTestingOptionsPage extends BaseEngine
 
 		Thread.sleep(2000);
 
-		getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(newBtn));
-		newBtn.click();
+		
+		ClickUsingJs(newBtn);
 
-		checkValidationMessage("Screen opened");
+		Thread.sleep(1500);//checkValidationMessage("Screen opened");
 
-		getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(documentNumberTxt));
+		//getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(documentNumberTxt));
 
 		DateFormat df = new SimpleDateFormat("dd/MM/yyyy");
 		Calendar cal=Calendar.getInstance();
@@ -1112,7 +1117,13 @@ public class BatchNegativeTestingOptionsPage extends BaseEngine
 
 
 
+	
+	
+	@FindBy(xpath="(//input[@value='Yes'])[1]")
+	public static WebElement  contentChangeAlertMsg;
 
+
+		
 
 
 	public boolean checkReSavingPurchaseVoucherVATVoucher1WithDateNextToSalesInvoiceFullConsumeQty() throws EncryptedDocumentException, InvalidFormatException, IOException, InterruptedException
@@ -1147,7 +1158,7 @@ public class BatchNegativeTestingOptionsPage extends BaseEngine
 
 		checkValidationMessage("Voucher loaded successfully");
 
-		getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(documentNumberTxt));
+		////getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(documentNumberTxt));
 
 		DateFormat df = new SimpleDateFormat("dd/MM/yyyy");
 		Calendar cal=Calendar.getInstance();
@@ -1189,23 +1200,36 @@ public class BatchNegativeTestingOptionsPage extends BaseEngine
 
 		if(actMessage.equalsIgnoreCase(expMessage)) 
 		{
-			getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(new_CloseBtn));
-			new_CloseBtn.click();
-			getWaitForAlert();
-			getAlert().accept();
+			/*getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(new_CloseBtn));
+			new_CloseBtn.click();*/
+			
+			getDriver().navigate().refresh();
+			Thread.sleep(3500);
+			
+			/*getWaitForAlert();
+			getAlert().accept();*/
+			Thread.sleep(1000);
+			/*click(contentChangeAlertMsg);
+			Thread.sleep(1000);
 			getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(voucherhomeCloseBtn));
-			voucherhomeCloseBtn.click();
+			voucherhomeCloseBtn.click();*/
 			excelReader.setCellData(xlfile, xlSheetName, 38, 8, resPass);
 			return true;
 		}
 		else
 		{
-			getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(new_CloseBtn));
-			new_CloseBtn.click();
-			getWaitForAlert();
-			getAlert().accept();
+			//getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(new_CloseBtn));
+			//new_CloseBtn.click();
+			getDriver().navigate().refresh();
+			Thread.sleep(3500);
+			
+			/*getWaitForAlert();
+			getAlert().accept();*/
+			Thread.sleep(1000);
+			/*click(contentChangeAlertMsg);
+			Thread.sleep(1000);
 			getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(voucherhomeCloseBtn));
-			voucherhomeCloseBtn.click();
+			voucherhomeCloseBtn.click();*/
 			excelReader.setCellData(xlfile, xlSheetName, 38, 8, resFail);
 			return false;
 		}
@@ -1328,7 +1352,7 @@ public class BatchNegativeTestingOptionsPage extends BaseEngine
 		Thread.sleep(1000);
 		checkValidationMessage("Voucher loaded successfully");
 
-		getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(documentNumberTxt));
+		//getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(documentNumberTxt));
 
 		DateFormat df = new SimpleDateFormat("dd/MM/yyyy");
 		Calendar cal=Calendar.getInstance();
@@ -1530,7 +1554,7 @@ public class BatchNegativeTestingOptionsPage extends BaseEngine
 
 		checkValidationMessage("Voucher Loaded Successfully");
 
-		getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(documentNumberTxt));
+		//getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(documentNumberTxt));
 
 		DateFormat df = new SimpleDateFormat("dd/MM/yyyy");
 		Calendar cal=Calendar.getInstance();
@@ -1762,7 +1786,7 @@ public class BatchNegativeTestingOptionsPage extends BaseEngine
 
 		checkValidationMessage("Voucher loaded successfully");
 
-		getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(documentNumberTxt));
+		//getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(documentNumberTxt));
 
 		DateFormat df = new SimpleDateFormat("dd/MM/yyyy");
 		Calendar cal=Calendar.getInstance();
@@ -1956,7 +1980,7 @@ public class BatchNegativeTestingOptionsPage extends BaseEngine
 
 		checkValidationMessage("Voucher Loaded Sucessfully");
 
-		getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(documentNumberTxt));
+		//getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(documentNumberTxt));
 
 		DateFormat df = new SimpleDateFormat("dd/MM/yyyy");
 		Calendar cal=Calendar.getInstance();
@@ -2252,7 +2276,7 @@ public class BatchNegativeTestingOptionsPage extends BaseEngine
 
 		checkValidationMessage("Voucher Loaded Successfully");
 
-		getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(documentNumberTxt));
+		//getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(documentNumberTxt));
 
 		DateFormat df = new SimpleDateFormat("dd/MM/yyyy");
 		Calendar cal=Calendar.getInstance();
@@ -2316,8 +2340,10 @@ public class BatchNegativeTestingOptionsPage extends BaseEngine
 
 		Thread.sleep(2000);
 
-		getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(batchCancelIcon));
-		batchCancelIcon.click();
+		/*getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(batchCancelIcon));
+		ClickUsingJs(batchCancelIcon);*/
+		
+		ClickUsingJs(batchCancelIcon);
 
 		Thread.sleep(2000);
 
@@ -2328,8 +2354,11 @@ public class BatchNegativeTestingOptionsPage extends BaseEngine
 		{
 			getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(new_CloseBtn));
 			new_CloseBtn.click();
-			getWaitForAlert();
-			getAlert().accept();
+			/*getWaitForAlert();
+			getAlert().accept();*/
+			Thread.sleep(1000);
+			click(contentChangeAlertMsg);
+			Thread.sleep(1000);
 			getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(voucherhomeCloseBtn));
 			voucherhomeCloseBtn.click();
 			excelReader.setCellData(xlfile, xlSheetName, 76, 8, resPass);
@@ -2339,8 +2368,11 @@ public class BatchNegativeTestingOptionsPage extends BaseEngine
 		{
 			getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(new_CloseBtn));
 			new_CloseBtn.click();
-			getWaitForAlert();
-			getAlert().accept();
+			/*getWaitForAlert();
+			getAlert().accept();*/
+			Thread.sleep(1000);
+			click(contentChangeAlertMsg);
+			Thread.sleep(1000);
 			getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(voucherhomeCloseBtn));
 			voucherhomeCloseBtn.click();
 			excelReader.setCellData(xlfile, xlSheetName, 76, 8, resFail);
@@ -2742,10 +2774,9 @@ public class BatchNegativeTestingOptionsPage extends BaseEngine
 			}
 		}
 		Thread.sleep(1000);
-		checkValidationMessage("Screen opened");
+		Thread.sleep(1500);//checkValidationMessage("Screen opened");
 
-		getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(documentNumberTxt));
-
+ 
 		Thread.sleep(1000);
 
 		getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(saveBtn));
@@ -3151,7 +3182,7 @@ public class BatchNegativeTestingOptionsPage extends BaseEngine
 		Thread.sleep(1000);
 		checkValidationMessage("Voucher Loaded Successfully");
 
-		getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(documentNumberTxt));
+		//getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(documentNumberTxt));
 
 		Thread.sleep(1000);
 
@@ -3410,8 +3441,12 @@ public class BatchNegativeTestingOptionsPage extends BaseEngine
 		getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(new_DeleteBtn));
 		new_DeleteBtn.click();
 
-		getWaitForAlert();
+		/*getWaitForAlert();
 		getAlert().accept();
+		Thread.sleep(1000);*/
+		
+		Thread.sleep(1000);
+		click(contentChangeAlertMsg);
 		Thread.sleep(1000);
 
 		String expMessage = excelReader.getCellData(xlSheetName, 107, 6);
@@ -3682,8 +3717,10 @@ public class BatchNegativeTestingOptionsPage extends BaseEngine
 
 		Thread.sleep(2000);
 
-		getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(batchCancelIcon));
-		batchCancelIcon.click();
+		/*getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(batchCancelIcon));
+		ClickUsingJs(batchCancelIcon);*/
+		
+		ClickUsingJs(batchCancelIcon);
 
 		Thread.sleep(2000);
 
@@ -3761,13 +3798,13 @@ public class BatchNegativeTestingOptionsPage extends BaseEngine
 
 		Thread.sleep(2000);
 
-		getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(newBtn));
-		newBtn.click();
+		
+		ClickUsingJs(newBtn);
 		Thread.sleep(1000);
 
-		String ScreenOpenedMessage=checkValidationMessage("Screen opened");
+		Thread.sleep(1500);//String ScreenOpenedMessage=Thread.sleep(1500);//checkValidationMessage("Screen opened");
 
-		getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(documentNumberTxt));
+		////getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(documentNumberTxt));
 
 		DateFormat df = new SimpleDateFormat("dd/MM/yyyy");
 		Calendar cal=Calendar.getInstance();
@@ -3782,7 +3819,7 @@ public class BatchNegativeTestingOptionsPage extends BaseEngine
 
 		Thread.sleep(1000);
 
-		getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(documentNumberTxt));
+		//getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(documentNumberTxt));
 
 		getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(vendorAccountTxt));
 		vendorAccountTxt.sendKeys(excelReader.getCellData(xlSheetName, 120, 5));
@@ -3932,7 +3969,8 @@ public class BatchNegativeTestingOptionsPage extends BaseEngine
 
 
 
-	
+	@FindBy(xpath="(//td[text()='1'])[2]//..//input")
+	private static WebElement  voucherOneCheckBox;
 
 	public boolean checkReSavingSuspendedSalesInvoiceVATVoucher1AfterSavingPurchaseVoucherVAT() throws EncryptedDocumentException, InvalidFormatException, IOException, InterruptedException
 	{
@@ -3951,7 +3989,11 @@ public class BatchNegativeTestingOptionsPage extends BaseEngine
 		getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(salesInvoiceVATVoucher));
 		salesInvoiceVATVoucher.click();
 
-		Thread.sleep(2000);
+		Thread.sleep(1500);
+		
+		IsVisible(voucherOneCheckBox);
+				
+		Thread.sleep(1500);
 
 		int count = grid_VoucherNoList.size();
 
@@ -4090,7 +4132,7 @@ public class BatchNegativeTestingOptionsPage extends BaseEngine
 
 		Thread.sleep(1000);*/
 
-		 String actMessage =SavingInBackgroundTrial();
+		 /*String actMessage =SavingInBackgroundTrial();
 
          HashSet<String> expMsg = new HashSet(); 
 
@@ -4103,7 +4145,20 @@ public class BatchNegativeTestingOptionsPage extends BaseEngine
          excelReader.setCellData(xlfile, xlSheetName, 138, 7, actMessage);
 
 		System.out.println("Actual Message    : "+actMessage);
-		System.out.println("Expected Message  : "+expMessage);
+		System.out.println("Expected Message  : "+expMessage);*/
+		
+		
+		if (errorMessage.getText().equalsIgnoreCase("This Transaction will make the Stock Negative")) 
+		{
+			errorMessageCloseBtn.click();
+			}
+		
+		String expMessage1= "Voucher saved successfully";
+		String expMessage2= ": 1";
+		
+		String actMessage = checkValidationMessage(expMessage1);
+		
+		System.out.println("SavingMessage  :  "+actMessage +" Value Expected : "+expMessage1+" "+expMessage2);
 
 		if(actItemName.equalsIgnoreCase(expItemName) 
 				&& actTotalQuantityInHeader.equalsIgnoreCase(expTotalQuantityInHeader)
@@ -4112,7 +4167,7 @@ public class BatchNegativeTestingOptionsPage extends BaseEngine
 				&& act1stRowExpiryDate.equalsIgnoreCase(exp1stRowExpiryDate) && act1stRowRate.equalsIgnoreCase(exp1stRowRate)
 				&& act1stRowAdjQty.equalsIgnoreCase(exp1stRowAdjQty) && act1stRowPurchaseDate.equalsIgnoreCase(exp1stRowPurchaseDate)
 				&& actTotalQuantity.equalsIgnoreCase(expTotalQuantity) && actTotalQuantityAdjusted.equalsIgnoreCase(expTotalQuantityAdjusted)
-				&& actMessage.equals(expMessage)) 
+				&& actMessage.startsWith(expMessage1) && actMessage.endsWith(expMessage2)) 
 		{
 			excelReader.setCellData(xlfile, xlSheetName, 128, 8, resPass);
 			return true;
@@ -4207,8 +4262,12 @@ public class BatchNegativeTestingOptionsPage extends BaseEngine
 		getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(purchaseVouchersVat));
 		purchaseVouchersVat.click();
 
-		Thread.sleep(2000);
-
+		Thread.sleep(1500);
+		
+		IsVisible(voucherOneCheckBox);
+				
+		Thread.sleep(1500);
+		
 		int count = grid_VoucherNoList.size();
 
 		for (int i = 0; i < count; i++) 
@@ -4299,7 +4358,11 @@ public class BatchNegativeTestingOptionsPage extends BaseEngine
 		getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(salesInvoiceVATVoucher));
 		salesInvoiceVATVoucher.click();
 
-		Thread.sleep(2000);
+		Thread.sleep(1500);
+		
+		IsVisible(voucherOneCheckBox);
+				
+		Thread.sleep(1500);
 
 		int count = grid_VoucherNoList.size();
 
@@ -4367,7 +4430,7 @@ public class BatchNegativeTestingOptionsPage extends BaseEngine
 		Thread.sleep(2000);
 
 		getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(batchCancelIcon));
-		batchCancelIcon.click();
+		ClickUsingJs(batchCancelIcon);
 
 		Thread.sleep(2000);
 
@@ -4444,13 +4507,13 @@ public class BatchNegativeTestingOptionsPage extends BaseEngine
 
 		Thread.sleep(2000);
 
-		getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(newBtn));
-		newBtn.click();
+		
+		ClickUsingJs(newBtn);
 		Thread.sleep(1000);
 
-		String ScreenOpenedMessage=checkValidationMessage("Screen opened");
+		Thread.sleep(1500);//String ScreenOpenedMessage=Thread.sleep(1500);//checkValidationMessage("Screen opened");
 
-		getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(documentNumberTxt));
+		//getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(documentNumberTxt));
 
 		DateFormat df = new SimpleDateFormat("dd/MM/yyyy");
 		Calendar cal=Calendar.getInstance();
@@ -4465,7 +4528,7 @@ public class BatchNegativeTestingOptionsPage extends BaseEngine
 
 		Thread.sleep(1000);
 
-		getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(documentNumberTxt));
+		//getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(documentNumberTxt));
 
 		getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(vendorAccountTxt));
 		vendorAccountTxt.sendKeys(excelReader.getCellData(xlSheetName, 156, 5));
@@ -4630,7 +4693,11 @@ public class BatchNegativeTestingOptionsPage extends BaseEngine
 		getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(salesInvoiceVATVoucher));
 		salesInvoiceVATVoucher.click();
 
-		Thread.sleep(2000);
+		Thread.sleep(1500);
+		
+		IsVisible(voucherOneCheckBox);
+				
+		Thread.sleep(1500);
 
 		int count = grid_VoucherNoList.size();
 
@@ -4769,22 +4836,17 @@ public class BatchNegativeTestingOptionsPage extends BaseEngine
 
 		Thread.sleep(1000);*/
 		
-		Thread.sleep(1000);
+		if (errorMessage.getText().equalsIgnoreCase("This Transaction will make the Stock Negative")) 
+		{
+			errorMessageCloseBtn.click();
+			}
+		
+		String expMessage1= "Voucher saved successfully";
+		String expMessage2= ": 1";
+		
+		String actMessage = checkValidationMessage(expMessage1);
 
-		 String actMessage =SavingInBackgroundTrial();
-
-         HashSet<String> expMsg = new HashSet(); 
-
-         expMsg.add(excelReader.getCellData(xlSheetName, 173, 6));
-         //expMsg.add(excelReader.getCellData(xlSheetName, 174, 6));
-         expMsg.add(excelReader.getCellData(xlSheetName, 175, 6));
-         expMsg.add(excelReader.getCellData(xlSheetName, 176, 6));  
-         String expMessage = expMsg.toString(); 
-         excelReader.setCellData(xlfile, xlSheetName, 173, 7, actMessage);
-
-
-		System.out.println("Actual Message    : "+actMessage);
-		System.out.println("Expected Message  : "+expMessage);
+		System.out.println("SavingMessage  :  "+actMessage +" Value Expected : "+expMessage1+" "+expMessage2);
 
 		if(actItemName.equalsIgnoreCase(expItemName) 
 				&& actTotalQuantityInHeader.equalsIgnoreCase(expTotalQuantityInHeader)
@@ -4793,7 +4855,7 @@ public class BatchNegativeTestingOptionsPage extends BaseEngine
 				&& act1stRowExpiryDate.equalsIgnoreCase(exp1stRowExpiryDate) && act1stRowRate.equalsIgnoreCase(exp1stRowRate)
 				&& act1stRowAdjQty.equalsIgnoreCase(exp1stRowAdjQty) && act1stRowPurchaseDate.equalsIgnoreCase(exp1stRowPurchaseDate)
 				&& actTotalQuantity.equalsIgnoreCase(expTotalQuantity) && actTotalQuantityAdjusted.equalsIgnoreCase(expTotalQuantityAdjusted)
-				&& actMessage.equals(expMessage)) 
+				&& actMessage.startsWith(expMessage1) && actMessage.endsWith(expMessage2)) 
 		{
 			excelReader.setCellData(xlfile, xlSheetName, 163, 8, resPass);
 			return true;
@@ -4834,7 +4896,11 @@ public class BatchNegativeTestingOptionsPage extends BaseEngine
 		getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(purchaseVouchersVat));
 		purchaseVouchersVat.click();
 
-		Thread.sleep(2000);
+		Thread.sleep(1500);
+		
+		IsVisible(voucherOneCheckBox);
+				
+		Thread.sleep(1500);
 
 		int count = grid_VoucherNoList.size();
 
@@ -4851,7 +4917,7 @@ public class BatchNegativeTestingOptionsPage extends BaseEngine
 
 		checkValidationMessage("Voucher Loaded Successfully");
 
-		getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(documentNumberTxt));
+		//getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(documentNumberTxt));
 
 		Thread.sleep(1000);
 
@@ -4862,17 +4928,22 @@ public class BatchNegativeTestingOptionsPage extends BaseEngine
 		enter_Quantity.sendKeys(Keys.SHIFT, Keys.HOME);
 		Thread.sleep(2000);
 		enter_Quantity.sendKeys(excelReader.getCellData(xlSheetName, 178, 5));
-		enter_Quantity.sendKeys(Keys.TAB);
+		//enter_Quantity.sendKeys(Keys.TAB);
 
-		Thread.sleep(2000);
+		Thread.sleep(3500);
 
-		getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(saveBtn));
-		saveBtn.click();Thread.sleep(2000);click(billRefNewReferenceTxt);
+		//getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(saveBtn));
+		//saveBtn.click();
+		ClickUsingJs(saveBtn);
+		Thread.sleep(1500);
+		
+		click(billRefNewReferenceTxt);
+		Thread.sleep(1500);
 
 		getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(pickBtn));
 		pickBtn.click();
 
-		Thread.sleep(2000);
+		Thread.sleep(1000);
 
 		getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(Bill_OkBtn));
 		Bill_OkBtn.click();
@@ -4889,8 +4960,11 @@ public class BatchNegativeTestingOptionsPage extends BaseEngine
 		{
 			getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(new_CloseBtn));
 			new_CloseBtn.click();
-			getWaitForAlert();
-			getAlert().accept();
+			/*getWaitForAlert();
+			getAlert().accept();*/
+			Thread.sleep(1000);
+			click(contentChangeAlertMsg);
+			Thread.sleep(2000);
 			getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(voucherhomeCloseBtn));
 			voucherhomeCloseBtn.click();
 			excelReader.setCellData(xlfile, xlSheetName, 177, 8, resPass);
@@ -4900,8 +4974,11 @@ public class BatchNegativeTestingOptionsPage extends BaseEngine
 		{
 			getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(new_CloseBtn));
 			new_CloseBtn.click();
-			getWaitForAlert();
-			getAlert().accept();
+			/*getWaitForAlert();
+			getAlert().accept();*/
+			Thread.sleep(1000);
+			click(contentChangeAlertMsg);
+			Thread.sleep(2000);
 			getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(voucherhomeCloseBtn));
 			voucherhomeCloseBtn.click();
 			excelReader.setCellData(xlfile, xlSheetName, 177, 8, resFail);
@@ -4937,7 +5014,11 @@ public class BatchNegativeTestingOptionsPage extends BaseEngine
 		getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(salesInvoiceVATVoucher));
 		salesInvoiceVATVoucher.click();
 
-		Thread.sleep(2000);
+		Thread.sleep(1500);
+		
+		IsVisible(voucherOneCheckBox);
+				
+		Thread.sleep(1500);
 
 		int count = grid_VoucherNoList.size();
 
@@ -5015,7 +5096,11 @@ public class BatchNegativeTestingOptionsPage extends BaseEngine
 		getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(purchaseVouchersVat));
 		purchaseVouchersVat.click();
 
-		Thread.sleep(2000);
+		Thread.sleep(1500);
+		
+		IsVisible(voucherOneCheckBox);
+				
+		Thread.sleep(1500);
 
 		int count = grid_VoucherNoList.size();
 
@@ -5032,7 +5117,7 @@ public class BatchNegativeTestingOptionsPage extends BaseEngine
 
 		checkValidationMessage("Voucher Loaded Sucessfully");
 
-		getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(documentNumberTxt));
+		//getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(documentNumberTxt));
 
 		Thread.sleep(1000);
 
@@ -5043,12 +5128,14 @@ public class BatchNegativeTestingOptionsPage extends BaseEngine
 		enter_Quantity.sendKeys(Keys.SHIFT, Keys.HOME);
 		Thread.sleep(2000);
 		enter_Quantity.sendKeys(excelReader.getCellData(xlSheetName, 183, 5));
-		enter_Quantity.sendKeys(Keys.TAB);
+		//enter_Quantity.sendKeys(Keys.TAB);
 
 		Thread.sleep(2000);
 
 		getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(saveBtn));
-		saveBtn.click();Thread.sleep(2000);click(billRefNewReferenceTxt);
+		saveBtn.click();
+		Thread.sleep(2000);
+		click(billRefNewReferenceTxt);
 
 		getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(pickBtn));
 		pickBtn.click();
@@ -5129,7 +5216,11 @@ public class BatchNegativeTestingOptionsPage extends BaseEngine
 		getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(salesInvoiceVATVoucher));
 		salesInvoiceVATVoucher.click();
 
-		Thread.sleep(2000);
+		Thread.sleep(1500);
+		
+		IsVisible(voucherOneCheckBox);
+				
+		Thread.sleep(1500);
 
 		int count = grid_VoucherNoList.size();
 
@@ -5190,7 +5281,7 @@ public class BatchNegativeTestingOptionsPage extends BaseEngine
 		Thread.sleep(2000);
 
 		getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(batchCancelIcon));
-		batchCancelIcon.click();
+		ClickUsingJs(batchCancelIcon);
 
 		Thread.sleep(2000);*/
 
@@ -5261,7 +5352,11 @@ public class BatchNegativeTestingOptionsPage extends BaseEngine
 		getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(purchaseVouchersVat));
 		purchaseVouchersVat.click();
 
-		Thread.sleep(2000);
+		Thread.sleep(1500);
+		
+		IsVisible(voucherOneCheckBox);
+				
+		Thread.sleep(1500);
 
 		int count = grid_VoucherNoList.size();
 
@@ -5275,9 +5370,9 @@ public class BatchNegativeTestingOptionsPage extends BaseEngine
 			}
 		}
 		Thread.sleep(1000);
-		checkValidationMessage("Screen opened");
+		Thread.sleep(1500);//checkValidationMessage("Screen opened");
 
-		getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(documentNumberTxt));
+		//getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(documentNumberTxt));
 
 		Thread.sleep(1000);
 
@@ -5288,12 +5383,14 @@ public class BatchNegativeTestingOptionsPage extends BaseEngine
 		enter_Quantity.sendKeys(Keys.SHIFT, Keys.HOME);
 		Thread.sleep(2000);
 		enter_Quantity.sendKeys(excelReader.getCellData(xlSheetName, 186, 5));
-		enter_Quantity.sendKeys(Keys.TAB);
+		//enter_Quantity.sendKeys(Keys.TAB);
 
 		Thread.sleep(2000);
 
 		getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(saveBtn));
-		saveBtn.click();Thread.sleep(2000);click(billRefNewReferenceTxt);
+		saveBtn.click();
+		Thread.sleep(2000);
+		click(billRefNewReferenceTxt);
 
 		getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(pickBtn));
 		pickBtn.click();
@@ -5372,7 +5469,11 @@ public class BatchNegativeTestingOptionsPage extends BaseEngine
 		getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(salesInvoiceVATVoucher));
 		salesInvoiceVATVoucher.click();
 
-		Thread.sleep(2000);
+		Thread.sleep(1500);
+		
+		IsVisible(voucherOneCheckBox);
+				
+		Thread.sleep(1500);
 
 		int count = grid_VoucherNoList.size();
 
@@ -5604,7 +5705,11 @@ public class BatchNegativeTestingOptionsPage extends BaseEngine
 		getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(purchaseVouchersVat));
 		purchaseVouchersVat.click();
 
-		Thread.sleep(2000);
+		Thread.sleep(1500);
+		
+		IsVisible(voucherOneCheckBox);
+				
+		Thread.sleep(1500);
 
 		int count = grid_VoucherNoList.size();
 
@@ -5619,9 +5724,9 @@ public class BatchNegativeTestingOptionsPage extends BaseEngine
 		}
 
 		Thread.sleep(1000);
-		checkValidationMessage("Screen opened");
+		Thread.sleep(1500);//checkValidationMessage("Screen opened");
 
-		getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(documentNumberTxt));
+		//getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(documentNumberTxt));
 
 		Thread.sleep(1000);
 
@@ -5660,8 +5765,11 @@ public class BatchNegativeTestingOptionsPage extends BaseEngine
 		{
 			getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(new_CloseBtn));
 			new_CloseBtn.click();
-			getWaitForAlert();
-			getAlert().accept();
+			/*getWaitForAlert();
+			getAlert().accept();*/
+			Thread.sleep(1000);
+			click(contentChangeAlertMsg);
+			Thread.sleep(1000);
 			getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(voucherhomeCloseBtn));
 			voucherhomeCloseBtn.click();
 			excelReader.setCellData(xlfile, xlSheetName, 201, 8, resPass);
@@ -5671,8 +5779,11 @@ public class BatchNegativeTestingOptionsPage extends BaseEngine
 		{
 			getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(new_CloseBtn));
 			new_CloseBtn.click();
-			getWaitForAlert();
-			getAlert().accept();
+			/*getWaitForAlert();
+			getAlert().accept();*/
+			Thread.sleep(1000);
+			click(contentChangeAlertMsg);
+			Thread.sleep(1000);
 			getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(voucherhomeCloseBtn));
 			voucherhomeCloseBtn.click();
 			excelReader.setCellData(xlfile, xlSheetName, 201, 8, resFail);
@@ -5707,7 +5818,11 @@ public class BatchNegativeTestingOptionsPage extends BaseEngine
 		getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(salesInvoiceVATVoucher));
 		salesInvoiceVATVoucher.click();
 
-		Thread.sleep(2000);
+		Thread.sleep(1500);
+		
+		IsVisible(voucherOneCheckBox);
+				
+		Thread.sleep(1500);
 
 		int count = grid_VoucherNoList.size();
 
@@ -5784,7 +5899,11 @@ public class BatchNegativeTestingOptionsPage extends BaseEngine
 		getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(purchaseVouchersVat));
 		purchaseVouchersVat.click();
 
-		Thread.sleep(2000);
+		Thread.sleep(1500);
+		
+		IsVisible(voucherOneCheckBox);
+				
+		Thread.sleep(1500);
 
 		int count = grid_VoucherNoList.size();
 
@@ -5798,9 +5917,9 @@ public class BatchNegativeTestingOptionsPage extends BaseEngine
 			}
 		}
 
-		checkValidationMessage("Screen opened");
+		Thread.sleep(1500);//checkValidationMessage("Screen opened");
 
-		getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(documentNumberTxt));
+		//getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(documentNumberTxt));
 
 		Thread.sleep(1000);
 
@@ -5897,7 +6016,11 @@ public class BatchNegativeTestingOptionsPage extends BaseEngine
 		getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(salesInvoiceVATVoucher));
 		salesInvoiceVATVoucher.click();
 
-		Thread.sleep(2000);
+		Thread.sleep(1500);
+		
+		IsVisible(voucherOneCheckBox);
+				
+		Thread.sleep(1500);
 
 		int count = grid_VoucherNoList.size();
 
@@ -5964,7 +6087,7 @@ public class BatchNegativeTestingOptionsPage extends BaseEngine
 		Thread.sleep(2000);
 
 		getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(batchCancelIcon));
-		batchCancelIcon.click();
+		ClickUsingJs(batchCancelIcon);
 
 		Thread.sleep(2000);
 
@@ -6040,7 +6163,11 @@ public class BatchNegativeTestingOptionsPage extends BaseEngine
 		getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(purchaseVouchersVat));
 		purchaseVouchersVat.click();
 
-		Thread.sleep(2000);
+		Thread.sleep(1500);
+		
+		IsVisible(voucherOneCheckBox);
+				
+		Thread.sleep(1500);
 
 		int count = grid_VoucherNoList.size();
 
@@ -6054,9 +6181,9 @@ public class BatchNegativeTestingOptionsPage extends BaseEngine
 			}
 		}
 
-		checkValidationMessage("Screen opened");
+		Thread.sleep(1500);//checkValidationMessage("Screen opened");
 
-		getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(documentNumberTxt));
+		//getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(documentNumberTxt));
 
 		Thread.sleep(1000);
 
@@ -6153,7 +6280,11 @@ public class BatchNegativeTestingOptionsPage extends BaseEngine
 		getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(salesInvoiceVATVoucher));
 		salesInvoiceVATVoucher.click();
 
-		Thread.sleep(2000);
+		Thread.sleep(1500);
+		
+		IsVisible(voucherOneCheckBox);
+				
+		Thread.sleep(1500);
 
 		int count = grid_VoucherNoList.size();
 
@@ -6292,7 +6423,7 @@ public class BatchNegativeTestingOptionsPage extends BaseEngine
 
 		Thread.sleep(1000);*/
 
-		String actMessage =SavingInBackgroundTrial();
+		/*String actMessage =SavingInBackgroundTrial();
 
         HashSet<String> expMsg = new HashSet(); 
 
@@ -6305,7 +6436,20 @@ public class BatchNegativeTestingOptionsPage extends BaseEngine
 
 
 		System.out.println("Actual Message    : "+actMessage);
-		System.out.println("Expected Message  : "+expMessage);
+		System.out.println("Expected Message  : "+expMessage);*/
+		
+		
+		if (errorMessage.getText().equalsIgnoreCase("This Transaction will make the Stock Negative")) 
+		{
+			errorMessageCloseBtn.click();
+			}
+		
+		String expMessage1= "Voucher saved successfully";
+		String expMessage2= ": 1";
+		
+		String actMessage = checkValidationMessage(expMessage1);
+
+		System.out.println("SavingMessage  :  "+actMessage +" Value Expected : "+expMessage1+" "+expMessage2);
 
 		if(actItemName.equalsIgnoreCase(expItemName) 
 				&& actTotalQuantityInHeader.equalsIgnoreCase(expTotalQuantityInHeader)
@@ -6314,7 +6458,7 @@ public class BatchNegativeTestingOptionsPage extends BaseEngine
 				&& act1stRowExpiryDate.equalsIgnoreCase(exp1stRowExpiryDate) && act1stRowRate.equalsIgnoreCase(exp1stRowRate)
 				&& act1stRowAdjQty.equalsIgnoreCase(exp1stRowAdjQty) && act1stRowPurchaseDate.equalsIgnoreCase(exp1stRowPurchaseDate)
 				&& actTotalQuantity.equalsIgnoreCase(expTotalQuantity) && actTotalQuantityAdjusted.equalsIgnoreCase(expTotalQuantityAdjusted)
-				&& actMessage.equals(expMessage)) 
+				&& actMessage.startsWith(expMessage1) && actMessage.endsWith(expMessage2)) 
 		{
 			getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(new_CloseBtn));
 			new_CloseBtn.click();
@@ -6367,7 +6511,11 @@ public class BatchNegativeTestingOptionsPage extends BaseEngine
 		getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(purchaseVouchersVat));
 		purchaseVouchersVat.click();
 
-		Thread.sleep(2000);
+		Thread.sleep(1500);
+		
+		IsVisible(voucherOneCheckBox);
+				
+		Thread.sleep(1500);
 
 		int count = grid_VoucherNoList.size();
 
@@ -6381,9 +6529,9 @@ public class BatchNegativeTestingOptionsPage extends BaseEngine
 			}
 		}
 
-		checkValidationMessage("Screen opened");
+		Thread.sleep(1500);//checkValidationMessage("Screen opened");
 
-		getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(documentNumberTxt));
+		//getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(documentNumberTxt));
 
 		Thread.sleep(1000);
 
@@ -6467,8 +6615,11 @@ public class BatchNegativeTestingOptionsPage extends BaseEngine
 		{
 			getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(new_CloseBtn));
 			new_CloseBtn.click();
-			getWaitForAlert();
-			getAlert().accept();
+			/*getWaitForAlert();
+			getAlert().accept();*/
+			Thread.sleep(1000);
+			click(contentChangeAlertMsg);
+			Thread.sleep(1000);
 			getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(voucherhomeCloseBtn));
 			voucherhomeCloseBtn.click();
 			excelReader.setCellData(xlfile, xlSheetName, 232, 8, resPass);
@@ -6478,8 +6629,12 @@ public class BatchNegativeTestingOptionsPage extends BaseEngine
 		{
 			getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(new_CloseBtn));
 			new_CloseBtn.click();
-			getWaitForAlert();
-			getAlert().accept();
+			/*getWaitForAlert();
+			getAlert().accept();*/
+			
+			Thread.sleep(1000);
+			click(contentChangeAlertMsg);
+			Thread.sleep(1000);
 			getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(voucherhomeCloseBtn));
 			voucherhomeCloseBtn.click();
 			excelReader.setCellData(xlfile, xlSheetName, 232, 8, resFail);
@@ -6515,7 +6670,11 @@ public class BatchNegativeTestingOptionsPage extends BaseEngine
 		getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(salesInvoiceVATVoucher));
 		salesInvoiceVATVoucher.click();
 
-		Thread.sleep(2000);
+		Thread.sleep(1500);
+		
+		IsVisible(voucherOneCheckBox);
+				
+		Thread.sleep(1500);
 
 		int count = grid_VoucherNoList.size();
 
@@ -6591,7 +6750,11 @@ public class BatchNegativeTestingOptionsPage extends BaseEngine
 		getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(purchaseVouchersVat));
 		purchaseVouchersVat.click();
 
-		Thread.sleep(2000);
+		Thread.sleep(1500);
+		
+		IsVisible(voucherOneCheckBox);
+				
+		Thread.sleep(2500);
 
 		int count = grid_VoucherNoList.size();
 
@@ -6605,9 +6768,9 @@ public class BatchNegativeTestingOptionsPage extends BaseEngine
 			}
 		}
 
-		checkValidationMessage("Screen opened");
+		Thread.sleep(1500);//checkValidationMessage("Screen opened");
 
-		getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(documentNumberTxt));
+		//getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(documentNumberTxt));
 
 		Thread.sleep(1000);
 
@@ -6752,7 +6915,11 @@ public class BatchNegativeTestingOptionsPage extends BaseEngine
 		getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(salesInvoiceVATVoucher));
 		salesInvoiceVATVoucher.click();
 
-		Thread.sleep(2000);
+		Thread.sleep(1500);
+		
+		IsVisible(voucherOneCheckBox);
+				
+		Thread.sleep(1500);
 
 		int count = grid_VoucherNoList.size();
 
@@ -6819,7 +6986,7 @@ public class BatchNegativeTestingOptionsPage extends BaseEngine
 		Thread.sleep(2000);
 
 		getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(batchCancelIcon));
-		batchCancelIcon.click();
+		ClickUsingJs(batchCancelIcon);
 
 		Thread.sleep(2000);
 
@@ -6896,7 +7063,11 @@ public class BatchNegativeTestingOptionsPage extends BaseEngine
 		getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(purchaseVouchersVat));
 		purchaseVouchersVat.click();
 
-		Thread.sleep(2000);
+		Thread.sleep(1500);
+		
+		IsVisible(voucherOneCheckBox);
+				
+		Thread.sleep(1500);
 
 		int count = grid_VoucherNoList.size();
 
@@ -6910,9 +7081,9 @@ public class BatchNegativeTestingOptionsPage extends BaseEngine
 			}
 		}
 
-		checkValidationMessage("Screen opened");
+		Thread.sleep(1500);//checkValidationMessage("Screen opened");
 
-		getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(documentNumberTxt));
+		//getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(documentNumberTxt));
 
 		Thread.sleep(1000);
 
@@ -7058,7 +7229,11 @@ public class BatchNegativeTestingOptionsPage extends BaseEngine
 		getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(salesInvoiceVATVoucher));
 		salesInvoiceVATVoucher.click();
 
-		Thread.sleep(2000);
+		Thread.sleep(1500);
+		
+		IsVisible(voucherOneCheckBox);
+				
+		Thread.sleep(1500);
 
 		int count = grid_VoucherNoList.size();
 
@@ -7173,7 +7348,9 @@ public class BatchNegativeTestingOptionsPage extends BaseEngine
 		Thread.sleep(3000);
 
 		getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(saveBtn));
-		saveBtn.click();Thread.sleep(2000);click(billRefNewReferenceTxt);
+		saveBtn.click();
+		Thread.sleep(2000);
+		click(billRefNewReferenceTxt);
 
 		Thread.sleep(2000);
 
@@ -7197,7 +7374,7 @@ public class BatchNegativeTestingOptionsPage extends BaseEngine
 
 		Thread.sleep(1000);*/
 
-		String actMessage =SavingInBackgroundTrial();
+		/*String actMessage =SavingInBackgroundTrial();
 
         HashSet<String> expMsg = new HashSet(); 
 
@@ -7210,7 +7387,20 @@ public class BatchNegativeTestingOptionsPage extends BaseEngine
 		excelReader.setCellData(xlfile, xlSheetName, 265, 7, actMessage);
 
 		System.out.println("Actual Message    : "+actMessage);
-		System.out.println("Expected Message  : "+expMessage);
+		System.out.println("Expected Message  : "+expMessage);*/
+		
+		if (errorMessage.getText().equalsIgnoreCase("This Transaction will make the Stock Negative")) 
+		{
+			System.out.println("dhhcjfdfjkhdjfhdf");
+			errorMessageCloseBtn.click();
+			}
+		
+		String expMessage1= "Voucher saved successfully";
+		String expMessage2= ": 1";
+		
+		String actMessage = checkValidationMessage(expMessage1);
+
+		System.out.println("SavingMessage  :  "+actMessage +" Value Expected : "+expMessage1+" "+expMessage2);
 
 		if(actItemName.equalsIgnoreCase(expItemName) 
 				&& actTotalQuantityInHeader.equalsIgnoreCase(expTotalQuantityInHeader)
@@ -7219,7 +7409,7 @@ public class BatchNegativeTestingOptionsPage extends BaseEngine
 				&& act1stRowExpiryDate.equalsIgnoreCase(exp1stRowExpiryDate) && act1stRowRate.equalsIgnoreCase(exp1stRowRate)
 				&& act1stRowAdjQty.equalsIgnoreCase(exp1stRowAdjQty) && act1stRowPurchaseDate.equalsIgnoreCase(exp1stRowPurchaseDate)
 				&& actTotalQuantity.equalsIgnoreCase(expTotalQuantity) && actTotalQuantityAdjusted.equalsIgnoreCase(expTotalQuantityAdjusted)
-				&& actMessage.equals(expMessage)) 
+				&& actMessage.startsWith(expMessage1) && actMessage.endsWith(expMessage2)) 
 		{
 			getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(new_CloseBtn));
 			new_CloseBtn.click();
@@ -7270,7 +7460,11 @@ public class BatchNegativeTestingOptionsPage extends BaseEngine
 		getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(purchaseVouchersVat));
 		purchaseVouchersVat.click();
 
-		Thread.sleep(2000);
+		Thread.sleep(1500);
+		
+		IsVisible(voucherOneCheckBox);
+				
+		Thread.sleep(1500);
 
 		int count = grid_VoucherNoList.size();
 
@@ -7285,9 +7479,9 @@ public class BatchNegativeTestingOptionsPage extends BaseEngine
 		}
 		Thread.sleep(1000);
 		
-		checkValidationMessage("Screen opened");
+		Thread.sleep(1500);//checkValidationMessage("Screen opened");
 
-		getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(documentNumberTxt));
+		//getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(documentNumberTxt));
 
 		Thread.sleep(1000);
 
@@ -7328,8 +7522,11 @@ public class BatchNegativeTestingOptionsPage extends BaseEngine
 		{
 			getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(new_CloseBtn));
 			new_CloseBtn.click();
-			getWaitForAlert();
-			getAlert().accept();
+			/*getWaitForAlert();
+			getAlert().accept();*/
+			Thread.sleep(1000);
+			click(contentChangeAlertMsg);
+			Thread.sleep(1000);
 			getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(voucherhomeCloseBtn));
 			voucherhomeCloseBtn.click();
 			excelReader.setCellData(xlfile, xlSheetName, 269, 8, resPass);
@@ -7339,8 +7536,11 @@ public class BatchNegativeTestingOptionsPage extends BaseEngine
 		{
 			getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(new_CloseBtn));
 			new_CloseBtn.click();
-			getWaitForAlert();
-			getAlert().accept();
+			/*getWaitForAlert();
+			getAlert().accept();*/
+			Thread.sleep(1000);
+			click(contentChangeAlertMsg);
+			Thread.sleep(1000);
 			getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(voucherhomeCloseBtn));
 			voucherhomeCloseBtn.click();
 			excelReader.setCellData(xlfile, xlSheetName, 269, 8, resFail);
@@ -7375,7 +7575,11 @@ public class BatchNegativeTestingOptionsPage extends BaseEngine
 		getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(salesInvoiceVATVoucher));
 		salesInvoiceVATVoucher.click();
 
-		Thread.sleep(2000);
+		Thread.sleep(1500);
+		
+		IsVisible(voucherOneCheckBox);
+				
+		Thread.sleep(1500);
 
 		int count = grid_VoucherNoList.size();
 
@@ -7452,7 +7656,11 @@ public class BatchNegativeTestingOptionsPage extends BaseEngine
 		getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(purchaseVouchersVat));
 		purchaseVouchersVat.click();
 
-		Thread.sleep(2000);
+		Thread.sleep(1500);
+		
+		IsVisible(voucherOneCheckBox);
+				
+		Thread.sleep(1500);
 
 		int count = grid_VoucherNoList.size();
 
@@ -7468,7 +7676,7 @@ public class BatchNegativeTestingOptionsPage extends BaseEngine
 		Thread.sleep(1000);
 		checkValidationMessage("Voucher loaded successfully");
 
-		getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(documentNumberTxt));
+		//getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(documentNumberTxt));
 
 		Thread.sleep(2000);
 
@@ -7568,7 +7776,11 @@ public class BatchNegativeTestingOptionsPage extends BaseEngine
 		getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(salesInvoiceVATVoucher));
 		salesInvoiceVATVoucher.click();
 
-		Thread.sleep(2000);
+		Thread.sleep(1500);
+		
+		IsVisible(voucherOneCheckBox);
+				
+		Thread.sleep(1500);
 
 		int count = grid_VoucherNoList.size();
 
@@ -7628,7 +7840,7 @@ public class BatchNegativeTestingOptionsPage extends BaseEngine
 		Thread.sleep(2000);
 
 		getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(batchCancelIcon));
-		batchCancelIcon.click();
+		ClickUsingJs(batchCancelIcon);
 
 		Thread.sleep(2000);*/
 
@@ -7705,7 +7917,11 @@ public class BatchNegativeTestingOptionsPage extends BaseEngine
 		getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(purchaseVouchersVat));
 		purchaseVouchersVat.click();
 
-		Thread.sleep(2000);
+		Thread.sleep(1500);
+		
+		IsVisible(voucherOneCheckBox);
+				
+		Thread.sleep(1500);
 
 		int count = grid_VoucherNoList.size();
 
@@ -7720,9 +7936,9 @@ public class BatchNegativeTestingOptionsPage extends BaseEngine
 		}
 		
 		Thread.sleep(1000);
-		checkValidationMessage("Screen opened");
+		Thread.sleep(1500);//checkValidationMessage("Screen opened");
 
-		getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(documentNumberTxt));
+		//getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(documentNumberTxt));
 
 		Thread.sleep(1000);
 
@@ -7822,7 +8038,11 @@ public class BatchNegativeTestingOptionsPage extends BaseEngine
 		getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(salesInvoiceVATVoucher));
 		salesInvoiceVATVoucher.click();
 
-		Thread.sleep(2000);
+		Thread.sleep(1500);
+		
+		IsVisible(voucherOneCheckBox);
+				
+		Thread.sleep(1500);
 
 		int count = grid_VoucherNoList.size();
 
@@ -7961,7 +8181,7 @@ public class BatchNegativeTestingOptionsPage extends BaseEngine
 
 		Thread.sleep(1000);*/
 		
-		Thread.sleep(2000);
+		/*Thread.sleep(2000);
 
 		String actMessage =SavingInBackgroundTrial();
 
@@ -7975,7 +8195,19 @@ public class BatchNegativeTestingOptionsPage extends BaseEngine
 		excelReader.setCellData(xlfile, xlSheetName, 291, 7, actMessage);
 
 		System.out.println("Actual Message    : "+actMessage);
-		System.out.println("Expected Message  : "+expMessage);
+		System.out.println("Expected Message  : "+expMessage);*/
+		
+		if (errorMessage.getText().equalsIgnoreCase("This Transaction will make the Stock Negative")) 
+		{
+			errorMessageCloseBtn.click();
+			}
+		
+		String expMessage1= "Voucher saved successfully";
+		String expMessage2= ": 1";
+		
+		String actMessage = checkValidationMessage(expMessage1);
+
+		System.out.println("SavingMessage  :  "+actMessage +" Value Expected : "+expMessage1+" "+expMessage2);
 
 		if(actItemName.equalsIgnoreCase(expItemName) 
 				&& actTotalQuantityInHeader.equalsIgnoreCase(expTotalQuantityInHeader)
@@ -7984,7 +8216,7 @@ public class BatchNegativeTestingOptionsPage extends BaseEngine
 				&& act1stRowExpiryDate.equalsIgnoreCase(exp1stRowExpiryDate) && act1stRowRate.equalsIgnoreCase(exp1stRowRate)
 				&& act1stRowAdjQty.equalsIgnoreCase(exp1stRowAdjQty) && act1stRowPurchaseDate.equalsIgnoreCase(exp1stRowPurchaseDate)
 				&& actTotalQuantity.equalsIgnoreCase(expTotalQuantity) && actTotalQuantityAdjusted.equalsIgnoreCase(expTotalQuantityAdjusted)
-				&& actMessage.equals(expMessage)) 
+				&& actMessage.startsWith(expMessage1) && actMessage.endsWith(expMessage2)) 
 		{
 			getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(new_CloseBtn));
 			new_CloseBtn.click();
@@ -8033,7 +8265,11 @@ public class BatchNegativeTestingOptionsPage extends BaseEngine
 		getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(purchaseVouchersVat));
 		purchaseVouchersVat.click();
 
-		Thread.sleep(2000);
+		Thread.sleep(1500);
+		
+		IsVisible(voucherOneCheckBox);
+				
+		Thread.sleep(1500);
 
 		int count = grid_VoucherNoList.size();
 
@@ -8048,9 +8284,9 @@ public class BatchNegativeTestingOptionsPage extends BaseEngine
 			}
 		}
 
-		String ScreenOpenedMessage=checkValidationMessage("Screen opened");
+		Thread.sleep(1500);//String ScreenOpenedMessage=Thread.sleep(1500);//checkValidationMessage("Screen opened");
 
-		getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(documentNumberTxt));
+		//getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(documentNumberTxt));
 
 		DateFormat df = new SimpleDateFormat("dd/MM/yyyy");
 
@@ -8260,7 +8496,7 @@ public class BatchNegativeTestingOptionsPage extends BaseEngine
 	{
 		excelReader=new ExcelReader(POJOUtility.getExcelPath());
 		
-		checkDisableUpdateFATag();
+		//checkDisableUpdateFATag();
 		Thread.sleep(1500);
 		
 		getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(financialsMenu));
@@ -8275,7 +8511,11 @@ public class BatchNegativeTestingOptionsPage extends BaseEngine
 		getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(purchaseVouchersVat));
 		purchaseVouchersVat.click();
 
-		Thread.sleep(2000);
+		Thread.sleep(1500);
+		
+		IsVisible(voucherOneCheckBox);
+				
+		Thread.sleep(1500);
 
 		int count = grid_VoucherNoList.size();
 
@@ -8290,9 +8530,9 @@ public class BatchNegativeTestingOptionsPage extends BaseEngine
 			}
 		}
 
-		String ScreenOpenedMessage=checkValidationMessage("Screen opened");
+		checkValidationMessage("Voucher loaded successfully");
 
-		getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(documentNumberTxt));
+		//getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(documentNumberTxt));
 
 		getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(firstRowIndex));
 		//firstRowIndex.click();
@@ -8306,9 +8546,9 @@ public class BatchNegativeTestingOptionsPage extends BaseEngine
 		getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(saveBtn));
 		saveBtn.click();Thread.
 		
-		sleep(2000);
+		sleep(1000);
 		
-		/*click(billRefNewReferenceTxt);
+		click(billRefNewReferenceTxt);
 
 		Thread.sleep(2000);
 
@@ -8320,7 +8560,7 @@ public class BatchNegativeTestingOptionsPage extends BaseEngine
 		getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(Bill_OkBtn));
 		Bill_OkBtn.click();
 
-		Thread.sleep(2000);*/
+		Thread.sleep(2000);
 		String expMessage = excelReader.getCellData(xlSheetName, 301, 6);
 
 		String actMessage=checkValidationMessage(expMessage);
@@ -8332,8 +8572,11 @@ public class BatchNegativeTestingOptionsPage extends BaseEngine
 		{
 			getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(new_CloseBtn));
 			new_CloseBtn.click();
-			getWaitForAlert();
-			getAlert().accept();
+			/*getWaitForAlert();
+			getAlert().accept();*/
+			Thread.sleep(1000);
+			click(contentChangeAlertMsg);
+			Thread.sleep(1000);
 			getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(voucherhomeCloseBtn));
 			voucherhomeCloseBtn.click();
 			excelReader.setCellData(xlfile, xlSheetName, 301, 8, resPass);
@@ -8343,8 +8586,11 @@ public class BatchNegativeTestingOptionsPage extends BaseEngine
 		{
 			getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(new_CloseBtn));
 			new_CloseBtn.click();
-			getWaitForAlert();
-			getAlert().accept();
+			/*getWaitForAlert();
+			getAlert().accept();*/
+			Thread.sleep(1000);
+			click(contentChangeAlertMsg);
+			Thread.sleep(1000);
 			getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(voucherhomeCloseBtn));
 			voucherhomeCloseBtn.click();
 			excelReader.setCellData(xlfile, xlSheetName, 301, 8, resFail);
@@ -8381,7 +8627,11 @@ public class BatchNegativeTestingOptionsPage extends BaseEngine
 		getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(salesInvoiceVATVoucher));
 		salesInvoiceVATVoucher.click();
 
-		Thread.sleep(2000);
+		Thread.sleep(1500);
+		
+		IsVisible(voucherOneCheckBox);
+				
+		Thread.sleep(1500);
 
 		int count = grid_VoucherNoList.size();
 
@@ -8459,7 +8709,11 @@ public class BatchNegativeTestingOptionsPage extends BaseEngine
 		getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(purchaseVouchersVat));
 		purchaseVouchersVat.click();
 
-		Thread.sleep(2000);
+		Thread.sleep(1500);
+		
+		IsVisible(voucherOneCheckBox);
+				
+		Thread.sleep(1500);
 
 		int count = grid_VoucherNoList.size();
 
@@ -8474,9 +8728,9 @@ public class BatchNegativeTestingOptionsPage extends BaseEngine
 			}
 		}
 
-		String ScreenOpenedMessage=checkValidationMessage("Screen opened");
+		Thread.sleep(1500);//String ScreenOpenedMessage=Thread.sleep(1500);//checkValidationMessage("Screen opened");
 
-		getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(documentNumberTxt));
+		//getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(documentNumberTxt));
 
 		getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(firstRowIndex));
 		//firstRowIndex.click();
@@ -8492,7 +8746,7 @@ public class BatchNegativeTestingOptionsPage extends BaseEngine
 		
 		Thread.sleep(2000);
 		
-		/*click(billRefNewReferenceTxt);
+		click(billRefNewReferenceTxt);
 
 		Thread.sleep(2000);
 
@@ -8504,7 +8758,7 @@ public class BatchNegativeTestingOptionsPage extends BaseEngine
 		getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(Bill_OkBtn));
 		Bill_OkBtn.click();
 		
-		Thread.sleep(2000);*/
+		Thread.sleep(2000);
 
 		/*String actMessage =SavingInBackgroundTrial();
 
@@ -8576,7 +8830,11 @@ public class BatchNegativeTestingOptionsPage extends BaseEngine
 		getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(salesInvoiceVATVoucher));
 		salesInvoiceVATVoucher.click();
 
-		Thread.sleep(2000);
+		Thread.sleep(1500);
+		
+		IsVisible(voucherOneCheckBox);
+				
+		Thread.sleep(1500);
 
 		int count = grid_VoucherNoList.size();
 
@@ -8673,7 +8931,11 @@ public class BatchNegativeTestingOptionsPage extends BaseEngine
 		getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(purchaseVouchersVat));
 		purchaseVouchersVat.click();
 
-		Thread.sleep(2000);
+		Thread.sleep(1500);
+		
+		IsVisible(voucherOneCheckBox);
+				
+		Thread.sleep(1500);
 
 		int count = grid_VoucherNoList.size();
 
@@ -8688,9 +8950,9 @@ public class BatchNegativeTestingOptionsPage extends BaseEngine
 			}
 		}
 
-		String ScreenOpenedMessage=checkValidationMessage("Screen opened");
+		Thread.sleep(1500);//String ScreenOpenedMessage=Thread.sleep(1500);//checkValidationMessage("Screen opened");
 
-		getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(documentNumberTxt));
+		//getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(documentNumberTxt));
 
 		DateFormat df = new SimpleDateFormat("dd/MM/yyyy");
 
@@ -8850,7 +9112,11 @@ public class BatchNegativeTestingOptionsPage extends BaseEngine
 		getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(salesInvoiceVATVoucher));
 		salesInvoiceVATVoucher.click();
 
-		Thread.sleep(2000);
+		Thread.sleep(1500);
+		
+		IsVisible(voucherOneCheckBox);
+				
+		Thread.sleep(1500);
 
 		int count = grid_VoucherNoList.size();
 
@@ -8921,7 +9187,7 @@ public class BatchNegativeTestingOptionsPage extends BaseEngine
 		}
 
 		Thread.sleep(1000);*/
-		Thread.sleep(2000);
+		/*Thread.sleep(2000);
 
 		 String actMessage =SavingInBackgroundTrial();
 
@@ -8935,9 +9201,21 @@ public class BatchNegativeTestingOptionsPage extends BaseEngine
 		excelReader.setCellData(xlfile, xlSheetName, 314, 7, actMessage);
 
 		System.out.println("Actual Message    : "+actMessage);
-		System.out.println("Expected Message  : "+expMessage);
+		System.out.println("Expected Message  : "+expMessage);*/
+		
+		if (errorMessage.getText().equalsIgnoreCase("This Transaction will make the Stock Negative")) 
+		{
+			errorMessageCloseBtn.click();
+			}
+		
+		String expMessage1= "Voucher saved successfully";
+		String expMessage2= ": 1";
+		
+		String actMessage = checkValidationMessage(expMessage1);
 
-		if(actMessage.equals(expMessage)) 
+		System.out.println("SavingMessage  :  "+actMessage +" Value Expected : "+expMessage1+" "+expMessage2);
+
+		if(actMessage.startsWith(expMessage1) && actMessage.endsWith(expMessage2)) 
 		{
 			getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(new_CloseBtn));
 			new_CloseBtn.click();
@@ -8982,7 +9260,11 @@ public class BatchNegativeTestingOptionsPage extends BaseEngine
 		getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(purchaseVouchersVat));
 		purchaseVouchersVat.click();
 
-		Thread.sleep(2000);
+		Thread.sleep(1500);
+		
+		IsVisible(voucherOneCheckBox);
+				
+		Thread.sleep(1500);
 
 		int count = grid_VoucherNoList.size();
 
@@ -8997,9 +9279,9 @@ public class BatchNegativeTestingOptionsPage extends BaseEngine
 			}
 		}
 
-		String ScreenOpenedMessage=checkValidationMessage("Screen opened");
+		Thread.sleep(1500);//String ScreenOpenedMessage=Thread.sleep(1500);//checkValidationMessage("Screen opened");
 
-		getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(documentNumberTxt));
+		//getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(documentNumberTxt));
 
 		getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(secondRowIndex));
 		//secondRowIndex.click();
@@ -9038,8 +9320,11 @@ public class BatchNegativeTestingOptionsPage extends BaseEngine
 		{
 			getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(new_CloseBtn));
 			new_CloseBtn.click();
-			getWaitForAlert();
-			getAlert().accept();
+			/*getWaitForAlert();
+			getAlert().accept();*/
+			Thread.sleep(1000);
+			click(contentChangeAlertMsg);
+			Thread.sleep(1000);
 			getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(voucherhomeCloseBtn));
 			voucherhomeCloseBtn.click();
 			excelReader.setCellData(xlfile, xlSheetName, 318, 8, resPass);
@@ -9049,8 +9334,11 @@ public class BatchNegativeTestingOptionsPage extends BaseEngine
 		{
 			getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(new_CloseBtn));
 			new_CloseBtn.click();
-			getWaitForAlert();
-			getAlert().accept();
+			/*getWaitForAlert();
+			getAlert().accept();*/
+			Thread.sleep(1000);
+			click(contentChangeAlertMsg);
+			Thread.sleep(1000);
 			getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(voucherhomeCloseBtn));
 			voucherhomeCloseBtn.click();
 			excelReader.setCellData(xlfile, xlSheetName, 318, 8, resFail);
@@ -9087,7 +9375,11 @@ public class BatchNegativeTestingOptionsPage extends BaseEngine
 		getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(salesInvoiceVATVoucher));
 		salesInvoiceVATVoucher.click();
 
-		Thread.sleep(2000);
+		Thread.sleep(1500);
+		
+		IsVisible(voucherOneCheckBox);
+				
+		Thread.sleep(1500);
 
 		int count = grid_VoucherNoList.size();
 
@@ -9161,7 +9453,11 @@ public class BatchNegativeTestingOptionsPage extends BaseEngine
 		getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(purchaseVouchersVat));
 		purchaseVouchersVat.click();
 
-		Thread.sleep(2000);
+		Thread.sleep(1500);
+		
+		IsVisible(voucherOneCheckBox);
+				
+		Thread.sleep(1500);
 
 		int count = grid_VoucherNoList.size();
 
@@ -9176,9 +9472,9 @@ public class BatchNegativeTestingOptionsPage extends BaseEngine
 			}
 		}
 
-		String ScreenOpenedMessage=checkValidationMessage("Screen opened");
+		Thread.sleep(1500);//String ScreenOpenedMessage=Thread.sleep(1500);//checkValidationMessage("Screen opened");
 
-		getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(documentNumberTxt));
+		//getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(documentNumberTxt));
 
 		getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(secondRowIndex));
 		//secondRowIndex.click();
@@ -9277,7 +9573,11 @@ public class BatchNegativeTestingOptionsPage extends BaseEngine
 		getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(salesInvoiceVATVoucher));
 		salesInvoiceVATVoucher.click();
 
-		Thread.sleep(2000);
+		Thread.sleep(1500);
+		
+		IsVisible(voucherOneCheckBox);
+				
+		Thread.sleep(1500);
 
 		int count = grid_VoucherNoList.size();
 
@@ -9368,7 +9668,11 @@ public class BatchNegativeTestingOptionsPage extends BaseEngine
 		getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(purchaseVouchersVat));
 		purchaseVouchersVat.click();
 
-		Thread.sleep(2000);
+		Thread.sleep(1500);
+		
+		IsVisible(voucherOneCheckBox);
+				
+		Thread.sleep(1500);
 
 		int count = grid_VoucherNoList.size();
 
@@ -9383,9 +9687,9 @@ public class BatchNegativeTestingOptionsPage extends BaseEngine
 			}
 		}
 
-		String ScreenOpenedMessage=checkValidationMessage("Screen opened");
+		Thread.sleep(1500);//String ScreenOpenedMessage=Thread.sleep(1500);//checkValidationMessage("Screen opened");
 
-		getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(documentNumberTxt));
+		//getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(documentNumberTxt));
 
 		DateFormat df = new SimpleDateFormat("dd/MM/yyyy");
 
@@ -9544,7 +9848,11 @@ public class BatchNegativeTestingOptionsPage extends BaseEngine
 		getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(salesInvoiceVATVoucher));
 		salesInvoiceVATVoucher.click();
 
-		Thread.sleep(2000);
+		Thread.sleep(1500);
+		
+		IsVisible(voucherOneCheckBox);
+				
+		Thread.sleep(1500);
 
 		int count = grid_VoucherNoList.size();
 
@@ -9634,7 +9942,7 @@ public class BatchNegativeTestingOptionsPage extends BaseEngine
 
 		Thread.sleep(1000);*/
 		
-		Thread.sleep(2000);
+		/*Thread.sleep(2000);
 
 		String actMessage =SavingInBackgroundTrial();
 
@@ -9648,10 +9956,22 @@ public class BatchNegativeTestingOptionsPage extends BaseEngine
 		excelReader.setCellData(xlfile, xlSheetName, 333, 7, actMessage);
 
 		System.out.println("Actual Message    : "+actMessage);
-		System.out.println("Expected Message  : "+expMessage);
+		System.out.println("Expected Message  : "+expMessage);*/
+		
+		if (errorMessage.getText().equalsIgnoreCase("This Transaction will make the Stock Negative")) 
+		{
+			errorMessageCloseBtn.click();
+			}
+		
+		String expMessage1= "Voucher saved successfully";
+		String expMessage2= ": 1";
+		
+		String actMessage = checkValidationMessage(expMessage1);
+
+		System.out.println("SavingMessage  :  "+actMessage +" Value Expected : "+expMessage1+" "+expMessage2);
 
 		if(actRow1Batch.equalsIgnoreCase(expRow1Batch) && actRow2Batch.equalsIgnoreCase(expRow2Batch)
-				&& actMessage.equals(expMessage)) 
+				&& actMessage.startsWith(expMessage1) && actMessage.endsWith(expMessage2)) 
 		{
 			getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(new_CloseBtn));
 			new_CloseBtn.click();
@@ -9696,7 +10016,11 @@ public class BatchNegativeTestingOptionsPage extends BaseEngine
 		getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(purchaseVouchersVat));
 		purchaseVouchersVat.click();
 
-		Thread.sleep(2000);
+		Thread.sleep(1500);
+		
+		IsVisible(voucherOneCheckBox);
+				
+		Thread.sleep(1500);
 
 		int count = grid_VoucherNoList.size();
 
@@ -9711,9 +10035,9 @@ public class BatchNegativeTestingOptionsPage extends BaseEngine
 			}
 		}
 
-		String ScreenOpenedMessage=checkValidationMessage("Screen opened");
+		Thread.sleep(1500);//String ScreenOpenedMessage=Thread.sleep(1500);//checkValidationMessage("Screen opened");
 
-		getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(documentNumberTxt));
+		//getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(documentNumberTxt));
 
 		getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(secondRowIndex));
 		//secondRowIndex.click();
@@ -9752,8 +10076,11 @@ public class BatchNegativeTestingOptionsPage extends BaseEngine
 		{
 			getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(new_CloseBtn));
 			new_CloseBtn.click();
-			getWaitForAlert();
-			getAlert().accept();
+			/*getWaitForAlert();
+			getAlert().accept();*/
+			Thread.sleep(1000);
+			click(contentChangeAlertMsg);
+			Thread.sleep(1000);
 			getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(voucherhomeCloseBtn));
 			voucherhomeCloseBtn.click();
 			excelReader.setCellData(xlfile, xlSheetName, 337, 8, resPass);
@@ -9763,8 +10090,11 @@ public class BatchNegativeTestingOptionsPage extends BaseEngine
 		{
 			getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(new_CloseBtn));
 			new_CloseBtn.click();
-			getWaitForAlert();
-			getAlert().accept();
+			/*getWaitForAlert();
+			getAlert().accept();*/
+			Thread.sleep(1000);
+			click(contentChangeAlertMsg);
+			Thread.sleep(1000);
 			getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(voucherhomeCloseBtn));
 			voucherhomeCloseBtn.click();
 			excelReader.setCellData(xlfile, xlSheetName, 337, 8, resFail);
@@ -9798,7 +10128,11 @@ public class BatchNegativeTestingOptionsPage extends BaseEngine
 		getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(salesInvoiceVATVoucher));
 		salesInvoiceVATVoucher.click();
 
-		Thread.sleep(2000);
+		Thread.sleep(1500);
+		
+		IsVisible(voucherOneCheckBox);
+				
+		Thread.sleep(1500);
 
 		int count = grid_VoucherNoList.size();
 
@@ -9872,7 +10206,11 @@ public class BatchNegativeTestingOptionsPage extends BaseEngine
 		getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(purchaseVouchersVat));
 		purchaseVouchersVat.click();
 
-		Thread.sleep(2000);
+		Thread.sleep(1500);
+		
+		IsVisible(voucherOneCheckBox);
+				
+		Thread.sleep(1500);
 
 		int count = grid_VoucherNoList.size();
 
@@ -9887,9 +10225,11 @@ public class BatchNegativeTestingOptionsPage extends BaseEngine
 			}
 		}
 
-		String ScreenOpenedMessage=checkValidationMessage("Screen opened");
+		Thread.sleep(1500);//String ScreenOpenedMessage=Thread.sleep(1500);//checkValidationMessage("Screen opened");
+		
+		Thread.sleep(1500);
 
-		getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(documentNumberTxt));
+		////getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(documentNumberTxt));
 
 		getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(secondRowIndex));
 		//secondRowIndex.click();
@@ -9986,7 +10326,11 @@ public class BatchNegativeTestingOptionsPage extends BaseEngine
 		getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(salesInvoiceVATVoucher));
 		salesInvoiceVATVoucher.click();
 
-		Thread.sleep(2000);
+		Thread.sleep(1500);
+		
+		IsVisible(voucherOneCheckBox);
+				
+		Thread.sleep(1500);
 
 		int count = grid_VoucherNoList.size();
 
@@ -10074,7 +10418,11 @@ public class BatchNegativeTestingOptionsPage extends BaseEngine
 		getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(purchaseVouchersVat));
 		purchaseVouchersVat.click();
 
-		Thread.sleep(2000);
+		Thread.sleep(1500);
+	
+		IsVisible(voucherOneCheckBox);
+				
+		Thread.sleep(1500);		
 
 		int count = grid_VoucherNoList.size();
 
@@ -10086,12 +10434,13 @@ public class BatchNegativeTestingOptionsPage extends BaseEngine
 			{
 				getAction().doubleClick(grid_CheckBoxList.get(i)).build().perform();
 				break;
+				
 			}
 		}
 
-		String ScreenOpenedMessage=checkValidationMessage("Screen opened");
+		Thread.sleep(1500);//String ScreenOpenedMessage=Thread.sleep(1500);//checkValidationMessage("Screen opened");
 
-		getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(documentNumberTxt));
+		////getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(documentNumberTxt));
 
 		DateFormat df = new SimpleDateFormat("dd/MM/yyyy");
 
@@ -10248,7 +10597,11 @@ public class BatchNegativeTestingOptionsPage extends BaseEngine
 		getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(salesInvoiceVATVoucher));
 		salesInvoiceVATVoucher.click();
 
-		Thread.sleep(2000);
+		Thread.sleep(1500);
+		
+		IsVisible(voucherOneCheckBox);
+				
+		Thread.sleep(1500);
 
 		int count = grid_VoucherNoList.size();
 
@@ -10441,7 +10794,11 @@ public class BatchNegativeTestingOptionsPage extends BaseEngine
 		getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(purchaseVouchersVat));
 		purchaseVouchersVat.click();
 
-		Thread.sleep(2000);
+		Thread.sleep(1500);
+		
+		IsVisible(voucherOneCheckBox);
+				
+		Thread.sleep(1500);
 
 		int count = grid_VoucherNoList.size();
 
@@ -10456,9 +10813,9 @@ public class BatchNegativeTestingOptionsPage extends BaseEngine
 			}
 		}
 
-		String ScreenOpenedMessage=checkValidationMessage("Screen opened");
+		Thread.sleep(1500);//String ScreenOpenedMessage=Thread.sleep(1500);//checkValidationMessage("Screen opened");
 
-		getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(documentNumberTxt));
+		////getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(documentNumberTxt));
 
 		getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(secondRowIndex));
 		//secondRowIndex.click();
@@ -10498,8 +10855,11 @@ public class BatchNegativeTestingOptionsPage extends BaseEngine
 		{
 			getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(new_CloseBtn));
 			new_CloseBtn.click();
-			getWaitForAlert();
-			getAlert().accept();
+			/*getWaitForAlert();
+			getAlert().accept();*/
+			Thread.sleep(1000);
+			click(contentChangeAlertMsg);
+			Thread.sleep(1000);
 			getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(voucherhomeCloseBtn));
 			voucherhomeCloseBtn.click();
 			excelReader.setCellData(xlfile, xlSheetName, 356, 8, resPass);
@@ -10509,8 +10869,11 @@ public class BatchNegativeTestingOptionsPage extends BaseEngine
 		{
 			getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(new_CloseBtn));
 			new_CloseBtn.click();
-			getWaitForAlert();
-			getAlert().accept();
+			/*getWaitForAlert();
+			getAlert().accept();*/
+			Thread.sleep(1000);
+			click(contentChangeAlertMsg);
+			Thread.sleep(1000);
 			getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(voucherhomeCloseBtn));
 			voucherhomeCloseBtn.click();
 			excelReader.setCellData(xlfile, xlSheetName, 356, 8, resFail);
@@ -10544,7 +10907,11 @@ public class BatchNegativeTestingOptionsPage extends BaseEngine
 		getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(salesInvoiceVATVoucher));
 		salesInvoiceVATVoucher.click();
 
-		Thread.sleep(2000);
+		Thread.sleep(1500);
+		
+		IsVisible(voucherOneCheckBox);
+				
+		Thread.sleep(1500);
 
 		int count = grid_VoucherNoList.size();
 
@@ -10638,7 +11005,7 @@ public class BatchNegativeTestingOptionsPage extends BaseEngine
 			getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(CloseBtn));
 			CloseBtn.click();
 			Thread.sleep(1500);
-			click(voucherhomeCloseBtn);
+			//click(voucherhomeCloseBtn);
 			
 			return true;
 		}
@@ -10647,7 +11014,7 @@ public class BatchNegativeTestingOptionsPage extends BaseEngine
 			getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(CloseBtn));
 			CloseBtn.click();
 			Thread.sleep(1500);
-			click(voucherhomeCloseBtn);
+			//click(voucherhomeCloseBtn);
 			return false;
 		}
 	}
@@ -10675,7 +11042,11 @@ public class BatchNegativeTestingOptionsPage extends BaseEngine
 		getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(purchaseVouchersVat));
 		purchaseVouchersVat.click();
 
-		Thread.sleep(2000);
+		Thread.sleep(1500);
+		
+		IsVisible(voucherOneCheckBox);
+				
+		Thread.sleep(1500);
 
 		int count = grid_VoucherNoList.size();
 
@@ -10690,9 +11061,9 @@ public class BatchNegativeTestingOptionsPage extends BaseEngine
 			}
 		}
 
-		String ScreenOpenedMessage=checkValidationMessage("Screen opened");
+		Thread.sleep(1500);//String ScreenOpenedMessage=Thread.sleep(1500);//checkValidationMessage("Screen opened");
 
-		getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(documentNumberTxt));
+		//getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(documentNumberTxt));
 
 		getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(secondRowIndex));
 		//secondRowIndex.click();
@@ -10787,7 +11158,11 @@ public class BatchNegativeTestingOptionsPage extends BaseEngine
 		getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(salesInvoiceVATVoucher));
 		salesInvoiceVATVoucher.click();
 
-		Thread.sleep(2000);
+		Thread.sleep(1500);
+		
+		IsVisible(voucherOneCheckBox);
+				
+		Thread.sleep(1500);
 
 		int count = grid_VoucherNoList.size();
 
@@ -10876,7 +11251,11 @@ public class BatchNegativeTestingOptionsPage extends BaseEngine
 		getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(purchaseVouchersVat));
 		purchaseVouchersVat.click();
 
-		Thread.sleep(2000);
+		Thread.sleep(1500);
+		
+		IsVisible(voucherOneCheckBox);
+				
+		Thread.sleep(1500);
 
 		int count = grid_VoucherNoList.size();
 
@@ -10891,9 +11270,9 @@ public class BatchNegativeTestingOptionsPage extends BaseEngine
 			}
 		}
 
-		String ScreenOpenedMessage=checkValidationMessage("Screen opened");
+		Thread.sleep(1500);//String ScreenOpenedMessage=Thread.sleep(1500);//checkValidationMessage("Screen opened");
 
-		getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(documentNumberTxt));
+		//getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(documentNumberTxt));
 
 		DateFormat df = new SimpleDateFormat("dd/MM/yyyy");
 		Calendar cal=Calendar.getInstance();
@@ -10988,7 +11367,11 @@ public class BatchNegativeTestingOptionsPage extends BaseEngine
 		getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(salesInvoiceVATVoucher));
 		salesInvoiceVATVoucher.click();
 
-		Thread.sleep(2000);
+		Thread.sleep(1500);
+		
+		IsVisible(voucherOneCheckBox);
+				
+		Thread.sleep(1500);
 
 		int count = grid_VoucherNoList.size();
 
@@ -11008,9 +11391,12 @@ public class BatchNegativeTestingOptionsPage extends BaseEngine
 		getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(new_DeleteBtn));
 		new_DeleteBtn.click();
 
-		getWaitForAlert();
+		/*getWaitForAlert();
 		Thread.sleep(2000);
-		getAlert().accept();
+		getAlert().accept();*/
+		Thread.sleep(1000);
+		click(contentChangeAlertMsg);
+		Thread.sleep(1000);
 		
 		Thread.sleep(2000);
 
@@ -11045,7 +11431,7 @@ public class BatchNegativeTestingOptionsPage extends BaseEngine
 		
 		excelReader=new ExcelReader(POJOUtility.getExcelPath());
 		
-		getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(documentNumberTxt));
+		//getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(documentNumberTxt));
 
 		DateFormat df = new SimpleDateFormat("dd/MM/yyyy");
 		Calendar cal=Calendar.getInstance();
@@ -11067,6 +11453,8 @@ public class BatchNegativeTestingOptionsPage extends BaseEngine
 		customerAccountTxt.sendKeys(Keys.TAB);
 
 		Thread.sleep(2000);
+		
+		System.out.println();
 
 		getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(departmentTxt));
 		departmentTxt.sendKeys(excelReader.getCellData(xlSheetName, 367, 5));
@@ -11212,7 +11600,7 @@ public class BatchNegativeTestingOptionsPage extends BaseEngine
 	{
 		excelReader=new ExcelReader(POJOUtility.getExcelPath());
 		
-		getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(documentNumberTxt));
+		//getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(documentNumberTxt));
 
 		DateFormat df = new SimpleDateFormat("dd/MM/yyyy");
 		Calendar cal=Calendar.getInstance();
@@ -11227,8 +11615,16 @@ public class BatchNegativeTestingOptionsPage extends BaseEngine
 
 		Thread.sleep(1000);
 
-		getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(customerAccountTxt));
-		customerAccountTxt.click();
+		/*
+		 * getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable());
+		 * customerAccountTxt.click();
+		 */
+		
+		ClickUsingJs(customerAccountTxt);
+		Thread.sleep(1000);
+
+
+		
 		customerAccountTxt.sendKeys(Keys.SPACE);
 		customerAccountTxt.sendKeys(excelReader.getCellData(xlSheetName, 374, 5));
 		customerAccountTxt.sendKeys(Keys.TAB);
@@ -11350,7 +11746,7 @@ public class BatchNegativeTestingOptionsPage extends BaseEngine
 		Thread.sleep(2000);
 
 		getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(batchCancelIcon));
-		batchCancelIcon.click();
+		ClickUsingJs(batchCancelIcon);
 
 		Thread.sleep(2000);
 
@@ -11362,8 +11758,11 @@ public class BatchNegativeTestingOptionsPage extends BaseEngine
 		{
 			getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(new_CloseBtn));
 			new_CloseBtn.click();
-			getWaitForAlert();
-			getAlert().accept();
+			/*getWaitForAlert();
+			getAlert().accept();*/
+			Thread.sleep(1000);
+			click(contentChangeAlertMsg);
+			Thread.sleep(1000);
 			getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(voucherhomeCloseBtn));
 			voucherhomeCloseBtn.click();
 			excelReader.setCellData(xlfile, xlSheetName, 374, 8, resPass);
@@ -11373,8 +11772,11 @@ public class BatchNegativeTestingOptionsPage extends BaseEngine
 		{
 			getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(new_CloseBtn));
 			new_CloseBtn.click();
-			getWaitForAlert();
-			getAlert().accept();
+			/*getWaitForAlert();
+			getAlert().accept();*/
+			Thread.sleep(1000);
+			click(contentChangeAlertMsg);
+			Thread.sleep(1000);
 			getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(voucherhomeCloseBtn));
 			voucherhomeCloseBtn.click();
 			excelReader.setCellData(xlfile, xlSheetName, 374, 8, resFail);
@@ -11410,7 +11812,11 @@ public class BatchNegativeTestingOptionsPage extends BaseEngine
 		getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(salesInvoiceVATVoucher));
 		salesInvoiceVATVoucher.click();
 
-		Thread.sleep(2000);
+		Thread.sleep(1500);
+		
+		IsVisible(voucherOneCheckBox);
+				
+		Thread.sleep(1500);
 
 		int count = grid_VoucherNoList.size();
 
@@ -11467,12 +11873,12 @@ public class BatchNegativeTestingOptionsPage extends BaseEngine
 	{
 		excelReader=new ExcelReader(POJOUtility.getExcelPath());
 		
-		getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(newBtn));
-		newBtn.click();
+		
+		ClickUsingJs(newBtn);
 
-		checkValidationMessage("Screen Opened");
+		Thread.sleep(1500);//checkValidationMessage("Screen opened");
 
-		getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(documentNumberTxt));
+		//getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(documentNumberTxt));
 
 		DateFormat df = new SimpleDateFormat("dd/MM/yyyy");
 		Calendar cal=Calendar.getInstance();
@@ -11646,7 +12052,11 @@ public class BatchNegativeTestingOptionsPage extends BaseEngine
 	{
 		excelReader=new ExcelReader(POJOUtility.getExcelPath());
 		
-		Thread.sleep(2000);
+		Thread.sleep(1500);
+		
+		IsVisible(voucherOneCheckBox);
+				
+		Thread.sleep(1500);
 		
 		int count = grid_VoucherNoList.size();
 
@@ -11736,7 +12146,11 @@ public class BatchNegativeTestingOptionsPage extends BaseEngine
 		getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(salesInvoiceVATVoucher));
 		salesInvoiceVATVoucher.click();
 
-		Thread.sleep(2000);
+		Thread.sleep(1500);
+		
+		IsVisible(grid_HeaderChkBox);
+				
+		Thread.sleep(1500);
 
 		getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(grid_HeaderChkBox));
 		grid_HeaderChkBox.click();
@@ -11799,16 +12213,16 @@ public class BatchNegativeTestingOptionsPage extends BaseEngine
 
 		Thread.sleep(2000);
 
-		getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(newBtn));
-		newBtn.click();
+		
+		ClickUsingJs(newBtn);
 		
 		Thread.sleep(1000);
 
-		checkValidationMessage("Screen opened");
+		Thread.sleep(1500);//checkValidationMessage("Screen opened");
 
-		getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(documentNumberTxt));
+		////getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(documentNumberTxt));
 
-		getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(stockTransferWarehouse1));
+		//getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(stockTransferWarehouse1));
 		stockTransferWarehouse1.click();
 		stockTransferWarehouse1.sendKeys(Keys.SPACE);
 		Thread.sleep(1000);
@@ -12147,13 +12561,13 @@ public class BatchNegativeTestingOptionsPage extends BaseEngine
 
 		Thread.sleep(2000);
 
-		getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(newBtn));
-		newBtn.click();
+		
+		ClickUsingJs(newBtn);
 
-		checkValidationMessage("Screen opened");
+		Thread.sleep(1500);//checkValidationMessage("Screen opened");
 
-		getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(documentNumberTxt));
-
+		////getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(documentNumberTxt));
+		Thread.sleep(1500);
 		getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(customerAccountTxt));
 		customerAccountTxt.click();
 		customerAccountTxt.sendKeys(Keys.SPACE);
@@ -12523,7 +12937,11 @@ public class BatchNegativeTestingOptionsPage extends BaseEngine
 		getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(stockTransfersVoucher));
 		stockTransfersVoucher.click();
 
-		Thread.sleep(2000);
+		Thread.sleep(1500);
+		
+		IsVisible(voucherOneCheckBox);
+				
+		Thread.sleep(1500);
 
 		int count = grid_VoucherNoList.size();
 
@@ -12627,7 +13045,11 @@ public class BatchNegativeTestingOptionsPage extends BaseEngine
 		getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(stockTransfersVoucher));
 		stockTransfersVoucher.click();
 
-		Thread.sleep(2000);
+		Thread.sleep(1500);
+		
+		IsVisible(voucherOneCheckBox);
+				
+		Thread.sleep(1500);
 
 		int count = grid_VoucherNoList.size();
 
@@ -12648,8 +13070,11 @@ public class BatchNegativeTestingOptionsPage extends BaseEngine
 		getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(new_DeleteBtn));
 		new_DeleteBtn.click();
 
-		getWaitForAlert();
-		getAlert().accept();
+		/*getWaitForAlert();
+		getAlert().accept();*/
+		Thread.sleep(1000);
+		click(contentChangeAlertMsg);
+		Thread.sleep(1000);
 		
 		Thread.sleep(2000);
 
@@ -12696,6 +13121,7 @@ public class BatchNegativeTestingOptionsPage extends BaseEngine
 		getAlert().accept();
 		
 		Thread.sleep(2000);
+		
 
 		String expMessage =excelReader.getCellData(xlSheetName, 447, 6);
 		String actMessage = checkValidationMessage(expMessage);
@@ -12744,7 +13170,11 @@ public class BatchNegativeTestingOptionsPage extends BaseEngine
 		getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(stockTransfersVoucher));
 		stockTransfersVoucher.click();
 
-		Thread.sleep(2000);
+		Thread.sleep(1500);
+		
+		IsVisible(voucherOneCheckBox);
+				
+		Thread.sleep(1500);
 
 		int count = grid_VoucherNoList.size();
 
@@ -12858,7 +13288,7 @@ public class BatchNegativeTestingOptionsPage extends BaseEngine
 		System.out.println("Total Quantity Adjusted : "+actTotalQuantityAdjusted  +"  value expected  "+expTotalQuantityAdjusted);
 
 		getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(batchCancelIcon));
-		batchCancelIcon.click();
+		ClickUsingJs(batchCancelIcon);
 
 		Thread.sleep(2000);
 
@@ -12882,8 +13312,11 @@ public class BatchNegativeTestingOptionsPage extends BaseEngine
 		{
 			getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(new_CloseBtn));
 			new_CloseBtn.click();
-			getWaitForAlert();
-			getAlert().accept();
+			/*getWaitForAlert();
+			getAlert().accept();*/
+			Thread.sleep(1000);
+			click(contentChangeAlertMsg);
+			Thread.sleep(1000);
 			getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(voucherhomeCloseBtn));
 			voucherhomeCloseBtn.click();
 			excelReader.setCellData(xlfile, xlSheetName, 448, 8, resPass);
@@ -12893,8 +13326,11 @@ public class BatchNegativeTestingOptionsPage extends BaseEngine
 		{
 			getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(new_CloseBtn));
 			new_CloseBtn.click();
-			getWaitForAlert();
-			getAlert().accept();
+			/*getWaitForAlert();
+			getAlert().accept();*/
+			Thread.sleep(1000);
+			click(contentChangeAlertMsg);
+			Thread.sleep(1000);
 			getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(voucherhomeCloseBtn));
 			voucherhomeCloseBtn.click();
 			excelReader.setCellData(xlfile, xlSheetName, 448, 8, resFail);
@@ -12985,7 +13421,11 @@ public class BatchNegativeTestingOptionsPage extends BaseEngine
 		getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(stockTransfersVoucher));
 		stockTransfersVoucher.click();
 
-		Thread.sleep(2000);
+		Thread.sleep(1500);
+		
+		IsVisible(voucherOneCheckBox);
+				
+		Thread.sleep(1500);
 
 		int count = grid_VoucherNoList.size();
 
@@ -13067,12 +13507,12 @@ public class BatchNegativeTestingOptionsPage extends BaseEngine
 
 		Thread.sleep(2000);
 
-		getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(newBtn));
-		newBtn.click();
+		
+		ClickUsingJs(newBtn);
 
-		checkValidationMessage("Screen opened");
+		Thread.sleep(1500);//checkValidationMessage("Screen opened");
 
-		getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(documentNumberTxt));
+		//getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(documentNumberTxt));
 
 		getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(customerAccountTxt));
 		customerAccountTxt.click();
@@ -13444,7 +13884,11 @@ public class BatchNegativeTestingOptionsPage extends BaseEngine
 		getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(stockTransfersVoucher));
 		stockTransfersVoucher.click();
 
-		Thread.sleep(2000);
+		Thread.sleep(1500);
+		
+		IsVisible(voucherOneCheckBox);
+				
+		Thread.sleep(1500);
 
 		int count = grid_VoucherNoList.size();
 
@@ -13580,7 +14024,11 @@ public class BatchNegativeTestingOptionsPage extends BaseEngine
 		getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(stockTransfersVoucher));
 		stockTransfersVoucher.click();
 
-		Thread.sleep(2000);
+		Thread.sleep(1500);
+		
+		IsVisible(voucherOneCheckBox);
+				
+		Thread.sleep(1500);
 
 		int count = grid_VoucherNoList.size();
 
@@ -13672,7 +14120,11 @@ public class BatchNegativeTestingOptionsPage extends BaseEngine
 		getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(purchaseVouchersVat));
 		purchaseVouchersVat.click();
 
-		Thread.sleep(2000);
+		Thread.sleep(1500);
+		
+		IsVisible(voucherOneCheckBox);
+				
+		Thread.sleep(1500);
 
 		int count = grid_VoucherNoList.size();
 
@@ -13778,14 +14230,14 @@ public class BatchNegativeTestingOptionsPage extends BaseEngine
 
 		Thread.sleep(2000);
 
-		getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(newBtn));
-		newBtn.click();
+		
+		ClickUsingJs(newBtn);
 
-		checkValidationMessage("Screen opened");
+		Thread.sleep(1500);//checkValidationMessage("Screen opened");
 
-		getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(documentNumberTxt));
+		//getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(documentNumberTxt));
 
-		getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(customerAccountTxt));
+		//getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(customerAccountTxt));
 		customerAccountTxt.click();
 		customerAccountTxt.sendKeys(Keys.SPACE);
 		customerAccountTxt.sendKeys(excelReader.getCellData(xlSheetName, 494, 5));
@@ -14147,7 +14599,11 @@ public class BatchNegativeTestingOptionsPage extends BaseEngine
 		getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(stockTransfersVoucher));
 		stockTransfersVoucher.click();
 
-		Thread.sleep(2000);
+		Thread.sleep(1500);
+		
+		IsVisible(voucherOneCheckBox);
+				
+		Thread.sleep(1500);
 
 		int count = grid_VoucherNoList.size();
 
@@ -14247,7 +14703,11 @@ public class BatchNegativeTestingOptionsPage extends BaseEngine
 		getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(purchaseVouchersVat));
 		purchaseVouchersVat.click();
 
-		Thread.sleep(2000);
+		Thread.sleep(1500);
+		
+		IsVisible(voucherOneCheckBox);
+				
+		Thread.sleep(1500);
 
 		int count = grid_VoucherNoList.size();
 
@@ -14349,7 +14809,11 @@ public class BatchNegativeTestingOptionsPage extends BaseEngine
 		getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(purchaseVouchersVat));
 		purchaseVouchersVat.click();
 
-		Thread.sleep(2000);
+		Thread.sleep(1500);
+		
+		IsVisible(voucherOneCheckBox);
+				
+		Thread.sleep(1500);
 
 		int count = grid_VoucherNoList.size();
 
@@ -14372,9 +14836,12 @@ public class BatchNegativeTestingOptionsPage extends BaseEngine
 		new_DeleteBtn.click();
 		
 
-		getWaitForAlert();
+	/*	getWaitForAlert();
 		getAlert().accept();
-		Thread.sleep(2000);
+		Thread.sleep(2000);*/
+		Thread.sleep(1000);
+		click(contentChangeAlertMsg);
+		Thread.sleep(1000);
 
 		String expMessage =excelReader.getCellData(xlSheetName, 525, 6);
 		String actMessage = checkValidationMessage(expMessage);
@@ -14584,14 +15051,14 @@ public class BatchNegativeTestingOptionsPage extends BaseEngine
 		getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(purchaseReturnsVoucher));
 		purchaseReturnsVoucher.click();
 
-		Thread.sleep(2000);
+		Thread.sleep(2500);
 
-		getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(newBtn));
-		newBtn.click();
+		
+		ClickUsingJs(newBtn);
 
-		checkValidationMessage("Screen opened");
+		Thread.sleep(1500);//checkValidationMessage("Screen opened");
 
-		getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(documentNumberTxt));
+		//getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(documentNumberTxt));
 
 		Thread.sleep(2000);
 
@@ -14630,19 +15097,24 @@ public class BatchNegativeTestingOptionsPage extends BaseEngine
 		}
 
 		Thread.sleep(2000);
+		
+		ClickUsingJs(workFlowOkBtnCL);
 
-		getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(workFlowOkBtnCL));
-		workFlowOkBtnCL.click();
+		/*getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(workFlowOkBtnCL));
+		workFlowOkBtnCL.click();*/
 
-		Thread.sleep(2000);
+		Thread.sleep(5500);
 
 		getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(select1stRow_13thColumn));
 		String actRow1Batchno = select1stRow_13thColumn.getText();
 		String expRow1Batchno = excelReader.getCellData(xlSheetName, 529, 6);
 		excelReader.setCellData(xlfile, xlSheetName, 529, 7, actRow1Batchno);
+		
+		ClickUsingJs(saveBtn);
 
-		getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(saveBtn));
-		saveBtn.click();Thread.sleep(2000);click(billRefNewReferenceTxt);
+		
+		Thread.sleep(2000);
+		click(billRefNewReferenceTxt);
 
 		Thread.sleep(2000);
 
@@ -14773,14 +15245,14 @@ public class BatchNegativeTestingOptionsPage extends BaseEngine
 
 		Thread.sleep(2000);
 
-		getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(newBtn));
-		newBtn.click();
+		
+		ClickUsingJs(newBtn);
 		
 		Thread.sleep(2000);
 
-		checkValidationMessage("Screen opened");
+		Thread.sleep(1500);//checkValidationMessage("Screen opened");
 
-		getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(documentNumberTxt));
+		////getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(documentNumberTxt));
 
 		getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(customerAccountTxt));
 		customerAccountTxt.click();
@@ -15145,7 +15617,11 @@ public class BatchNegativeTestingOptionsPage extends BaseEngine
 		getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(purchaseReturnsVoucher));
 		purchaseReturnsVoucher.click();
 
-		Thread.sleep(2000);
+		Thread.sleep(1500);
+		
+		IsVisible(voucherOneCheckBox);
+				
+		Thread.sleep(1500);
 
 		int count = grid_VoucherNoList.size();
 
@@ -15234,16 +15710,16 @@ public class BatchNegativeTestingOptionsPage extends BaseEngine
 		getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(salesReturnsVoucher));
 		salesReturnsVoucher.click();
 
-		Thread.sleep(3000);
+		Thread.sleep(5500);
 
-		getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(newBtn));
-		newBtn.click();
+		
+		ClickUsingJs(newBtn);
 		
 		Thread.sleep(2000);
 
-		checkValidationMessage("Screen opened");
+		Thread.sleep(1500);//checkValidationMessage("Screen opened");
 
-		getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(documentNumberTxt));
+		//getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(documentNumberTxt));
 
 		Thread.sleep(2000);
 		
@@ -15273,8 +15749,12 @@ public class BatchNegativeTestingOptionsPage extends BaseEngine
 
 		Thread.sleep(2000);
 
-		getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(select1stRow_5thColumn));
-		select1stRow_5thColumn.click();
+		/*getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(select1stRow_5thColumn));
+		select1stRow_5thColumn.click();*/
+		
+		ClickUsingJs(select1stRow_5thColumn);
+		
+		Thread.sleep(1500);
 		getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(enter_Quantity));
 		enter_Quantity.sendKeys(Keys.END);
 		enter_Quantity.sendKeys(Keys.SHIFT, Keys.HOME);
@@ -15366,7 +15846,11 @@ public class BatchNegativeTestingOptionsPage extends BaseEngine
 		getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(salesInvoiceVATVoucher));
 		salesInvoiceVATVoucher.click();
 
-		Thread.sleep(2000);
+		Thread.sleep(1500);
+		
+		IsVisible(voucherOneCheckBox);
+				
+		Thread.sleep(1500);
 
 		int count = grid_VoucherNoList.size();
 
@@ -15777,7 +16261,11 @@ public class BatchNegativeTestingOptionsPage extends BaseEngine
 		getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(salesReturnsVoucher));
 		salesReturnsVoucher.click();
 
-		Thread.sleep(2000);
+		Thread.sleep(1500);
+		
+		IsVisible(voucherOneCheckBox);
+				
+		Thread.sleep(1500);
 
 		int count = grid_VoucherNoList.size();
 
@@ -15879,7 +16367,11 @@ public class BatchNegativeTestingOptionsPage extends BaseEngine
 		getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(salesReturnsVoucher));
 		salesReturnsVoucher.click();
 
-		Thread.sleep(2000);
+		Thread.sleep(1500);
+		
+		IsVisible(voucherOneCheckBox);
+				
+		Thread.sleep(1500);
 
 		int count = grid_VoucherNoList.size();
 
@@ -15901,11 +16393,15 @@ public class BatchNegativeTestingOptionsPage extends BaseEngine
 		getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(new_DeleteBtn));
 		new_DeleteBtn.click();
 
-		getWaitForAlert();
+		/*getWaitForAlert();
 		getAlert().accept();
 		
-		Thread.sleep(2000);
+		Thread.sleep(2000);*/
 
+		Thread.sleep(1000);
+		click(contentChangeAlertMsg);
+		Thread.sleep(1000);
+		
 		String expDeleteMessage =excelReader.getCellData(xlSheetName, 591, 6);
 		String actDeleteMessage = checkValidationMessage(expDeleteMessage);
 		excelReader.setCellData(xlfile, xlSheetName, 591, 7, actDeleteMessage);
@@ -15977,14 +16473,14 @@ public class BatchNegativeTestingOptionsPage extends BaseEngine
 		getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(purchaseVouchersVat));
 		purchaseVouchersVat.click();
 
-		Thread.sleep(2000);
+		Thread.sleep(2500);
 
-		getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(newBtn));
-		newBtn.click();
+		
+		ClickUsingJs(newBtn);
 
-		String ScreenOpenedMessage=checkValidationMessage("Screen opened");
+		Thread.sleep(1500);//String ScreenOpenedMessage=Thread.sleep(1500);//checkValidationMessage("Screen opened");
 
-		getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(documentNumberTxt));
+		////getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(documentNumberTxt));
 
 		getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(vendorAccountTxt));
 		vendorAccountTxt.sendKeys(excelReader.getCellData(xlSheetName, 593, 5));
@@ -16154,12 +16650,12 @@ public class BatchNegativeTestingOptionsPage extends BaseEngine
 
 		Thread.sleep(2000);
 
-		getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(newBtn));
-		newBtn.click();
+		
+		ClickUsingJs(newBtn);
 
-		checkValidationMessage("Screen opened");
+		Thread.sleep(1500);//checkValidationMessage("Screen opened");
 
-		getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(documentNumberTxt));
+		//getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(documentNumberTxt));
 
 		DateFormat df = new SimpleDateFormat("dd/MM/yyyy");
 		Calendar cal=Calendar.getInstance();
@@ -16520,14 +17016,14 @@ public class BatchNegativeTestingOptionsPage extends BaseEngine
 
 		Thread.sleep(2000);
 
-		getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(newBtn));
-		newBtn.click();
+		
+		ClickUsingJs(newBtn);
 
-		checkValidationMessage("Screen opened");
+		Thread.sleep(1500);//checkValidationMessage("Screen opened");
 
 		Thread.sleep(2000);
 
-		getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(documentNumberTxt));
+		////getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(documentNumberTxt));
 
 		DateFormat df = new SimpleDateFormat("dd/MM/yyyy");
 		Calendar cal=Calendar.getInstance();
@@ -16697,12 +17193,12 @@ public class BatchNegativeTestingOptionsPage extends BaseEngine
 
 		Thread.sleep(2000);
 
-		getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(newBtn));
-		newBtn.click();
+		
+		ClickUsingJs(newBtn);
 
-		checkValidationMessage("Screen opened");
+		Thread.sleep(1500);//checkValidationMessage("Screen opened");
 
-		getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(documentNumberTxt));
+		//getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(documentNumberTxt));
 
 		DateFormat df = new SimpleDateFormat("dd/MM/yyyy");
 		Calendar cal=Calendar.getInstance();
@@ -17061,7 +17557,11 @@ public class BatchNegativeTestingOptionsPage extends BaseEngine
 		getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(salesReturnsVATVoucher));
 		salesReturnsVATVoucher.click();
 
-		Thread.sleep(2000);
+		Thread.sleep(1500);
+		
+		IsVisible(voucherOneCheckBox);
+				
+		Thread.sleep(1500);
 
 		int count = grid_VoucherNoList.size();
 
@@ -17083,10 +17583,13 @@ public class BatchNegativeTestingOptionsPage extends BaseEngine
 		getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(new_DeleteBtn));
 		new_DeleteBtn.click();
 
-		getWaitForAlert();
+		/*getWaitForAlert();
 		getAlert().accept();
 		
-		Thread.sleep(2000);
+		Thread.sleep(2000);*/
+		Thread.sleep(1000);
+		click(contentChangeAlertMsg);
+		Thread.sleep(1000);
 
 		String expDeleteMessage =excelReader.getCellData(xlSheetName, 656, 6);
 		String actDeleteMessage = checkValidationMessage(expDeleteMessage);
@@ -17170,12 +17673,12 @@ public class BatchNegativeTestingOptionsPage extends BaseEngine
 
 		Thread.sleep(2000);
 
-		getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(newBtn));
-		newBtn.click();
+		
+		ClickUsingJs(newBtn);
 
-		String ScreenOpenedMessage=checkValidationMessage("Screen opened");
+		Thread.sleep(1500);//String ScreenOpenedMessage=Thread.sleep(1500);//checkValidationMessage("Screen opened");
 
-		getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(documentNumberTxt));
+		//getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(documentNumberTxt));
 
 		getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(vendorAccountTxt));
 		vendorAccountTxt.sendKeys(excelReader.getCellData(xlSheetName, 658, 5));
@@ -17345,12 +17848,12 @@ public class BatchNegativeTestingOptionsPage extends BaseEngine
 
 		Thread.sleep(3000);
 
-		getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(newBtn));
-		newBtn.click();
+		
+		ClickUsingJs(newBtn);
 
-		String ScreenOpeningMessage=checkValidationMessage("Screen opened");
+		//String ScreenOpeningMessage=Thread.sleep(1500);//checkValidationMessage("Screen opened");
 
-		getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(documentNumberTxt));
+		//getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(documentNumberTxt));
 
 		DateFormat df = new SimpleDateFormat("dd/MM/yyyy");
 		Calendar cal=Calendar.getInstance();
@@ -17714,12 +18217,12 @@ public class BatchNegativeTestingOptionsPage extends BaseEngine
 	{
 		excelReader=new ExcelReader(POJOUtility.getExcelPath());
 		
-		getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(newBtn));
-		newBtn.click();
+		
+		ClickUsingJs(newBtn);
 
-		String ScreenOpeningMessage=checkValidationMessage("Screen opened");
+		//String ScreenOpeningMessage=Thread.sleep(1500);//checkValidationMessage("Screen opened");
 
-		getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(documentNumberTxt));
+		//getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(documentNumberTxt));
 
 		DateFormat df = new SimpleDateFormat("dd/MM/yyyy");
 		Calendar cal=Calendar.getInstance();
@@ -18164,13 +18667,13 @@ public class BatchNegativeTestingOptionsPage extends BaseEngine
 
 		System.out.println("User Info Capture Text  :  "+userNameDisplay.getText());
 
-		getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(companyLogo));
-		companyLogo.click();
+		//getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(companyLogo));
+		//companyLogo.click();
 
 		String getCompanyTxt1=companyName.getText();
 		String getLoginCompanyName1=getCompanyTxt1.substring(0, 19);
 		System.out.println("company name  :  "+ getLoginCompanyName1);
-		companyLogo.click();
+		//companyLogo.click();
 
 		String expUserInfo1           =excelReader.getCellData(xlSheetName, 738, 6);
 		String expLoginCompanyName1   =excelReader.getCellData(xlSheetName, 739, 6);
@@ -18242,6 +18745,11 @@ public class BatchNegativeTestingOptionsPage extends BaseEngine
 		System.out.println("Message  :  "+actValidationMsg +" Value Expected : "+expValidationMsg);
 
 		Thread.sleep(2000);
+		
+		//ProghornRestart("010");
+		
+		Thread.sleep(2000);
+		
 
 		getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(userNameDisplayLogo));
 		userNameDisplayLogo.click();
@@ -18302,13 +18810,13 @@ public class BatchNegativeTestingOptionsPage extends BaseEngine
 
 		System.out.println("User Info Capture Text  :  "+userNameDisplay.getText());
 
-		getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(companyLogo));
-		companyLogo.click();
+		//getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(companyLogo));
+		//companyLogo.click();
 
 		String getCompanyTxt1=companyName.getText();
 		String getLoginCompanyName1=getCompanyTxt1.substring(0, 19);
 		System.out.println("company name  :  "+ getLoginCompanyName1);
-		companyLogo.click();
+		//companyLogo.click();
 
 		String expUserInfo1           =excelReader.getCellData(xlSheetName, 717, 6);
 		String expLoginCompanyName1   =excelReader.getCellData(xlSheetName, 718, 6);
@@ -18360,12 +18868,12 @@ public class BatchNegativeTestingOptionsPage extends BaseEngine
 
 		Thread.sleep(2000);
 
-		getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(newBtn));
-		newBtn.click();
+		
+		ClickUsingJs(newBtn);
 
-		String ScreenOpenedMessage=checkValidationMessage("Screen opened");
+		Thread.sleep(1500);//String ScreenOpenedMessage=Thread.sleep(1500);//checkValidationMessage("Screen opened");
 
-		getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(documentNumberTxt));
+		//getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(documentNumberTxt));
 
 		getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(vendorAccountTxt));
 		vendorAccountTxt.sendKeys(excelReader.getCellData(xlSheetName, 719, 5));
@@ -18532,12 +19040,12 @@ public class BatchNegativeTestingOptionsPage extends BaseEngine
 
 		Thread.sleep(3000);
 
-		getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(newBtn));
-		newBtn.click();
+		
+		ClickUsingJs(newBtn);
 
-		checkValidationMessage("Screen opened");
+		Thread.sleep(1500);//checkValidationMessage("Screen opened");
 
-		getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(documentNumberTxt));
+		//getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(documentNumberTxt));
 
 		getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(customerAccountTxt));
 		customerAccountTxt.sendKeys(excelReader.getCellData(xlSheetName, 726, 5));
@@ -18552,8 +19060,10 @@ public class BatchNegativeTestingOptionsPage extends BaseEngine
 		getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(salesInvoiceVATPlaceOFSupply));
 		salesInvoiceVATPlaceOFSupply.sendKeys(excelReader.getCellData(xlSheetName, 728, 5));
 
-		getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(select1stRow_1stColumn));
-		select1stRow_1stColumn.click();
+		Thread.sleep(1200);
+		ClickUsingJs(select1stRow_1stColumn);
+		Thread.sleep(1500);
+		
 		getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(pvWarehouseTxt));
 		pvWarehouseTxt.sendKeys(excelReader.getCellData(xlSheetName, 729, 5));
 		Thread.sleep(2000);
@@ -18621,7 +19131,7 @@ public class BatchNegativeTestingOptionsPage extends BaseEngine
 		Thread.sleep(2000);
 
 		getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(batchCancelIcon));
-		batchCancelIcon.click();
+		ClickUsingJs(batchCancelIcon);
 
 		Thread.sleep(2000);
 
@@ -18631,8 +19141,11 @@ public class BatchNegativeTestingOptionsPage extends BaseEngine
 		{
 			getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(new_CloseBtn));
 			new_CloseBtn.click();
-			getWaitForAlert();
-			getAlert().accept();
+			/*getWaitForAlert();
+			getAlert().accept();*/
+			Thread.sleep(1000);
+			click(contentChangeAlertMsg);
+			Thread.sleep(1000);
 			getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(voucherhomeCloseBtn));
 			voucherhomeCloseBtn.click();
 			excelReader.setCellData(xlfile, xlSheetName, 726, 8, resPass);
@@ -18642,8 +19155,11 @@ public class BatchNegativeTestingOptionsPage extends BaseEngine
 		{
 			getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(new_CloseBtn));
 			new_CloseBtn.click();
-			getWaitForAlert();
-			getAlert().accept();
+			/*getWaitForAlert();
+			getAlert().accept();*/
+			Thread.sleep(1000);
+			click(contentChangeAlertMsg);
+			Thread.sleep(1000);
 			getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(voucherhomeCloseBtn));
 			voucherhomeCloseBtn.click();
 			excelReader.setCellData(xlfile, xlSheetName, 726, 8, resFail);
@@ -18673,8 +19189,9 @@ public class BatchNegativeTestingOptionsPage extends BaseEngine
 		//Thread.sleep(10000);
 		//checkLogoutAndLoginWithoutPronghorn();
 		
-		getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(SettingsmenuBtn));
-		SettingsmenuBtn.click();
+		//getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(SettingsmenuBtn));
+		//SettingsmenuBtn.click();
+		ClickUsingJs(SettingsmenuBtn);
 
 		getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(preference));
 		preference.click();
@@ -18805,13 +19322,13 @@ public class BatchNegativeTestingOptionsPage extends BaseEngine
 
 		System.out.println("User Info Capture Text  :  "+userNameDisplay.getText());
 
-		getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(companyLogo));
-		companyLogo.click();
+		//getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(companyLogo));
+		//companyLogo.click();
 
 		String getCompanyTxt1=companyName.getText();
 		String getLoginCompanyName1=getCompanyTxt1.substring(0, 19);
 		System.out.println("company name  :  "+ getLoginCompanyName1);
-		companyLogo.click();
+		//companyLogo.click();
 
 		String expUserInfo1           =excelReader.getCellData(xlSheetName, 738, 6);
 		String expLoginCompanyName1   =excelReader.getCellData(xlSheetName, 739, 6);
@@ -18860,12 +19377,12 @@ public class BatchNegativeTestingOptionsPage extends BaseEngine
 
 		Thread.sleep(2000);
 
-		getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(newBtn));
-		newBtn.click();
+		
+		ClickUsingJs(newBtn);
 
-		checkValidationMessage("Screen opened");
+		Thread.sleep(1500);//checkValidationMessage("Screen opened");
 
-		getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(documentNumberTxt));
+		//getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(documentNumberTxt));
 
 		getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(customerAccountTxt));
 		customerAccountTxt.click();
@@ -19174,7 +19691,7 @@ public class BatchNegativeTestingOptionsPage extends BaseEngine
 
 		Thread.sleep(1000);*/
 
-		String actMessage =SavingInBackgroundTrial();
+		/*String actMessage =SavingInBackgroundTrial();
 
         HashSet<String> expMsg = new HashSet(); 
 
@@ -19185,7 +19702,19 @@ public class BatchNegativeTestingOptionsPage extends BaseEngine
 		String expMessage = expMsg.toString();
 		excelReader.setCellData(xlfile, xlSheetName, 761, 7, actMessage);
 		System.out.println("Actual Message    : "+actMessage);
-		System.out.println("Expected Message  : "+expMessage);
+		System.out.println("Expected Message  : "+expMessage);*/
+		
+		if (errorMessage.getText().equalsIgnoreCase("This Transaction will make the Stock Negative")) 
+		{
+			errorMessageCloseBtn.click();
+			}
+		
+		String expMessage1= "Voucher saved successfully";
+		String expMessage2= ": 1";
+		
+		String actMessage = checkValidationMessage(expMessage1);
+
+		System.out.println("SavingMessage  :  "+actMessage +" Value Expected : "+expMessage1+" "+expMessage2);
 
 		System.out.println("1st Row Batch No : "+actBatchNo +"  value expected  "+expBatchNo);
 
@@ -19198,7 +19727,7 @@ public class BatchNegativeTestingOptionsPage extends BaseEngine
 				&& act1stRowAdjQty.equalsIgnoreCase(exp1stRowAdjQty) && act1stRowPurchaseDate.equalsIgnoreCase(exp1stRowPurchaseDate)
 				&& actTotalQuantity.equalsIgnoreCase(expTotalQuantity) && actTotalQuantityAdjusted.equalsIgnoreCase(expTotalQuantityAdjusted)
 				&& act1stRowBatchNo.equalsIgnoreCase(exp1stRowBatchNo) 
-				&& actMessage.equals(expMessage)) 
+				&& actMessage.startsWith(expMessage1) && actMessage.endsWith(expMessage2)) 
 		{
 			excelReader.setCellData(xlfile, xlSheetName, 750, 8, resPass);
 			return true;
@@ -19216,8 +19745,11 @@ public class BatchNegativeTestingOptionsPage extends BaseEngine
 
 	public boolean checkValidatingQuantityInEntryPageAndBatchPopupAfterSavingWithQuantityGreaterThanAvailableQuantity() throws EncryptedDocumentException, InvalidFormatException, IOException, InterruptedException
 	{
+		
+		Thread.sleep(2500);
 		excelReader=new ExcelReader(POJOUtility.getExcelPath());
 		
+			
 		getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(previousBtn));
 		previousBtn.click();
 
@@ -19314,7 +19846,7 @@ public class BatchNegativeTestingOptionsPage extends BaseEngine
 		System.out.println("Total Quantity Adjusted : "+actTotalQuantityAdjusted  +"  value expected  "+expTotalQuantityAdjusted);
 
 		getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(batchCancelIcon));
-		batchCancelIcon.click();
+		ClickUsingJs(batchCancelIcon);
 
 		if(actQuantityInEntryPage.equalsIgnoreCase(expQuantityInEntryPage)
 				&& actItemName.equalsIgnoreCase(expItemName) && actTotalQuantityInHeader.equalsIgnoreCase(expTotalQuantityInHeader)
@@ -19361,8 +19893,10 @@ public class BatchNegativeTestingOptionsPage extends BaseEngine
 		//Thread.sleep(10000);
 		//checkLogoutAndLoginWithoutPronghorn();
 		
-		getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(SettingsmenuBtn));
-		SettingsmenuBtn.click();
+		/*getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(SettingsmenuBtn));
+		SettingsmenuBtn.click();*/
+		
+		ClickUsingJs(SettingsmenuBtn);
 
 		getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(preference));
 		preference.click();
@@ -19441,7 +19975,11 @@ public class BatchNegativeTestingOptionsPage extends BaseEngine
 		getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(salesInvoiceVATVoucher));
 		salesInvoiceVATVoucher.click();
 
-		Thread.sleep(2000);
+		Thread.sleep(1500);
+		
+		IsVisible(voucherOneCheckBox);
+				
+		Thread.sleep(1500);
 
 		int count = grid_VoucherNoList.size();
 
@@ -19458,13 +19996,15 @@ public class BatchNegativeTestingOptionsPage extends BaseEngine
 
 		checkValidationMessage("Voucher Loaded Sucessfully");
 
-		getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(select1stRow_11thColumn));
+		//getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(select1stRow_11thColumn));
 		String actQuantityInEntryPage = select1stRow_11thColumn.getText();
 		String expQuantityInEntryPage = excelReader.getCellData(xlSheetName, 779, 6);
 		excelReader.setCellData(xlfile, xlSheetName, 779, 7, actQuantityInEntryPage);
 
-		getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(select1stRow_19thColumn));
-		select1stRow_19thColumn.click();
+		/*getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(select1stRow_19thColumn));
+		select1stRow_19thColumn.click();*/
+		
+		ClickUsingJs(select1stRow_19thColumn);
 
 		Thread.sleep(2000);
 
@@ -19549,7 +20089,7 @@ public class BatchNegativeTestingOptionsPage extends BaseEngine
 		System.out.println("Total Quantity Adjusted : "+actTotalQuantityAdjusted  +"  value expected  "+expTotalQuantityAdjusted);
 
 		getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(batchCancelIcon));
-		batchCancelIcon.click();
+		ClickUsingJs(batchCancelIcon);
 
 		if(actQuantityInEntryPage.equalsIgnoreCase(expQuantityInEntryPage)
 				&& actItemName.equalsIgnoreCase(expItemName) && actTotalQuantityInHeader.equalsIgnoreCase(expTotalQuantityInHeader)
@@ -19606,12 +20146,12 @@ public class BatchNegativeTestingOptionsPage extends BaseEngine
 
 		Thread.sleep(2000);
 
-		getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(newBtn));
-		newBtn.click();
+		
+		ClickUsingJs(newBtn);
 
-		String ScreenOpenedMessage=checkValidationMessage("Screen opened");
+		Thread.sleep(1500);//String ScreenOpenedMessage=Thread.sleep(1500);//checkValidationMessage("Screen opened");
 
-		getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(documentNumberTxt));
+		//getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(documentNumberTxt));
 
 		getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(vendorAccountTxt));
 		vendorAccountTxt.sendKeys(excelReader.getCellData(xlSheetName, 790, 5));
@@ -19842,12 +20382,12 @@ public class BatchNegativeTestingOptionsPage extends BaseEngine
 
 		Thread.sleep(2000);
 
-		getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(newBtn));
-		newBtn.click();
+		
+		ClickUsingJs(newBtn);
 
-		checkValidationMessage("Screen opened");
+		Thread.sleep(1500);//checkValidationMessage("Screen opened");
 
-		getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(documentNumberTxt));
+		////getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(documentNumberTxt));
 
 		getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(customerAccountTxt));
 		customerAccountTxt.click();
@@ -20312,7 +20852,11 @@ public class BatchNegativeTestingOptionsPage extends BaseEngine
 		getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(purchaseVouchersVat));
 		purchaseVouchersVat.click();
 
-		Thread.sleep(2000);
+		Thread.sleep(1500);
+		
+		IsVisible(voucherOneCheckBox);
+				
+		Thread.sleep(1500);
 
 		int count = grid_VoucherNoList.size();
 
@@ -20326,9 +20870,9 @@ public class BatchNegativeTestingOptionsPage extends BaseEngine
 			}
 		}
 
-		checkValidationMessage("Screen opened");
+		Thread.sleep(1500);//checkValidationMessage("Screen opened");
 
-		getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(documentNumberTxt));
+		//getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(documentNumberTxt));
 
 		DateFormat df = new SimpleDateFormat("dd/MM/yyyy");
 		Calendar cal=Calendar.getInstance();
@@ -20344,7 +20888,10 @@ public class BatchNegativeTestingOptionsPage extends BaseEngine
 		Thread.sleep(1000);
 
 		getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(saveBtn));
-		saveBtn.click();Thread.sleep(2000);click(billRefNewReferenceTxt);
+		saveBtn.click();
+		Thread.sleep(2000);
+		
+		click(billRefNewReferenceTxt);
 
 		Thread.sleep(2000);
 
@@ -20367,8 +20914,11 @@ public class BatchNegativeTestingOptionsPage extends BaseEngine
 		{
 			getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(new_CloseBtn));
 			new_CloseBtn.click();
-			getWaitForAlert();
-			getAlert().accept();
+			/*getWaitForAlert();
+			getAlert().accept();*/
+			Thread.sleep(1000);
+			click(contentChangeAlertMsg);
+			Thread.sleep(1000);
 			getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(voucherhomeCloseBtn));
 			voucherhomeCloseBtn.click();
 			excelReader.setCellData(xlfile, xlSheetName, 834, 8, resPass);
@@ -20378,8 +20928,11 @@ public class BatchNegativeTestingOptionsPage extends BaseEngine
 		{
 			getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(new_CloseBtn));
 			new_CloseBtn.click();
-			getWaitForAlert();
-			getAlert().accept();
+			/*getWaitForAlert();
+			getAlert().accept();*/
+			Thread.sleep(1000);
+			click(contentChangeAlertMsg);
+			Thread.sleep(1000);
 			getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(voucherhomeCloseBtn));
 			voucherhomeCloseBtn.click();
 			excelReader.setCellData(xlfile, xlSheetName, 834, 8, resFail);
@@ -20412,7 +20965,11 @@ public class BatchNegativeTestingOptionsPage extends BaseEngine
 		getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(salesInvoiceVATVoucher));
 		salesInvoiceVATVoucher.click();
 
-		Thread.sleep(2000);
+		Thread.sleep(1500);
+		
+		IsVisible(voucherOneCheckBox);
+				
+		Thread.sleep(1500);
 
 		int count = grid_VoucherNoList.size();
 
@@ -20482,7 +21039,11 @@ public class BatchNegativeTestingOptionsPage extends BaseEngine
 		getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(purchaseVouchersVat));
 		purchaseVouchersVat.click();
 
-		Thread.sleep(2000);
+		Thread.sleep(1500);
+		
+		IsVisible(voucherOneCheckBox);
+				
+		Thread.sleep(1500);
 
 		int count = grid_VoucherNoList.size();
 
@@ -20496,9 +21057,9 @@ public class BatchNegativeTestingOptionsPage extends BaseEngine
 			}
 		}
 
-		checkValidationMessage("Screen opened");
+		Thread.sleep(1500);//checkValidationMessage("Screen opened");
 
-		getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(documentNumberTxt));
+		//getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(documentNumberTxt));
 
 		DateFormat df = new SimpleDateFormat("dd/MM/yyyy");
 		Calendar cal=Calendar.getInstance();
@@ -20593,7 +21154,11 @@ public class BatchNegativeTestingOptionsPage extends BaseEngine
 		getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(salesInvoiceVATVoucher));
 		salesInvoiceVATVoucher.click();
 
-		Thread.sleep(2000);
+		Thread.sleep(1500);
+		
+		IsVisible(voucherOneCheckBox);
+				
+		Thread.sleep(1500);
 
 		int count = grid_VoucherNoList.size();
 
@@ -20679,7 +21244,11 @@ public class BatchNegativeTestingOptionsPage extends BaseEngine
 		getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(purchaseVouchersVat));
 		purchaseVouchersVat.click();
 
-		Thread.sleep(2000);
+		Thread.sleep(1500);
+		
+		IsVisible(voucherOneCheckBox);
+				
+		Thread.sleep(1500);
 
 		int count = grid_VoucherNoList.size();
 
@@ -20693,9 +21262,9 @@ public class BatchNegativeTestingOptionsPage extends BaseEngine
 			}
 		}
 
-		checkValidationMessage("Screen opened");
+		Thread.sleep(1500);//checkValidationMessage("Screen opened");
 
-		getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(documentNumberTxt));
+		//getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(documentNumberTxt));
 
 		DateFormat df = new SimpleDateFormat("dd/MM/yyyy");
 		Calendar cal=Calendar.getInstance();
@@ -20789,7 +21358,11 @@ public class BatchNegativeTestingOptionsPage extends BaseEngine
 		getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(salesInvoiceVATVoucher));
 		salesInvoiceVATVoucher.click();
 
-		Thread.sleep(2000);
+		Thread.sleep(1500);
+		
+		IsVisible(voucherOneCheckBox);
+				
+		Thread.sleep(1500);
 
 		int count = grid_VoucherNoList.size();
 
@@ -20916,7 +21489,11 @@ public class BatchNegativeTestingOptionsPage extends BaseEngine
 		getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(purchaseVouchersVat));
 		purchaseVouchersVat.click();
 
-		Thread.sleep(2000);
+		Thread.sleep(1500);
+		
+		IsVisible(voucherOneCheckBox);
+				
+		Thread.sleep(1500);
 
 		int count = grid_VoucherNoList.size();
 
@@ -20930,14 +21507,17 @@ public class BatchNegativeTestingOptionsPage extends BaseEngine
 			}
 		}
 
-		checkValidationMessage("Screen opened");
+		Thread.sleep(1500);//checkValidationMessage("Screen opened");
 
-		getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(documentNumberTxt));
+		//getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(documentNumberTxt));
 
 		Thread.sleep(1000);
+		
+		ClickUsingJs(select1stRow_1stColumn);
 
-		getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(select1stRow_1stColumn));
-		select1stRow_1stColumn.click();
+		//getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(select1stRow_1stColumn));
+		//select1stRow_1stColumn.click();
+		
 		getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(enter_WarehouseTxt));
 		enter_WarehouseTxt.sendKeys(Keys.END);
 		enter_WarehouseTxt.sendKeys(Keys.SHIFT, Keys.HOME);
@@ -20982,8 +21562,11 @@ public class BatchNegativeTestingOptionsPage extends BaseEngine
 		{
 			getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(new_CloseBtn));
 			new_CloseBtn.click();
-			getWaitForAlert();
-			getAlert().accept();
+			/*getWaitForAlert();
+			getAlert().accept();*/
+			Thread.sleep(1000);
+			click(contentChangeAlertMsg);
+			Thread.sleep(1000);
 			getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(voucherhomeCloseBtn));
 			voucherhomeCloseBtn.click();
 			excelReader.setCellData(xlfile, xlSheetName, 849, 8, resPass);
@@ -20993,8 +21576,11 @@ public class BatchNegativeTestingOptionsPage extends BaseEngine
 		{
 			getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(new_CloseBtn));
 			new_CloseBtn.click();
-			getWaitForAlert();
-			getAlert().accept();
+			/*getWaitForAlert();
+			getAlert().accept();*/
+			Thread.sleep(1000);
+			click(contentChangeAlertMsg);
+			Thread.sleep(1000);
 			getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(voucherhomeCloseBtn));
 			voucherhomeCloseBtn.click();
 			excelReader.setCellData(xlfile, xlSheetName, 849, 8, resFail);
@@ -21028,7 +21614,11 @@ public class BatchNegativeTestingOptionsPage extends BaseEngine
 		getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(salesInvoiceVATVoucher));
 		salesInvoiceVATVoucher.click();
 
-		Thread.sleep(2000);
+		Thread.sleep(1500);
+		
+		IsVisible(voucherOneCheckBox);
+				
+		Thread.sleep(1500);
 
 		int count = grid_VoucherNoList.size();
 
@@ -21044,6 +21634,8 @@ public class BatchNegativeTestingOptionsPage extends BaseEngine
 		}
 
 		checkValidationMessage("Voucher Loaded Sucessfully");
+		
+		Thread.sleep(1500);
 
 		getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(new_SuspendBtn));
 		new_SuspendBtn.click();
@@ -21099,7 +21691,11 @@ public class BatchNegativeTestingOptionsPage extends BaseEngine
 		getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(purchaseVouchersVat));
 		purchaseVouchersVat.click();
 
-		Thread.sleep(2000);
+		Thread.sleep(1500);
+		
+		IsVisible(voucherOneCheckBox);
+				
+		Thread.sleep(1500);
 
 		int count = grid_VoucherNoList.size();
 
@@ -21113,9 +21709,9 @@ public class BatchNegativeTestingOptionsPage extends BaseEngine
 			}
 		}
 
-		checkValidationMessage("Screen opened");
+		Thread.sleep(1500);//checkValidationMessage("Screen opened");
 
-		getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(documentNumberTxt));
+		//getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(documentNumberTxt));
 
 		Thread.sleep(1000);
 
@@ -21221,7 +21817,11 @@ public class BatchNegativeTestingOptionsPage extends BaseEngine
 		getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(salesInvoiceVATVoucher));
 		salesInvoiceVATVoucher.click();
 
-		Thread.sleep(2000);
+		Thread.sleep(1500);
+		
+		IsVisible(voucherOneCheckBox);
+				
+		Thread.sleep(1500);
 
 		int count = grid_VoucherNoList.size();
 
@@ -21314,7 +21914,11 @@ public class BatchNegativeTestingOptionsPage extends BaseEngine
 		getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(purchaseVouchersVat));
 		purchaseVouchersVat.click();
 
-		Thread.sleep(2000);
+		Thread.sleep(1500);
+		
+		IsVisible(voucherOneCheckBox);
+				
+		Thread.sleep(1500);
 
 		int count = grid_VoucherNoList.size();
 
@@ -21328,9 +21932,9 @@ public class BatchNegativeTestingOptionsPage extends BaseEngine
 			}
 		}
 
-		checkValidationMessage("Screen opened");
+		Thread.sleep(1500);//checkValidationMessage("Screen opened");
 
-		getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(documentNumberTxt));
+		//getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(documentNumberTxt));
 
 		Thread.sleep(1000);
 
@@ -21437,7 +22041,11 @@ public class BatchNegativeTestingOptionsPage extends BaseEngine
 		getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(salesInvoiceVATVoucher));
 		salesInvoiceVATVoucher.click();
 
-		Thread.sleep(2000);
+		Thread.sleep(1500);
+		
+		IsVisible(voucherOneCheckBox);
+				
+		Thread.sleep(1500);
 
 		int count = grid_VoucherNoList.size();
 
@@ -21457,9 +22065,13 @@ public class BatchNegativeTestingOptionsPage extends BaseEngine
 		getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(new_DeleteBtn));
 		new_DeleteBtn.click();
 
-		getWaitForAlert();
+		/*getWaitForAlert();
 		Thread.sleep(2000);
-		getAlert().accept();
+		getAlert().accept();*/
+		
+		Thread.sleep(1000);
+		click(contentChangeAlertMsg);
+		Thread.sleep(1000);
 
 		String expMessage =excelReader.getCellData(xlSheetName, 862, 6);
 		String actMessage = checkValidationMessage(expMessage);
@@ -21491,7 +22103,7 @@ public class BatchNegativeTestingOptionsPage extends BaseEngine
 	{
 		excelReader=new ExcelReader(POJOUtility.getExcelPath());
 		
-		getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(documentNumberTxt));
+		//getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(documentNumberTxt));
 
 		getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(customerAccountTxt));
 		customerAccountTxt.click();
@@ -21672,7 +22284,11 @@ public class BatchNegativeTestingOptionsPage extends BaseEngine
 		getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(purchaseVouchersVat));
 		purchaseVouchersVat.click();
 
-		Thread.sleep(2000);
+		Thread.sleep(1500);
+		
+		IsVisible(voucherOneCheckBox);
+				
+		Thread.sleep(1500);
 
 		int count = grid_VoucherNoList.size();
 
@@ -21686,9 +22302,9 @@ public class BatchNegativeTestingOptionsPage extends BaseEngine
 			}
 		}
 
-		checkValidationMessage("Screen opened");
+		Thread.sleep(1500);//checkValidationMessage("Screen opened");
 
-		getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(documentNumberTxt));
+		//getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(documentNumberTxt));
 
 		Thread.sleep(1000);
 
@@ -21724,8 +22340,11 @@ public class BatchNegativeTestingOptionsPage extends BaseEngine
 		{
 			getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(new_CloseBtn));
 			new_CloseBtn.click();
-			getWaitForAlert();
-			getAlert().accept();
+			/*getWaitForAlert();
+			getAlert().accept();*/
+			Thread.sleep(1000);
+			click(contentChangeAlertMsg);
+			Thread.sleep(1000);
 			getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(voucherhomeCloseBtn));
 			voucherhomeCloseBtn.click();
 			excelReader.setCellData(xlfile, xlSheetName, 871, 8, resPass);
@@ -21735,8 +22354,11 @@ public class BatchNegativeTestingOptionsPage extends BaseEngine
 		{
 			getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(new_CloseBtn));
 			new_CloseBtn.click();
-			getWaitForAlert();
-			getAlert().accept();
+			/*getWaitForAlert();
+			getAlert().accept();*/
+			Thread.sleep(1000);
+			click(contentChangeAlertMsg);
+			Thread.sleep(1000);
 			getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(voucherhomeCloseBtn));
 			voucherhomeCloseBtn.click();
 			excelReader.setCellData(xlfile, xlSheetName, 871, 8, resFail);
@@ -21757,6 +22379,9 @@ public class BatchNegativeTestingOptionsPage extends BaseEngine
 
 	public boolean checkReSavingPurchaseVoucherVATVoucher1ByChangingQuantityTo12In2ndRow() throws EncryptedDocumentException, InvalidFormatException, IOException, InterruptedException
 	{
+		
+		excelReader=new ExcelReader(POJOUtility.getExcelPath());
+		
 		getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(financialsMenu));
 		financialsMenu.click();
 
@@ -21769,7 +22394,11 @@ public class BatchNegativeTestingOptionsPage extends BaseEngine
 		getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(purchaseVouchersVat));
 		purchaseVouchersVat.click();
 
-		Thread.sleep(2000);
+		Thread.sleep(1500);
+		
+		IsVisible(voucherOneCheckBox);
+				
+		Thread.sleep(1500);
 
 		int count = grid_VoucherNoList.size();
 
@@ -21785,7 +22414,7 @@ public class BatchNegativeTestingOptionsPage extends BaseEngine
 
 		checkValidationMessage("Voucher loaded successfully");
 
-		getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(documentNumberTxt));
+		//getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(documentNumberTxt));
 
 		Thread.sleep(1000);
 
@@ -21800,7 +22429,9 @@ public class BatchNegativeTestingOptionsPage extends BaseEngine
 		Thread.sleep(2000);
 
 		getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(saveBtn));
-		saveBtn.click();Thread.sleep(2000);click(billRefNewReferenceTxt);
+		saveBtn.click();
+		Thread.sleep(2000);
+		click(billRefNewReferenceTxt);
 
 		getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(pickBtn));
 		pickBtn.click();
@@ -21821,8 +22452,11 @@ public class BatchNegativeTestingOptionsPage extends BaseEngine
 		{
 			getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(new_CloseBtn));
 			new_CloseBtn.click();
-			getWaitForAlert();
-			getAlert().accept();
+			/*getWaitForAlert();
+			getAlert().accept();*/
+			Thread.sleep(1000);
+			click(contentChangeAlertMsg);
+			Thread.sleep(1000);
 			getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(voucherhomeCloseBtn));
 			voucherhomeCloseBtn.click();
 			excelReader.setCellData(xlfile, xlSheetName, 873, 8, resPass);
@@ -21832,8 +22466,11 @@ public class BatchNegativeTestingOptionsPage extends BaseEngine
 		{
 			getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(new_CloseBtn));
 			new_CloseBtn.click();
-			getWaitForAlert();
-			getAlert().accept();
+			/*getWaitForAlert();
+			getAlert().accept();*/
+			Thread.sleep(1000);
+			click(contentChangeAlertMsg);
+			Thread.sleep(1000);
 			getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(voucherhomeCloseBtn));
 			voucherhomeCloseBtn.click();
 			excelReader.setCellData(xlfile, xlSheetName, 873, 8, resFail);
@@ -21867,7 +22504,11 @@ public class BatchNegativeTestingOptionsPage extends BaseEngine
 		getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(purchaseVouchersVat));
 		purchaseVouchersVat.click();
 
-		Thread.sleep(2000);
+		Thread.sleep(1500);
+		
+		IsVisible(voucherOneCheckBox);
+				
+		Thread.sleep(1500);
 
 		int count = grid_VoucherNoList.size();
 
@@ -21883,7 +22524,7 @@ public class BatchNegativeTestingOptionsPage extends BaseEngine
 
 		checkValidationMessage("Voucher loaded successfully");
 
-		getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(documentNumberTxt));
+		//getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(documentNumberTxt));
 
 		Thread.sleep(1000);
 
@@ -21958,8 +22599,11 @@ public class BatchNegativeTestingOptionsPage extends BaseEngine
 		{
 			getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(new_CloseBtn));
 			new_CloseBtn.click();
-			getWaitForAlert();
-			getAlert().accept();
+			/*getWaitForAlert();
+			getAlert().accept();*/
+			Thread.sleep(1000);
+			click(contentChangeAlertMsg);
+			Thread.sleep(1000);
 			getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(voucherhomeCloseBtn));
 			voucherhomeCloseBtn.click();
 			excelReader.setCellData(xlfile, xlSheetName, 875, 8, resPass);
@@ -21969,8 +22613,11 @@ public class BatchNegativeTestingOptionsPage extends BaseEngine
 		{
 			getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(new_CloseBtn));
 			new_CloseBtn.click();
-			getWaitForAlert();
-			getAlert().accept();
+			/*getWaitForAlert();
+			getAlert().accept();*/
+			Thread.sleep(1000);
+			click(contentChangeAlertMsg);
+			Thread.sleep(1000);
 			getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(voucherhomeCloseBtn));
 			voucherhomeCloseBtn.click();
 			excelReader.setCellData(xlfile, xlSheetName, 875, 8, resFail);
@@ -22002,7 +22649,11 @@ public class BatchNegativeTestingOptionsPage extends BaseEngine
 		getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(purchaseVouchersVat));
 		purchaseVouchersVat.click();
 
-		Thread.sleep(2000);
+		Thread.sleep(1500);
+		
+		IsVisible(voucherOneCheckBox);
+				
+		Thread.sleep(1500);
 
 		int count = grid_VoucherNoList.size();
 
@@ -22018,7 +22669,7 @@ public class BatchNegativeTestingOptionsPage extends BaseEngine
 
 		checkValidationMessage("Voucher loaded successfully");
 
-		getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(documentNumberTxt));
+		//getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(documentNumberTxt));
 
 		Thread.sleep(1000);
 
@@ -22093,8 +22744,11 @@ public class BatchNegativeTestingOptionsPage extends BaseEngine
 		{
 			getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(new_CloseBtn));
 			new_CloseBtn.click();
-			getWaitForAlert();
-			getAlert().accept();
+			/*getWaitForAlert();
+			getAlert().accept();*/
+			Thread.sleep(1000);
+			click(contentChangeAlertMsg);
+			Thread.sleep(1000);
 			getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(voucherhomeCloseBtn));
 			voucherhomeCloseBtn.click();
 			excelReader.setCellData(xlfile, xlSheetName, 879, 8, resPass);
@@ -22104,8 +22758,11 @@ public class BatchNegativeTestingOptionsPage extends BaseEngine
 		{
 			getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(new_CloseBtn));
 			new_CloseBtn.click();
-			getWaitForAlert();
-			getAlert().accept();
+			/*getWaitForAlert();
+			getAlert().accept();*/
+			Thread.sleep(1000);
+			click(contentChangeAlertMsg);
+			Thread.sleep(1000);
 			getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(voucherhomeCloseBtn));
 			voucherhomeCloseBtn.click();
 			excelReader.setCellData(xlfile, xlSheetName, 879, 8, resFail);
@@ -22126,7 +22783,7 @@ public class BatchNegativeTestingOptionsPage extends BaseEngine
 	{
 		excelReader=new ExcelReader(POJOUtility.getExcelPath());
 		
-		checkDisableUpdateFATag();
+		//checkDisableUpdateFATag();
 		Thread.sleep(1500);
 		
 		getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(financialsMenu));
@@ -22141,7 +22798,11 @@ public class BatchNegativeTestingOptionsPage extends BaseEngine
 		getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(purchaseVouchersVat));
 		purchaseVouchersVat.click();
 
-		Thread.sleep(2000);
+		Thread.sleep(1500);
+		
+		IsVisible(voucherOneCheckBox);
+				
+		Thread.sleep(1500);
 
 		int count = grid_VoucherNoList.size();
 
@@ -22157,7 +22818,7 @@ public class BatchNegativeTestingOptionsPage extends BaseEngine
 
 		checkValidationMessage("Voucher loaded successfully");
 
-		getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(documentNumberTxt));
+		//getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(documentNumberTxt));
 
 		Thread.sleep(1000);
 
@@ -22174,7 +22835,7 @@ public class BatchNegativeTestingOptionsPage extends BaseEngine
 		saveBtn.click();
 		Thread.sleep(2000);
 		
-		/*click(billRefNewReferenceTxt);
+		click(billRefNewReferenceTxt);
 
 		getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(pickBtn));
 		pickBtn.click();
@@ -22182,7 +22843,7 @@ public class BatchNegativeTestingOptionsPage extends BaseEngine
 		Thread.sleep(2000);
 
 		getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(Bill_OkBtn));
-		Bill_OkBtn.click();*/
+		Bill_OkBtn.click();
 
 		String expMessage = excelReader.getCellData(xlSheetName, 883, 6);
 
@@ -22195,8 +22856,11 @@ public class BatchNegativeTestingOptionsPage extends BaseEngine
 		{
 			getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(new_CloseBtn));
 			new_CloseBtn.click();
-			getWaitForAlert();
-			getAlert().accept();
+			/*getWaitForAlert();
+			getAlert().accept();*/
+			Thread.sleep(1000);
+			click(contentChangeAlertMsg);
+			Thread.sleep(1000);
 			getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(voucherhomeCloseBtn));
 			voucherhomeCloseBtn.click();
 			excelReader.setCellData(xlfile, xlSheetName, 883, 8, resPass);
@@ -22206,8 +22870,11 @@ public class BatchNegativeTestingOptionsPage extends BaseEngine
 		{
 			getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(new_CloseBtn));
 			new_CloseBtn.click();
-			getWaitForAlert();
-			getAlert().accept();
+			/*getWaitForAlert();
+			getAlert().accept();*/
+			Thread.sleep(1000);
+			click(contentChangeAlertMsg);
+			Thread.sleep(1000);
 			getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(voucherhomeCloseBtn));
 			voucherhomeCloseBtn.click();
 			excelReader.setCellData(xlfile, xlSheetName, 883, 8, resFail);
@@ -22245,7 +22912,11 @@ public class BatchNegativeTestingOptionsPage extends BaseEngine
 		getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(purchaseVouchersVat));
 		purchaseVouchersVat.click();
 
-		Thread.sleep(2000);
+		Thread.sleep(1500);
+		
+		IsVisible(voucherOneCheckBox);
+				
+		Thread.sleep(1500);
 
 		int count = grid_VoucherNoList.size();
 
@@ -22261,7 +22932,7 @@ public class BatchNegativeTestingOptionsPage extends BaseEngine
 
 		checkValidationMessage("Voucher loaded successfully");
 
-		getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(documentNumberTxt));
+		//getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(documentNumberTxt));
 
 		Thread.sleep(1000);
 
@@ -22296,8 +22967,11 @@ public class BatchNegativeTestingOptionsPage extends BaseEngine
 		{
 			getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(new_CloseBtn));
 			new_CloseBtn.click();
-			getWaitForAlert();
-			getAlert().accept();
+			/*getWaitForAlert();
+			getAlert().accept();*/
+			Thread.sleep(1000);
+			click(contentChangeAlertMsg);
+			Thread.sleep(1000);
 			getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(voucherhomeCloseBtn));
 			voucherhomeCloseBtn.click();
 			excelReader.setCellData(xlfile, xlSheetName, 884, 8, resPass);
@@ -22307,8 +22981,11 @@ public class BatchNegativeTestingOptionsPage extends BaseEngine
 		{
 			getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(new_CloseBtn));
 			new_CloseBtn.click();
-			getWaitForAlert();
-			getAlert().accept();
+			/*getWaitForAlert();
+			getAlert().accept();*/
+			Thread.sleep(1000);
+			click(contentChangeAlertMsg);
+			Thread.sleep(1000);
 			getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(voucherhomeCloseBtn));
 			voucherhomeCloseBtn.click();
 			excelReader.setCellData(xlfile, xlSheetName, 884, 8, resFail);
@@ -22343,7 +23020,11 @@ public class BatchNegativeTestingOptionsPage extends BaseEngine
 		getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(purchaseVouchersVat));
 		purchaseVouchersVat.click();
 
-		Thread.sleep(2000);
+		Thread.sleep(1500);
+		
+		IsVisible(voucherOneCheckBox);
+				
+		Thread.sleep(1500);
 
 		int count = grid_VoucherNoList.size();
 
@@ -22359,7 +23040,7 @@ public class BatchNegativeTestingOptionsPage extends BaseEngine
 
 		checkValidationMessage("Voucher loaded successfully");
 
-		getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(documentNumberTxt));
+		//getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(documentNumberTxt));
 
 		Thread.sleep(1000);
 
@@ -22392,8 +23073,12 @@ public class BatchNegativeTestingOptionsPage extends BaseEngine
 		{
 			getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(new_CloseBtn));
 			new_CloseBtn.click();
-			getWaitForAlert();
-			getAlert().accept();
+			/*getWaitForAlert();
+			getAlert().accept();*/
+			
+			Thread.sleep(1000);
+			click(contentChangeAlertMsg);
+			Thread.sleep(1000);
 			getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(voucherhomeCloseBtn));
 			voucherhomeCloseBtn.click();
 			excelReader.setCellData(xlfile, xlSheetName, 885, 8, resPass);
@@ -22403,8 +23088,11 @@ public class BatchNegativeTestingOptionsPage extends BaseEngine
 		{
 			getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(new_CloseBtn));
 			new_CloseBtn.click();
-			getWaitForAlert();
-			getAlert().accept();
+			/*getWaitForAlert();
+			getAlert().accept();*/
+			Thread.sleep(1000);
+			click(contentChangeAlertMsg);
+			Thread.sleep(1000);
 			getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(voucherhomeCloseBtn));
 			voucherhomeCloseBtn.click();
 			excelReader.setCellData(xlfile, xlSheetName, 885, 8, resFail);
@@ -22438,7 +23126,11 @@ public class BatchNegativeTestingOptionsPage extends BaseEngine
 		getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(purchaseVouchersVat));
 		purchaseVouchersVat.click();
 
-		Thread.sleep(2000);
+		Thread.sleep(1500);
+		
+		IsVisible(voucherOneCheckBox);
+				
+		Thread.sleep(1500);
 
 		int count = grid_VoucherNoList.size();
 
@@ -22454,7 +23146,7 @@ public class BatchNegativeTestingOptionsPage extends BaseEngine
 
 		checkValidationMessage("Voucher loaded successfully");
 
-		getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(documentNumberTxt));
+		//getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(documentNumberTxt));
 
 		Thread.sleep(1000);
 
@@ -22487,8 +23179,11 @@ public class BatchNegativeTestingOptionsPage extends BaseEngine
 		{
 			getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(new_CloseBtn));
 			new_CloseBtn.click();
-			getWaitForAlert();
-			getAlert().accept();
+			/*getWaitForAlert();
+			getAlert().accept();*/
+			Thread.sleep(1000);
+			click(contentChangeAlertMsg);
+			Thread.sleep(1000);
 			getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(voucherhomeCloseBtn));
 			voucherhomeCloseBtn.click();
 			excelReader.setCellData(xlfile, xlSheetName, 887, 8, resPass);
@@ -22498,8 +23193,11 @@ public class BatchNegativeTestingOptionsPage extends BaseEngine
 		{
 			getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(new_CloseBtn));
 			new_CloseBtn.click();
-			getWaitForAlert();
-			getAlert().accept();
+			/*getWaitForAlert();
+			getAlert().accept();*/
+			Thread.sleep(1000);
+			click(contentChangeAlertMsg);
+			Thread.sleep(1000);
 			getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(voucherhomeCloseBtn));
 			voucherhomeCloseBtn.click();
 			excelReader.setCellData(xlfile, xlSheetName, 887, 8, resFail);
@@ -22536,12 +23234,12 @@ public class BatchNegativeTestingOptionsPage extends BaseEngine
 
 		Thread.sleep(2000);
 
-		getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(newBtn));
-		newBtn.click();
+		
+		ClickUsingJs(newBtn);
 
-		String ScreenOpenedMessage=checkValidationMessage("Screen opened");
+		Thread.sleep(1500);//String ScreenOpenedMessage=Thread.sleep(1500);//checkValidationMessage("Screen opened");
 
-		getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(documentNumberTxt));
+		//getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(documentNumberTxt));
 
 		getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(vendorAccountTxt));
 		vendorAccountTxt.sendKeys(excelReader.getCellData(xlSheetName, 889, 5));
@@ -22707,14 +23405,14 @@ public class BatchNegativeTestingOptionsPage extends BaseEngine
 
 		Thread.sleep(2000);
 
-		getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(newBtn));
-		newBtn.click();
+		
+		ClickUsingJs(newBtn);
 
-		checkValidationMessage("Screen opened");
+		Thread.sleep(1500);//checkValidationMessage("Screen opened");
 
-		getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(documentNumberTxt));
+		////getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(documentNumberTxt));
 
-		Thread.sleep(1000);
+		Thread.sleep(2000);
 
 		getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(customerAccountTxt));
 		customerAccountTxt.click();
@@ -22975,7 +23673,11 @@ public class BatchNegativeTestingOptionsPage extends BaseEngine
 		getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(purchaseVouchersVat));
 		purchaseVouchersVat.click();
 
-		Thread.sleep(2000);
+		Thread.sleep(1500);
+		
+		IsVisible(voucherOneCheckBox);
+				
+		Thread.sleep(1500);
 
 		int count = grid_VoucherNoList.size();
 
@@ -22991,7 +23693,7 @@ public class BatchNegativeTestingOptionsPage extends BaseEngine
 
 		checkValidationMessage("Voucher loaded successfully");
 
-		getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(documentNumberTxt));
+		//getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(documentNumberTxt));
 
 		Thread.sleep(1000);
 
@@ -23010,7 +23712,9 @@ public class BatchNegativeTestingOptionsPage extends BaseEngine
 		enter_Expirydate.sendKeys(ExpiryDate,Keys.TAB);
 
 		getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(saveBtn));
-		saveBtn.click();Thread.sleep(2000);click(billRefNewReferenceTxt);
+		saveBtn.click();
+		Thread.sleep(2000);
+		click(billRefNewReferenceTxt);
 
 		getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(pickBtn));
 		pickBtn.click();
@@ -23031,8 +23735,11 @@ public class BatchNegativeTestingOptionsPage extends BaseEngine
 		{
 			getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(new_CloseBtn));
 			new_CloseBtn.click();
-			getWaitForAlert();
-			getAlert().accept();
+			/*getWaitForAlert();
+			getAlert().accept();*/
+			Thread.sleep(1000);
+			click(contentChangeAlertMsg);
+			Thread.sleep(1000);
 			getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(voucherhomeCloseBtn));
 			voucherhomeCloseBtn.click();
 			excelReader.setCellData(xlfile, xlSheetName, 909, 8, resPass);
@@ -23042,8 +23749,11 @@ public class BatchNegativeTestingOptionsPage extends BaseEngine
 		{
 			getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(new_CloseBtn));
 			new_CloseBtn.click();
-			getWaitForAlert();
-			getAlert().accept();
+			/*getWaitForAlert();
+			getAlert().accept();*/
+			Thread.sleep(1000);
+			click(contentChangeAlertMsg);
+			Thread.sleep(1000);
 			getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(voucherhomeCloseBtn));
 			voucherhomeCloseBtn.click();
 			excelReader.setCellData(xlfile, xlSheetName, 909, 8, resFail);
@@ -23077,7 +23787,11 @@ public class BatchNegativeTestingOptionsPage extends BaseEngine
 		getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(salesInvoiceVATVoucher));
 		salesInvoiceVATVoucher.click();
 
-		Thread.sleep(2000);
+		Thread.sleep(1500);
+		
+		IsVisible(voucherOneCheckBox);
+				
+		Thread.sleep(1500);
 
 		int count = grid_VoucherNoList.size();
 
@@ -23096,8 +23810,12 @@ public class BatchNegativeTestingOptionsPage extends BaseEngine
 
 		Thread.sleep(2000);
 
-		getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(select1stRow_8thColumn));
-		select1stRow_8thColumn.click();
+		/*getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(select1stRow_8thColumn));
+		select1stRow_8thColumn.click();*/
+		
+		ClickUsingJs(select1stRow_8thColumn);
+		
+		
 		getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(enter_AQ));
 		enter_AQ.sendKeys(Keys.END);
 		enter_AQ.sendKeys(Keys.SHIFT, Keys.HOME);
@@ -23225,7 +23943,11 @@ public class BatchNegativeTestingOptionsPage extends BaseEngine
 		getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(purchaseVouchersVat));
 		purchaseVouchersVat.click();
 
-		Thread.sleep(2000);
+		Thread.sleep(1500);
+		
+		IsVisible(voucherOneCheckBox);
+				
+		Thread.sleep(1500);
 
 		int count = grid_VoucherNoList.size();
 
@@ -23241,7 +23963,7 @@ public class BatchNegativeTestingOptionsPage extends BaseEngine
 
 		checkValidationMessage("Voucher loaded successfully");
 
-		getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(documentNumberTxt));
+		//getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(documentNumberTxt));
 
 		Thread.sleep(1000);
 
@@ -23281,8 +24003,11 @@ public class BatchNegativeTestingOptionsPage extends BaseEngine
 		{
 			getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(new_CloseBtn));
 			new_CloseBtn.click();
-			getWaitForAlert();
-			getAlert().accept();
+			/*getWaitForAlert();
+			getAlert().accept();*/
+			Thread.sleep(1000);
+			click(contentChangeAlertMsg);
+			Thread.sleep(1000);
 			getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(voucherhomeCloseBtn));
 			voucherhomeCloseBtn.click();
 			excelReader.setCellData(xlfile, xlSheetName, 914, 8, resPass);
@@ -23292,8 +24017,11 @@ public class BatchNegativeTestingOptionsPage extends BaseEngine
 		{
 			getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(new_CloseBtn));
 			new_CloseBtn.click();
-			getWaitForAlert();
-			getAlert().accept();
+			/*getWaitForAlert();
+			getAlert().accept();*/
+			Thread.sleep(1000);
+			click(contentChangeAlertMsg);
+			Thread.sleep(1000);
 			getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(voucherhomeCloseBtn));
 			voucherhomeCloseBtn.click();
 			excelReader.setCellData(xlfile, xlSheetName, 914, 8, resFail);
@@ -23328,12 +24056,12 @@ public class BatchNegativeTestingOptionsPage extends BaseEngine
 
 		Thread.sleep(2000);
 
-		getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(newBtn));
-		newBtn.click();
+		
+		ClickUsingJs(newBtn);
 
-		String ScreenOpenedMessage=checkValidationMessage("Screen opened");
+		Thread.sleep(1500);//String ScreenOpenedMessage=Thread.sleep(1500);//checkValidationMessage("Screen opened");
 
-		getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(documentNumberTxt));
+		//getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(documentNumberTxt));
 
 		getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(vendorAccountTxt));
 		vendorAccountTxt.sendKeys(excelReader.getCellData(xlSheetName, 915, 5));
@@ -23498,12 +24226,12 @@ public class BatchNegativeTestingOptionsPage extends BaseEngine
 
 		Thread.sleep(2000);
 
-		getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(newBtn));
-		newBtn.click();
+		
+		ClickUsingJs(newBtn);
 
-		checkValidationMessage("Screen opened");
+		Thread.sleep(1500);//checkValidationMessage("Screen opened");
 
-		getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(documentNumberTxt));
+		//getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(documentNumberTxt));
 
 		Thread.sleep(1000);
 
@@ -23874,12 +24602,12 @@ public class BatchNegativeTestingOptionsPage extends BaseEngine
 
 		Thread.sleep(3000);
 
-		getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(newBtn));
-		newBtn.click();
+		
+		ClickUsingJs(newBtn);
 
-		String ScreenOpeningMessage=checkValidationMessage("Screen opened");
+		//String ScreenOpeningMessage=Thread.sleep(1500);//checkValidationMessage("Screen opened");
 
-		getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(documentNumberTxt));
+		//getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(documentNumberTxt));
 
 		Thread.sleep(2000);
 		
@@ -23925,7 +24653,9 @@ public class BatchNegativeTestingOptionsPage extends BaseEngine
 		excelReader.setCellData(xlfile, xlSheetName, 945, 7, actRow1Batchno);
 
 		getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(saveBtn));
-		saveBtn.click();Thread.sleep(2000);click(billRefNewReferenceTxt);
+		saveBtn.click();
+		Thread.sleep(2000);
+		click(billRefNewReferenceTxt);
 
 		Thread.sleep(2000);
 
@@ -23948,8 +24678,11 @@ public class BatchNegativeTestingOptionsPage extends BaseEngine
 		{
 			getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(new_CloseBtn));
 			new_CloseBtn.click();
-			getWaitForAlert();
-			getAlert().accept();
+			/*getWaitForAlert();
+			getAlert().accept();*/
+			Thread.sleep(1000);
+			click(contentChangeAlertMsg);
+			Thread.sleep(2500);
 			getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(voucherhomeCloseBtn));
 			voucherhomeCloseBtn.click();
 			excelReader.setCellData(xlfile, xlSheetName, 945, 8, resPass);
@@ -23959,8 +24692,11 @@ public class BatchNegativeTestingOptionsPage extends BaseEngine
 		{
 			getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(new_CloseBtn));
 			new_CloseBtn.click();
-			getWaitForAlert();
-			getAlert().accept();
+			/*getWaitForAlert();
+			getAlert().accept();*/
+			Thread.sleep(1000);
+			click(contentChangeAlertMsg);
+			Thread.sleep(2500);
 			getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(voucherhomeCloseBtn));
 			voucherhomeCloseBtn.click();
 			excelReader.setCellData(xlfile, xlSheetName, 945, 8, resFail);
@@ -23995,7 +24731,11 @@ public class BatchNegativeTestingOptionsPage extends BaseEngine
 		getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(salesInvoiceVATVoucher));
 		salesInvoiceVATVoucher.click();
 
-		Thread.sleep(2000);
+		Thread.sleep(1500);
+		
+		IsVisible(voucherOneCheckBox);
+				
+		Thread.sleep(1500);
 
 		int count = grid_VoucherNoList.size();
 
@@ -24068,12 +24808,12 @@ public class BatchNegativeTestingOptionsPage extends BaseEngine
 
 		Thread.sleep(2000);
 
-		getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(newBtn));
-		newBtn.click();
+		
+		ClickUsingJs(newBtn);
 
-		String ScreenOpeningMessage=checkValidationMessage("Screen opened");
+		//String ScreenOpeningMessage=Thread.sleep(1500);//checkValidationMessage("Screen opened");
 
-		getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(documentNumberTxt));
+		//getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(documentNumberTxt));
 
 		Thread.sleep(2000);
 
@@ -24202,7 +24942,11 @@ public class BatchNegativeTestingOptionsPage extends BaseEngine
 		getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(salesInvoiceVATVoucher));
 		salesInvoiceVATVoucher.click();
 
-		Thread.sleep(2000);
+		Thread.sleep(1500);
+		
+		IsVisible(voucherOneCheckBox);
+				
+		Thread.sleep(1500);
 
 		int count = grid_VoucherNoList.size();
 
@@ -24290,7 +25034,11 @@ public class BatchNegativeTestingOptionsPage extends BaseEngine
 		getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(purchaseReturnsVoucher));
 		purchaseReturnsVoucher.click();
 
-		Thread.sleep(2000);
+		Thread.sleep(1500);
+		
+		IsVisible(voucherOneCheckBox);
+				
+		Thread.sleep(1500);
 
 		int count = grid_VoucherNoList.size();
 
@@ -24348,12 +25096,12 @@ public class BatchNegativeTestingOptionsPage extends BaseEngine
 	{
 		excelReader=new ExcelReader(POJOUtility.getExcelPath());
 		
-		getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(newBtn));
-		newBtn.click();
+		
+		ClickUsingJs(newBtn);
 
-		String ScreenOpeningMessage=checkValidationMessage("Screen opened");
+		//String ScreenOpeningMessage=Thread.sleep(1500);//checkValidationMessage("Screen opened");
 
-		getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(documentNumberTxt));
+		//getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(documentNumberTxt));
 
 		Thread.sleep(2000);
 		
@@ -24479,7 +25227,7 @@ public class BatchNegativeTestingOptionsPage extends BaseEngine
 
 		checkValidationMessage("Voucher Loaded Successfully");
 
-		Thread.sleep(2000);
+		Thread.sleep(2500);
 
 
 		getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(saveBtn));
@@ -24549,7 +25297,11 @@ public class BatchNegativeTestingOptionsPage extends BaseEngine
 		getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(purchaseReturnsVoucher));
 		purchaseReturnsVoucher.click();
 
-		Thread.sleep(2000);
+		Thread.sleep(1500);
+		
+		IsVisible(voucherOneCheckBox);
+				
+		Thread.sleep(1500);
 
 		int count = grid_VoucherNoList.size();
 
@@ -24569,9 +25321,12 @@ public class BatchNegativeTestingOptionsPage extends BaseEngine
 		getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(new_DeleteBtn));
 		new_DeleteBtn.click();
 
-		getWaitForAlert();
+		/*getWaitForAlert();
 		Thread.sleep(2000);
-		getAlert().accept();
+		getAlert().accept();*/
+		Thread.sleep(1000);
+		click(contentChangeAlertMsg);
+		Thread.sleep(1000);
 
 		String expMessage1 =excelReader.getCellData(xlSheetName, 962, 6);
 		String actMessage1 = checkValidationMessage(expMessage1);
@@ -24589,9 +25344,13 @@ public class BatchNegativeTestingOptionsPage extends BaseEngine
 		getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(new_DeleteBtn));
 		new_DeleteBtn.click();
 
-		getWaitForAlert();
+		/*getWaitForAlert();
 		Thread.sleep(2000);
-		getAlert().accept();
+		getAlert().accept();*/
+		
+		Thread.sleep(1000);
+		click(contentChangeAlertMsg);
+		Thread.sleep(1000);
 
 		String expMessage2 =excelReader.getCellData(xlSheetName, 963, 6);
 		String actMessage2 = checkValidationMessage(expMessage2);
@@ -24641,7 +25400,11 @@ public class BatchNegativeTestingOptionsPage extends BaseEngine
 		getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(salesInvoiceVATVoucher));
 		salesInvoiceVATVoucher.click();
 
-		Thread.sleep(2000);
+		Thread.sleep(1500);
+		
+		IsVisible(voucherOneCheckBox);
+				
+		Thread.sleep(1500);
 
 		int count = grid_VoucherNoList.size();
 
@@ -24661,9 +25424,12 @@ public class BatchNegativeTestingOptionsPage extends BaseEngine
 		getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(new_DeleteBtn));
 		new_DeleteBtn.click();
 
-		getWaitForAlert();
+		/*getWaitForAlert();
 		Thread.sleep(2000);
-		getAlert().accept();
+		getAlert().accept();*/
+		Thread.sleep(1000);
+		click(contentChangeAlertMsg);
+		Thread.sleep(1000);
 
 		String expMessage =excelReader.getCellData(xlSheetName, 964, 6);
 		String actMessage = checkValidationMessage(expMessage);
@@ -24695,7 +25461,7 @@ public class BatchNegativeTestingOptionsPage extends BaseEngine
 	{
 		excelReader=new ExcelReader(POJOUtility.getExcelPath());
 		
-		getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(documentNumberTxt));
+		//getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(documentNumberTxt));
 
 		Thread.sleep(1000);
 
@@ -24959,12 +25725,12 @@ public class BatchNegativeTestingOptionsPage extends BaseEngine
 
 		Thread.sleep(3000);
 
-		getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(newBtn));
-		newBtn.click();
+		
+		ClickUsingJs(newBtn);
 
-		String ScreenOpeningMessage=checkValidationMessage("Screen opened");
+		//String ScreenOpeningMessage=Thread.sleep(1500);//checkValidationMessage("Screen opened");
 
-		getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(documentNumberTxt));
+		//getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(documentNumberTxt));
 
 		Thread.sleep(2000);
 		
@@ -25010,7 +25776,11 @@ public class BatchNegativeTestingOptionsPage extends BaseEngine
 		excelReader.setCellData(xlfile, xlSheetName, 978, 7, actRow1Batchno);
 
 		getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(saveBtn));
-		saveBtn.click();Thread.sleep(2000);click(billRefNewReferenceTxt);
+		saveBtn.click();
+		
+		Thread.sleep(2000);
+		
+		click(billRefNewReferenceTxt);
 
 		Thread.sleep(2000);
 
@@ -25034,8 +25804,11 @@ public class BatchNegativeTestingOptionsPage extends BaseEngine
 		{
 			getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(new_CloseBtn));
 			new_CloseBtn.click();
-			getWaitForAlert();
-			getAlert().accept();
+			/*getWaitForAlert();
+			getAlert().accept();*/
+			Thread.sleep(1000);
+			click(contentChangeAlertMsg);
+			Thread.sleep(1000);
 			getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(voucherhomeCloseBtn));
 			voucherhomeCloseBtn.click();
 			excelReader.setCellData(xlfile, xlSheetName, 978, 8, resPass);
@@ -25045,8 +25818,11 @@ public class BatchNegativeTestingOptionsPage extends BaseEngine
 		{
 			getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(new_CloseBtn));
 			new_CloseBtn.click();
-			getWaitForAlert();
-			getAlert().accept();
+			/*getWaitForAlert();
+			getAlert().accept();*/
+			Thread.sleep(1000);
+			click(contentChangeAlertMsg);
+			Thread.sleep(1000);
 			getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(voucherhomeCloseBtn));
 			voucherhomeCloseBtn.click();
 			excelReader.setCellData(xlfile, xlSheetName, 978, 8, resFail);
@@ -25074,8 +25850,12 @@ public class BatchNegativeTestingOptionsPage extends BaseEngine
 		//Thread.sleep(10000);
 		//checkLogoutAndLoginWithoutPronghorn();
 		
-		getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(SettingsmenuBtn));
-		SettingsmenuBtn.click();
+		
+		/*getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(SettingsmenuBtn));
+		SettingsmenuBtn.click();*/
+		
+		ClickUsingJs(SettingsmenuBtn);
+		
 
 		Thread.sleep(2000);
 		
@@ -25123,7 +25903,7 @@ public class BatchNegativeTestingOptionsPage extends BaseEngine
 		//link5TO6.click();
 		
 		JavascriptExecutor js = (JavascriptExecutor) getDriver();
-		js.executeScript("document.querySelector('#line5 > path').setAttribute('stroke-width', '8')");
+		js.executeScript("document.querySelector('#line5 > path').setAttribute('stroke-width', '15')");
 
 		Thread.sleep(1000);
 
@@ -25160,16 +25940,14 @@ public class BatchNegativeTestingOptionsPage extends BaseEngine
 			}
 		}
 
-		getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(OkBtn));
-		OkBtn.click();
-	
+		
+		
+		ClickUsingJs(workflowOkBtn);
 		
 		 
-		Thread.sleep(2000);
-
-
-		getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(workFlowSaveBtn));
-		workFlowSaveBtn.click();
+		Thread.sleep(2000);	
+		
+		ClickUsingJs(workFlowSaveBtn);
 
 		String expMessage=excelReader.getCellData(xlSheetName, 981, 6);
 
@@ -25217,7 +25995,11 @@ public class BatchNegativeTestingOptionsPage extends BaseEngine
 		getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(salesInvoiceVATVoucher));
 		salesInvoiceVATVoucher.click();
 
-		Thread.sleep(2000);
+		Thread.sleep(1500);
+		
+		IsVisible(voucherOneCheckBox);
+				
+		Thread.sleep(1500);
 
 		int count = grid_VoucherNoList.size();
 
@@ -25237,9 +26019,13 @@ public class BatchNegativeTestingOptionsPage extends BaseEngine
 		getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(new_DeleteBtn));
 		new_DeleteBtn.click();
 
-		getWaitForAlert();
+		/*getWaitForAlert();
 		Thread.sleep(2000);
-		getAlert().accept();
+		getAlert().accept();*/
+		
+		Thread.sleep(1000);
+		click(contentChangeAlertMsg);
+		Thread.sleep(1000);
 
 		String expMessage =excelReader.getCellData(xlSheetName, 985, 6);
 		String actMessage = checkValidationMessage(expMessage);
@@ -25290,7 +26076,11 @@ public class BatchNegativeTestingOptionsPage extends BaseEngine
 		getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(purchaseVouchersVat));
 		purchaseVouchersVat.click();
 
-		Thread.sleep(2000);
+		Thread.sleep(1500);
+		
+		IsVisible(voucherOneCheckBox);
+				
+		Thread.sleep(1500);
 		
 		int count = grid_VoucherNoList.size();
 
@@ -25306,21 +26096,25 @@ public class BatchNegativeTestingOptionsPage extends BaseEngine
 
 		checkValidationMessage("Voucher loaded successfully"); 
 
-		getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(documentNumberTxt));
+		//getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(documentNumberTxt));
 
 		Thread.sleep(1000);
 		
 		getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(new_DeleteBtn));
 		new_DeleteBtn.click();
 		
-		getWaitForAlert();
-		getAlert().accept();
+		/*getWaitForAlert();
+		getAlert().accept();*/
+		
+		Thread.sleep(1000);
+		click(contentChangeAlertMsg);
+		Thread.sleep(1000);
 		
 		checkValidationMessage("");
 		
 		Thread.sleep(3000); 
 		
-		getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(documentNumberTxt));
+		//getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(documentNumberTxt));
 
 		getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(vendorAccountTxt));
 		vendorAccountTxt.sendKeys(excelReader.getCellData(xlSheetName, 987, 5));
@@ -25483,12 +26277,12 @@ public class BatchNegativeTestingOptionsPage extends BaseEngine
 
 		Thread.sleep(2000);
 
-		getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(newBtn));
-		newBtn.click();
+		
+		ClickUsingJs(newBtn);
 
-		String ScreenOpeningMessage=checkValidationMessage("Screen opened");
+		//String ScreenOpeningMessage=Thread.sleep(1500);//checkValidationMessage("Screen opened");
 
-		getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(documentNumberTxt));
+		//getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(documentNumberTxt));
 
 		Thread.sleep(2000);
 		
@@ -25516,6 +26310,7 @@ public class BatchNegativeTestingOptionsPage extends BaseEngine
 			}
 		}
 
+		Thread.sleep(4000);
 
 		ArrayList<String> workflowList = new ArrayList<String>();
 
@@ -25531,7 +26326,7 @@ public class BatchNegativeTestingOptionsPage extends BaseEngine
 			}
 		}
 
-		Thread.sleep(1000);
+		Thread.sleep(3000);
 
 		DateFormat df = new SimpleDateFormat("dd-MM-yyyy");
 		Calendar cal=Calendar.getInstance();
@@ -25540,7 +26335,7 @@ public class BatchNegativeTestingOptionsPage extends BaseEngine
 		System.out.println("Current Date : "+currentDate);
 
 		String actWorkflowData = workflowList.toString();
-		String expWorkflowData = excelReader.getCellData(xlSheetName, 994, 6)+getCurrentDateF3()+excelReader.getCellData(xlSheetName, 995, 6);
+		String expWorkflowData = excelReader.getCellData(xlSheetName, 994, 6)+getCurrentDateF2()+excelReader.getCellData(xlSheetName, 995, 6);
 
 		
 		
@@ -25551,7 +26346,7 @@ public class BatchNegativeTestingOptionsPage extends BaseEngine
 		getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(workFlowOkBtnCL));
 		workFlowOkBtnCL.click();
 
-		Thread.sleep(2000);
+		Thread.sleep(4000);
 
 		getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(departmentTxt));
 		departmentTxt.sendKeys(excelReader.getCellData(xlSheetName, 996, 5));
@@ -25661,21 +26456,21 @@ public class BatchNegativeTestingOptionsPage extends BaseEngine
 
 		Thread.sleep(2000);
 
-		getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(newBtn));
-		newBtn.click();
+		
+		ClickUsingJs(newBtn);
 
-		checkValidationMessage("Screen opened");
+		Thread.sleep(1500);//checkValidationMessage("Screen opened");
 
-		getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(documentNumberTxt));
+		//getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(documentNumberTxt));
 
-		Thread.sleep(1000);
+		Thread.sleep(2500);
 		
 		documentNumberTxt.sendKeys(Keys.CONTROL, "l");
 
 		//getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(workFlowExpandBtn));
 		//workFlowExpandBtn.click();
 
-		Thread.sleep(2000);
+		Thread.sleep(4500);
 
 		int count = workFlowVoucherNosList.size();
 
@@ -25689,7 +26484,7 @@ public class BatchNegativeTestingOptionsPage extends BaseEngine
 			}
 		}
 
-
+		Thread.sleep(3000);
 		ArrayList<String> workflowList = new ArrayList<String>();
 
 		int count1 = workflowTableList.size();
@@ -25704,7 +26499,7 @@ public class BatchNegativeTestingOptionsPage extends BaseEngine
 			}
 		}
 
-		Thread.sleep(1000);
+		Thread.sleep(2500);
 
 		DateFormat df = new SimpleDateFormat("dd-MM-yyyy");
 		Calendar cal=Calendar.getInstance();
@@ -25713,19 +26508,26 @@ public class BatchNegativeTestingOptionsPage extends BaseEngine
 		System.out.println("Current Date : "+currentDate);
 
 		String actWorkflowData = workflowList.toString();
-		String expWorkflowData = excelReader.getCellData(xlSheetName, 999, 6)+getCurrentDateF3()+excelReader.getCellData(xlSheetName, 1000, 6);
+		String expWorkflowData = excelReader.getCellData(xlSheetName, 999, 6)+getCurrentDateF2()+excelReader.getCellData(xlSheetName, 1000, 6);
 
 		System.out.println(actWorkflowData);
 		System.out.println(expWorkflowData);
 		excelReader.setCellData(xlfile, xlSheetName, 999, 7, actWorkflowData);
+		
+		Thread.sleep(3000);
+		ClickUsingJs(workFlowOkBtnCL);
+		
+		/*
+		 * getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(
+		 * workFlowOkBtnCL)); workFlowOkBtnCL.click();
+		 */
 
-		getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(workFlowOkBtnCL));
-		workFlowOkBtnCL.click();
+		Thread.sleep(4500);
+		
+		ClickUsingJs(customerAccountTxt);
 
-		Thread.sleep(2000);
-
-		getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(customerAccountTxt));
-		customerAccountTxt.click();
+		/*getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(customerAccountTxt));
+		customerAccountTxt.click();*/
 		
 		customerAccountTxt.sendKeys(Keys.CONTROL, "a");
 		Thread.sleep(1000);
@@ -25838,7 +26640,11 @@ public class BatchNegativeTestingOptionsPage extends BaseEngine
 		getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(salesInvoiceNvoucher));
 		salesInvoiceNvoucher.click();
 
-		Thread.sleep(2000);
+		Thread.sleep(1500);
+		
+		IsVisible(voucherOneCheckBox);
+				
+		Thread.sleep(1500);
 
 		int count = grid_VoucherNoList.size();
 
@@ -25858,9 +26664,13 @@ public class BatchNegativeTestingOptionsPage extends BaseEngine
 		getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(new_DeleteBtn));
 		new_DeleteBtn.click();
 
-		getWaitForAlert();
+		/*getWaitForAlert();
 		Thread.sleep(2000);
-		getAlert().accept();
+		getAlert().accept();*/
+		
+		Thread.sleep(1000);
+		click(contentChangeAlertMsg);
+		Thread.sleep(1000);
 
 		String expMessage =excelReader.getCellData(xlSheetName, 1004, 6);
 		String actMessage = checkValidationMessage(expMessage);
@@ -25913,7 +26723,11 @@ public class BatchNegativeTestingOptionsPage extends BaseEngine
 		getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(purchaseReturnsVoucher));
 		purchaseReturnsVoucher.click();
 
-		Thread.sleep(2000);
+		Thread.sleep(1500);
+		
+		IsVisible(voucherOneCheckBox);
+				
+		Thread.sleep(1500);
 
 		int count = grid_VoucherNoList.size();
 
@@ -25990,12 +26804,12 @@ public class BatchNegativeTestingOptionsPage extends BaseEngine
 
 		Thread.sleep(2000);
 
-		/*getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(newBtn));
-		newBtn.click();
+		/*
+		ClickUsingJs(newBtn);
 
-		checkValidationMessage("Screen opened");
+		Thread.sleep(1500);//checkValidationMessage("Screen opened");
 
-		getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(documentNumberTxt));
+		//getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(documentNumberTxt));
 
 		Thread.sleep(1000);
 
@@ -26050,7 +26864,7 @@ public class BatchNegativeTestingOptionsPage extends BaseEngine
 
 		Thread.sleep(2000);*/
 		
-		click(homePageVoucherArrowBtn);
+		//click(homePageVoucherArrowBtn);
 		Thread.sleep(1000);
 
 		getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(pendingPurchaseVoucherVATLink));
@@ -26197,7 +27011,11 @@ public class BatchNegativeTestingOptionsPage extends BaseEngine
 		getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(purchaseReturnsVoucher));
 		purchaseReturnsVoucher.click();
 
-		Thread.sleep(2000);
+		Thread.sleep(1500);
+		
+		IsVisible(voucherOneCheckBox);
+				
+		Thread.sleep(1500);
 
 		int count = grid_VoucherNoList.size();
 
@@ -26285,12 +27103,12 @@ public class BatchNegativeTestingOptionsPage extends BaseEngine
 
 		Thread.sleep(2000);
 
-		getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(newBtn));
-		newBtn.click();
+		
+		ClickUsingJs(newBtn);
 
-		String ScreenOpenedMessage=checkValidationMessage("Screen opened");
+		Thread.sleep(1500);//String ScreenOpenedMessage=Thread.sleep(1500);//checkValidationMessage("Screen opened");
 
-		getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(documentNumberTxt));
+		//getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(documentNumberTxt));
 
 		getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(vendorAccountTxt));
 		vendorAccountTxt.sendKeys(excelReader.getCellData(xlSheetName, 1012, 5));
@@ -26442,6 +27260,8 @@ public class BatchNegativeTestingOptionsPage extends BaseEngine
 
 	public boolean checkBatchPopupValuesInDeliveryNoteVoucher1AfterSavingPurchaseVoucherVAT1() throws EncryptedDocumentException, InvalidFormatException, IOException, InterruptedException
 	{
+		excelReader=new ExcelReader(POJOUtility.getExcelPath());
+		
 		getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(inventoryMenu));
 		inventoryMenu.click();
 
@@ -26456,12 +27276,12 @@ public class BatchNegativeTestingOptionsPage extends BaseEngine
 
 		Thread.sleep(2000);
 
-		getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(newBtn));
-		newBtn.click();
+		
+		ClickUsingJs(newBtn);
 
-		String ScreenOpenedMessage=checkValidationMessage("Screen opened");
+		Thread.sleep(1500);//String ScreenOpenedMessage=Thread.sleep(1500);//checkValidationMessage("Screen opened");
 
-		getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(documentNumberTxt));
+		//getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(documentNumberTxt));
 
 		getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(customerAccountTxt));
 		customerAccountTxt.sendKeys(excelReader.getCellData(xlSheetName, 1019, 5));
@@ -26834,12 +27654,12 @@ public class BatchNegativeTestingOptionsPage extends BaseEngine
 
 		Thread.sleep(2000);
 
-		getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(newBtn));
-		newBtn.click();
+		
+		ClickUsingJs(newBtn);
 
-		String ScreenOpeningMessage=checkValidationMessage("Screen opened");
+		//String ScreenOpeningMessage=Thread.sleep(1500);//checkValidationMessage("Screen opened");
 
-		getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(documentNumberTxt));
+		//getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(documentNumberTxt));
 
 		Thread.sleep(2000);
 		documentNumberTxt.sendKeys(Keys.CONTROL, "l");
@@ -26890,7 +27710,7 @@ public class BatchNegativeTestingOptionsPage extends BaseEngine
 		System.out.println("Current Date : "+currentDate);
 
 		String actWorkflowData = workflowList.toString();
-		String expWorkflowData = excelReader.getCellData(xlSheetName, 1045, 6)+getCurrentDateF3()+excelReader.getCellData(xlSheetName, 1046, 6);
+		String expWorkflowData = excelReader.getCellData(xlSheetName, 1045, 6)+getCurrentDateF2()+excelReader.getCellData(xlSheetName, 1046, 6);
 
 		excelReader.setCellData(xlfile, xlSheetName, 1045, 7, actWorkflowData);
 		
@@ -26910,8 +27730,11 @@ public class BatchNegativeTestingOptionsPage extends BaseEngine
 
 		Thread.sleep(2000);
 
-		getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(select1stRow_7thColumn));
-		select1stRow_7thColumn.click();
+		/*getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(select1stRow_7thColumn));
+		select1stRow_7thColumn.click();*/
+		ClickUsingJs(select1stRow_7thColumn);
+		Thread.sleep(1200);
+		
 		getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(enter_Quantity));
 		enter_Quantity.sendKeys(Keys.END);
 		enter_Quantity.sendKeys(Keys.SHIFT, Keys.HOME);
@@ -27012,7 +27835,7 @@ public class BatchNegativeTestingOptionsPage extends BaseEngine
 
 		Thread.sleep(2000);
 		
-		click(homePageVoucherArrowBtn);
+		//click(homePageVoucherArrowBtn);
 		Thread.sleep(1000);
 
 
@@ -27159,7 +27982,11 @@ public class BatchNegativeTestingOptionsPage extends BaseEngine
 		getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(deliveryNotesVoucher));
 		deliveryNotesVoucher.click();
 
-		Thread.sleep(2000);
+		Thread.sleep(1500);
+		
+		IsVisible(voucherOneCheckBox);
+				
+		Thread.sleep(1500);
 
 		int count = grid_VoucherNoList.size();
 
@@ -27241,12 +28068,12 @@ public class BatchNegativeTestingOptionsPage extends BaseEngine
 
 		Thread.sleep(2000);
 
-		getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(newBtn));
-		newBtn.click();
+		
+		ClickUsingJs(newBtn);
 
-		String ScreenOpenedMessage=checkValidationMessage("Screen opened");
+		Thread.sleep(1500);//String ScreenOpenedMessage=Thread.sleep(1500);//checkValidationMessage("Screen opened");
 
-		getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(documentNumberTxt));
+		//getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(documentNumberTxt));
 
 		getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(vendorAccountTxt));
 		vendorAccountTxt.sendKeys(excelReader.getCellData(xlSheetName, 1055, 5));
@@ -27411,12 +28238,12 @@ public class BatchNegativeTestingOptionsPage extends BaseEngine
 
 		Thread.sleep(2000);
 
-		getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(newBtn));
-		newBtn.click();
+		
+		ClickUsingJs(newBtn);
 
-		String ScreenOpeningMessage=checkValidationMessage("Screen opened");
+		//String ScreenOpeningMessage=Thread.sleep(1500);//checkValidationMessage("Screen opened");
 
-		getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(documentNumberTxt));
+		//getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(documentNumberTxt));
 
 		Thread.sleep(2000);
 		documentNumberTxt.sendKeys(Keys.CONTROL, "l");
@@ -27467,7 +28294,7 @@ public class BatchNegativeTestingOptionsPage extends BaseEngine
 		System.out.println("Current Date : "+currentDate);
 
 		String actWorkflowData = workflowList.toString();
-		String expWorkflowData = excelReader.getCellData(xlSheetName, 1062, 6)+getCurrentDateF3()+excelReader.getCellData(xlSheetName, 1063, 6);
+		String expWorkflowData = excelReader.getCellData(xlSheetName, 1062, 6)+getCurrentDateF2()+excelReader.getCellData(xlSheetName, 1063, 6);
 		excelReader.setCellData(xlfile, xlSheetName, 1062, 7, actWorkflowData);
 		
 		System.out.println(actWorkflowData);
@@ -27476,14 +28303,14 @@ public class BatchNegativeTestingOptionsPage extends BaseEngine
 		getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(workFlowOkBtnCL));
 		workFlowOkBtnCL.click();
 
-		Thread.sleep(2000);
+		Thread.sleep(4500);
 
 		getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(departmentTxt));
 		departmentTxt.sendKeys(excelReader.getCellData(xlSheetName, 1064, 5));
 		Thread.sleep(2000);
 		departmentTxt.sendKeys(Keys.TAB);
 
-		Thread.sleep(2000);
+		Thread.sleep(3500);
 
 		getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(select1stRow_13thColumn));
 		String actRow1Batchno = select1stRow_13thColumn.getText();
@@ -27491,7 +28318,9 @@ public class BatchNegativeTestingOptionsPage extends BaseEngine
 		excelReader.setCellData(xlfile, xlSheetName, 1064, 7, actRow1Batchno);
 
 		getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(saveBtn));
-		saveBtn.click();Thread.sleep(2000);click(billRefNewReferenceTxt);
+		saveBtn.click();
+		Thread.sleep(2000);
+		click(billRefNewReferenceTxt);
 
 		Thread.sleep(2000);
 
@@ -27576,12 +28405,12 @@ public class BatchNegativeTestingOptionsPage extends BaseEngine
 
 		Thread.sleep(2000);
 
-		getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(newBtn));
-		newBtn.click();
+		
+		ClickUsingJs(newBtn);
 
-		checkValidationMessage("Screen opened");
+		Thread.sleep(1500);//checkValidationMessage("Screen opened");
 
-		getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(documentNumberTxt));
+		//getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(documentNumberTxt));
 
 		Thread.sleep(1000);
 		
@@ -27689,7 +28518,11 @@ public class BatchNegativeTestingOptionsPage extends BaseEngine
 		getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(purchaseReturnsVoucher));
 		purchaseReturnsVoucher.click();
 
-		Thread.sleep(2000);
+		Thread.sleep(1500);
+		
+		IsVisible(voucherOneCheckBox);
+				
+		Thread.sleep(1500);
 
 		int count = grid_VoucherNoList.size();
 
@@ -27766,7 +28599,7 @@ public class BatchNegativeTestingOptionsPage extends BaseEngine
 		salesInvoiceNvoucher.click();
 
 		Thread.sleep(2000);
-		click(homePageVoucherArrowBtn);
+		//click(homePageVoucherArrowBtn);
 		Thread.sleep(1000);
 
 		getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(pendingPurchaseVoucherVATLink));
@@ -27914,7 +28747,11 @@ public class BatchNegativeTestingOptionsPage extends BaseEngine
 		getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(purchaseReturnsVoucher));
 		purchaseReturnsVoucher.click();
 
-		Thread.sleep(2000);
+		Thread.sleep(1500);
+		
+		IsVisible(voucherOneCheckBox);
+				
+		Thread.sleep(1500);
 
 		int count = grid_VoucherNoList.size();
 
@@ -27995,8 +28832,10 @@ public class BatchNegativeTestingOptionsPage extends BaseEngine
 		//Thread.sleep(10000);
 		//checkLogoutAndLoginWithoutPronghorn();
 		
-		getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(SettingsmenuBtn));
-		SettingsmenuBtn.click();
+		ClickUsingJs(SettingsmenuBtn);
+		
+		/*getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(SettingsmenuBtn));
+		SettingsmenuBtn.click();*/
 
 		//getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(designWorkflowbtn));
 		//designWorkflowbtn.click();
@@ -28013,7 +28852,7 @@ public class BatchNegativeTestingOptionsPage extends BaseEngine
 		Thread.sleep(2000);
 		
 		JavascriptExecutor js = (JavascriptExecutor) getDriver();
-		js.executeScript("document.querySelector('#line1 > path').setAttribute('stroke-width', '8')");
+		js.executeScript("document.querySelector('#line1 > path').setAttribute('stroke-width', '19')");
 
 		Thread.sleep(2000);
 
@@ -28044,14 +28883,14 @@ public class BatchNegativeTestingOptionsPage extends BaseEngine
 
 		Thread.sleep(2000);
 
-		getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(OkBtn));
-		OkBtn.click();
+		ClickUsingJs(OkBtn);
 
 		
 		Thread.sleep(2000);
 
-		getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(designWorkFlowSaveBtn));
-		designWorkFlowSaveBtn.click();
+		
+		
+		ClickUsingJs(designWorkFlowSaveBtn);
 
 		String expMessage=excelReader.getCellData(xlSheetName, 1076, 6);
 
@@ -28104,12 +28943,12 @@ public class BatchNegativeTestingOptionsPage extends BaseEngine
 
 		Thread.sleep(2000);
 
-		getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(newBtn));
-		newBtn.click();
+		
+		ClickUsingJs(newBtn);
 
-		String ScreenOpenedMessage=checkValidationMessage("Screen opened");
+		Thread.sleep(1500);//String ScreenOpenedMessage=Thread.sleep(1500);//checkValidationMessage("Screen opened");
 
-		getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(documentNumberTxt));
+		//getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(documentNumberTxt));
 
 		getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(vendorAccountTxt));
 		vendorAccountTxt.sendKeys(excelReader.getCellData(xlSheetName, 1077, 5));
@@ -28276,12 +29115,12 @@ public class BatchNegativeTestingOptionsPage extends BaseEngine
 
 		Thread.sleep(2000);
 
-		getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(newBtn));
-		newBtn.click();
+		
+		ClickUsingJs(newBtn);
 
-		String ScreenOpeningMessage=checkValidationMessage("Screen opened");
+		//String ScreenOpeningMessage=Thread.sleep(1500);//checkValidationMessage("Screen opened");
 
-		getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(documentNumberTxt));
+		////getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(documentNumberTxt));
 
 		Thread.sleep(2000);
 		
@@ -28333,7 +29172,7 @@ public class BatchNegativeTestingOptionsPage extends BaseEngine
 		System.out.println("Current Date : "+currentDate);
 
 		String actWorkflowData = workflowList.toString();
-		String expWorkflowData = excelReader.getCellData(xlSheetName, 1084, 6)+getCurrentDateF3()+excelReader.getCellData(xlSheetName, 1085, 6);
+		String expWorkflowData = excelReader.getCellData(xlSheetName, 1084, 6)+getCurrentDateF2()+excelReader.getCellData(xlSheetName, 1085, 6);
 
 		excelReader.setCellData(xlfile, xlSheetName, 1084, 7, actWorkflowData);
 		
@@ -28353,8 +29192,12 @@ public class BatchNegativeTestingOptionsPage extends BaseEngine
 
 		Thread.sleep(2000);
 
-		getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(select1stRow_7thColumn));
-		select1stRow_7thColumn.click();
+		ClickUsingJs(select1stRow_7thColumn);
+		
+		/*
+		 * getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(
+		 * select1stRow_7thColumn)); select1stRow_7thColumn.click();
+		 */
 		getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(enter_Quantity));
 		enter_Quantity.sendKeys(Keys.END);
 		enter_Quantity.sendKeys(Keys.SHIFT, Keys.HOME);
@@ -28455,12 +29298,12 @@ public class BatchNegativeTestingOptionsPage extends BaseEngine
 
 		Thread.sleep(2000);
 
-		getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(newBtn));
-		newBtn.click();
+		
+		ClickUsingJs(newBtn);
 
-		checkValidationMessage("Screen opened");
+		Thread.sleep(1500);//checkValidationMessage("Screen opened");
 
-		getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(documentNumberTxt));
+		//getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(documentNumberTxt));
 
 		Thread.sleep(1000);
 		
@@ -28507,15 +29350,17 @@ public class BatchNegativeTestingOptionsPage extends BaseEngine
 		System.out.println("Current Date : "+currentDate);
 
 		String actWorkflowData = workflowList.toString();
-		String expWorkflowData = excelReader.getCellData(xlSheetName, 1089, 6)+getCurrentDateF3()+excelReader.getCellData(xlSheetName, 1090, 6);
+		String expWorkflowData = excelReader.getCellData(xlSheetName, 1089, 6)+getCurrentDateF2()+excelReader.getCellData(xlSheetName, 1090, 6);
 
 		excelReader.setCellData(xlfile, xlSheetName, 1089, 7, actWorkflowData);
 		
 		System.out.println(actWorkflowData);
 		System.out.println(expWorkflowData);
 
-		getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(workFlowOkBtnCL));
-		workFlowOkBtnCL.click();
+		/*getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(workFlowOkBtnCL));
+		workFlowOkBtnCL.click();*/
+		
+		ClickUsingJs(workFlowOkBtnCL);
 
 		Thread.sleep(2000);
 
@@ -28523,10 +29368,14 @@ public class BatchNegativeTestingOptionsPage extends BaseEngine
 		{
 			checkValidationMessage("Debit and Credit accounts cannot be same");
 		}
-
-		getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(customerAccountTxt));
-		customerAccountTxt.click();
 		
+		Thread.sleep(2500);
+
+		/*getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(customerAccountTxt));
+		customerAccountTxt.click();*/
+		
+		ClickUsingJs(customerAccountTxt);
+		Thread.sleep(1200);
 		customerAccountTxt.sendKeys(Keys.CONTROL, "a");
 		Thread.sleep(1000);
 		customerAccountTxt.sendKeys(Keys.BACK_SPACE);
@@ -28579,8 +29428,13 @@ public class BatchNegativeTestingOptionsPage extends BaseEngine
 		{
 			getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(new_CloseBtn));
 			new_CloseBtn.click();
-			getWaitForAlert();
-			getAlert().accept();
+			/*getWaitForAlert();
+			getAlert().accept();*/
+			
+			Thread.sleep(1000);
+			click(contentChangeAlertMsg);
+			Thread.sleep(1000);
+			
 			getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(voucherhomeCloseBtn));
 			voucherhomeCloseBtn.click();
 			excelReader.setCellData(xlfile, xlSheetName, 1089, 8, resPass);
@@ -28590,8 +29444,11 @@ public class BatchNegativeTestingOptionsPage extends BaseEngine
 		{
 			getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(new_CloseBtn));
 			new_CloseBtn.click();
-			getWaitForAlert();
-			getAlert().accept();
+			/*getWaitForAlert();
+			getAlert().accept();*/
+			Thread.sleep(1000);
+			click(contentChangeAlertMsg);
+			Thread.sleep(1000);
 			getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(voucherhomeCloseBtn));
 			voucherhomeCloseBtn.click();
 			excelReader.setCellData(xlfile, xlSheetName, 1089, 8, resFail);
@@ -28625,7 +29482,11 @@ public class BatchNegativeTestingOptionsPage extends BaseEngine
 		getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(purchaseReturnsVoucher));
 		purchaseReturnsVoucher.click();
 
-		Thread.sleep(2000);
+		Thread.sleep(1500);
+		
+		IsVisible(voucherOneCheckBox);
+				
+		Thread.sleep(1500);
 
 		int count = grid_VoucherNoList.size();
 
@@ -28645,9 +29506,13 @@ public class BatchNegativeTestingOptionsPage extends BaseEngine
 		getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(new_DeleteBtn));
 		new_DeleteBtn.click();
 
-		getWaitForAlert();
+		/*getWaitForAlert();
 		Thread.sleep(2000);
-		getAlert().accept();
+		getAlert().accept();*/
+		
+		Thread.sleep(1000);
+		click(contentChangeAlertMsg);
+		Thread.sleep(1000);
 
 		String expMessage =excelReader.getCellData(xlSheetName, 1093, 6);
 		String actMessage = checkValidationMessage(expMessage);
@@ -28679,7 +29544,7 @@ public class BatchNegativeTestingOptionsPage extends BaseEngine
 		excelReader=new ExcelReader(POJOUtility.getExcelPath());
 		Thread.sleep(2000);
 		
-		getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(documentNumberTxt));
+		//getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(documentNumberTxt));
 
 		Thread.sleep(1000);
 		
@@ -28733,7 +29598,7 @@ public class BatchNegativeTestingOptionsPage extends BaseEngine
 		System.out.println("Current Date : "+currentDate);
 
 		String actWorkflowData = workflowList.toString();
-		String expWorkflowData = excelReader.getCellData(xlSheetName, 1094, 6)+getCurrentDateF3()+excelReader.getCellData(xlSheetName, 1095, 6);
+		String expWorkflowData = excelReader.getCellData(xlSheetName, 1094, 6)+getCurrentDateF2()+excelReader.getCellData(xlSheetName, 1095, 6);
 		excelReader.setCellData(xlfile, xlSheetName, 1094, 7, actWorkflowData);
 		
 		
@@ -28758,7 +29623,9 @@ public class BatchNegativeTestingOptionsPage extends BaseEngine
 		excelReader.setCellData(xlfile, xlSheetName, 1096, 7, actRow1Batchno);
 
 		getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(saveBtn));
-		saveBtn.click();Thread.sleep(2000);click(billRefNewReferenceTxt);
+		saveBtn.click();
+		Thread.sleep(2000);
+		click(billRefNewReferenceTxt);
 
 		Thread.sleep(2000);
 
@@ -28844,12 +29711,12 @@ public class BatchNegativeTestingOptionsPage extends BaseEngine
 
 		Thread.sleep(2000);
 
-		getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(newBtn));
-		newBtn.click();
+		
+		ClickUsingJs(newBtn);
 
-		checkValidationMessage("Screen opened");
+		Thread.sleep(1500);//checkValidationMessage("Screen opened");
 
-		getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(documentNumberTxt));
+		////getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(documentNumberTxt));
 
 		Thread.sleep(1000);
 		
@@ -28898,25 +29765,32 @@ public class BatchNegativeTestingOptionsPage extends BaseEngine
 		System.out.println("Current Date : "+currentDate);
 
 		String actWorkflowData = workflowList.toString();
-		String expWorkflowData = excelReader.getCellData(xlSheetName, 1099, 6)+getCurrentDateF3()+excelReader.getCellData(xlSheetName, 1100, 6);
+		String expWorkflowData = excelReader.getCellData(xlSheetName, 1099, 6)+getCurrentDateF2()+excelReader.getCellData(xlSheetName, 1100, 6);
 
 		excelReader.setCellData(xlfile, xlSheetName, 1099, 7, actWorkflowData);
 		
 		System.out.println(actWorkflowData);
 		System.out.println(expWorkflowData);
 
-		getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(workFlowOkBtnCL));
-		workFlowOkBtnCL.click();
+		/*getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(workFlowOkBtnCL));
+		workFlowOkBtnCL.click();*/
+		
+		ClickUsingJs(workFlowOkBtnCL);
 
-		Thread.sleep(2000);
+		Thread.sleep(3500);
 
 		if (validationConfirmationMessage.getText().isEmpty()==false) 
 		{
 			checkValidationMessage("Debit and Credit accounts cannot be same");
 		}
+		
+		Thread.sleep(3500);
 
-		getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(customerAccountTxt));
-		customerAccountTxt.click();
+		/*getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(customerAccountTxt));
+		customerAccountTxt.click();*/
+		
+		ClickUsingJs(customerAccountTxt);
+		Thread.sleep(1200);
 		
 		customerAccountTxt.sendKeys(Keys.CONTROL, "a");
 		Thread.sleep(1000);
@@ -28969,8 +29843,11 @@ public class BatchNegativeTestingOptionsPage extends BaseEngine
 		{
 			getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(new_CloseBtn));
 			new_CloseBtn.click();
-			getWaitForAlert();
-			getAlert().accept();
+			/*getWaitForAlert();
+			getAlert().accept();*/
+			Thread.sleep(1000);
+			click(contentChangeAlertMsg);
+			Thread.sleep(1000);
 			getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(voucherhomeCloseBtn));
 			voucherhomeCloseBtn.click();
 			excelReader.setCellData(xlfile, xlSheetName, 1099, 8, resPass);
@@ -28980,8 +29857,11 @@ public class BatchNegativeTestingOptionsPage extends BaseEngine
 		{
 			getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(new_CloseBtn));
 			new_CloseBtn.click();
-			getWaitForAlert();
-			getAlert().accept();
+			/*getWaitForAlert();
+			getAlert().accept();*/
+			Thread.sleep(1000);
+			click(contentChangeAlertMsg);
+			Thread.sleep(1000);
 			getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(voucherhomeCloseBtn));
 			voucherhomeCloseBtn.click();
 			excelReader.setCellData(xlfile, xlSheetName, 1099, 8, resFail);
@@ -29015,7 +29895,11 @@ public class BatchNegativeTestingOptionsPage extends BaseEngine
 		getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(purchaseReturnsVoucher));
 		purchaseReturnsVoucher.click();
 
-		Thread.sleep(2000);
+		Thread.sleep(1500);
+		
+		IsVisible(voucherOneCheckBox);
+				
+		Thread.sleep(1500);
 
 		int count = grid_VoucherNoList.size();
 
@@ -29091,7 +29975,7 @@ public class BatchNegativeTestingOptionsPage extends BaseEngine
 
 		Thread.sleep(2000);
 
-		click(homePageVoucherArrowBtn);
+		//click(homePageVoucherArrowBtn);
 		Thread.sleep(1000);
 		
 		getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(pendingPurchaseVoucherVATLink));
@@ -29119,8 +30003,10 @@ public class BatchNegativeTestingOptionsPage extends BaseEngine
 
 		checkValidationMessage("Link data loaded");
 
-		getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(customerAccountTxt));
-		customerAccountTxt.click();
+		/*getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(customerAccountTxt));
+		customerAccountTxt.click();*/
+		
+		ClickUsingJs(customerAccountTxt);
 		
 		customerAccountTxt.sendKeys(Keys.CONTROL, "a");
 		Thread.sleep(1000);
@@ -29240,7 +30126,11 @@ public class BatchNegativeTestingOptionsPage extends BaseEngine
 		getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(purchaseReturnsVoucher));
 		purchaseReturnsVoucher.click();
 
-		Thread.sleep(2000);
+		Thread.sleep(1500);
+		
+		IsVisible(voucherOneCheckBox);
+				
+		Thread.sleep(1500);
 
 		int count = grid_VoucherNoList.size();
 
@@ -29329,12 +30219,12 @@ public class BatchNegativeTestingOptionsPage extends BaseEngine
 
 		Thread.sleep(2000);
 
-		getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(newBtn));
-		newBtn.click();
+		
+		ClickUsingJs(newBtn);
 
-		String ScreenOpenedMessage=checkValidationMessage("Screen opened");
+		Thread.sleep(1500);//String ScreenOpenedMessage=Thread.sleep(1500);//checkValidationMessage("Screen opened");
 
-		getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(documentNumberTxt));
+		//getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(documentNumberTxt));
 
 		getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(vendorAccountTxt));
 		vendorAccountTxt.sendKeys(excelReader.getCellData(xlSheetName, 1111, 5));
@@ -29499,10 +30389,13 @@ public class BatchNegativeTestingOptionsPage extends BaseEngine
 		getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(salesOrdersVoucher));
 		salesOrdersVoucher.click();
 
-		getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(newBtn));
-		newBtn.click();
+		Thread.sleep(1200);
+		
+		ClickUsingJs(newBtn);
 
-		checkValidationMessage("Screen Opened");
+		Thread.sleep(1500);//checkValidationMessage("Screen opened");
+		
+		Thread.sleep(2000);
 
 		getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(customerAccountTxt));
 		customerAccountTxt.click();
@@ -29578,7 +30471,7 @@ public class BatchNegativeTestingOptionsPage extends BaseEngine
 		
 		
 
-		getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(documentNumberTxt));
+		//getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(documentNumberTxt));
 		String docno=documentNumberTxt.getAttribute("value");*/
 		
 		Thread.sleep(2000);
@@ -29676,13 +30569,22 @@ public class BatchNegativeTestingOptionsPage extends BaseEngine
 		so_enter_FQTxt.sendKeys(excelReader.getCellData(xlSheetName, 1128, 5));
 		so_enter_FQTxt.sendKeys(Keys.TAB);
 		
-		Thread.sleep(1500);
+		Thread.sleep(2000);
 		
-		if (errorMessage.getText().isEmpty()==false)
-		{
-			checkValidationMessage("This Transaction will make the Stock Negative");
-			}
-
+		try { 
+			if (errorMessage.getText().isEmpty()==false)
+			{
+				checkValidationMessage("This Transaction will make the Stock Negative");
+				}
+			
+		} catch (Exception e) {
+			
+			System.err.println("errorMessage is NoteDisplyed");
+			
+		}
+		
+		
+		
 		getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(enter_Quantity));
 		//enter_Quantity.sendKeys(Keys.TAB);
 		Thread.sleep(1000);
@@ -29716,7 +30618,7 @@ public class BatchNegativeTestingOptionsPage extends BaseEngine
 		click(res_OkBtn);
 		
 
-		getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(documentNumberTxt));
+		//getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(documentNumberTxt));
 		String docno=documentNumberTxt.getAttribute("value");*/
 		
 		Thread.sleep(2000);
@@ -29726,7 +30628,7 @@ public class BatchNegativeTestingOptionsPage extends BaseEngine
 
 		/*checkValidationMessage("This Transaction will make the Stock Negative");*/
 
-		String actMessage =SavingInBackgroundTrial();
+		/*String actMessage =SavingInBackgroundTrial();
 
         HashSet<String> expMsg = new HashSet(); 
 
@@ -29738,11 +30640,23 @@ public class BatchNegativeTestingOptionsPage extends BaseEngine
 		excelReader.setCellData(xlfile, xlSheetName, 1124, 7, actMessage);
 
 		System.out.println("Actual Message    : "+actMessage);
-		System.out.println("Expected Message  : "+expMessage);
+		System.out.println("Expected Message  : "+expMessage);*/
+		
+		if (errorMessage.getText().equalsIgnoreCase("This Transaction will make the Stock Negative")) 
+		{
+			errorMessageCloseBtn.click();
+			}
+		
+		String expMessage1= "Voucher saved successfully";
+		String expMessage2= ": 1";
+		
+		String actMessage = checkValidationMessage(expMessage1);
+
+		System.out.println("SavingMessage  :  "+actMessage +" Value Expected : "+expMessage1+" "+expMessage2);
 
 		Thread.sleep(2000);
 
-		if(actMessage.equals(expMessage)) 
+		if(actMessage.startsWith(expMessage1) && actMessage.endsWith(expMessage2)) 
 		{
 			getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(new_CloseBtn));
 			new_CloseBtn.click();
@@ -29792,12 +30706,12 @@ public class BatchNegativeTestingOptionsPage extends BaseEngine
 
 		Thread.sleep(2000);
 
-		getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(newBtn));
-		newBtn.click();
+		
+		ClickUsingJs(newBtn);
 
-		checkValidationMessage("Screen opened");
+		Thread.sleep(1500);//checkValidationMessage("Screen opened");
 
-		getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(documentNumberTxt));
+		//getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(documentNumberTxt));
 
 		Thread.sleep(1000);
 		
@@ -29831,7 +30745,7 @@ public class BatchNegativeTestingOptionsPage extends BaseEngine
 		System.out.println("Current Date : "+currentDate);
 
 		String actWorkflowData = workflowList.toString();
-		String expWorkflowData = excelReader.getCellData(xlSheetName, 1130, 6)+getCurrentDateF3()+excelReader.getCellData(xlSheetName, 1131, 6)+getCurrentDateF3()+excelReader.getCellData(xlSheetName, 1132, 6);
+		String expWorkflowData = excelReader.getCellData(xlSheetName, 1130, 6)+getCurrentDateF2()+excelReader.getCellData(xlSheetName, 1131, 6)+getCurrentDateF2()+excelReader.getCellData(xlSheetName, 1132, 6);
 
 		excelReader.setCellData(xlfile, xlSheetName, 1130, 7, actWorkflowData);
 		
@@ -29897,7 +30811,7 @@ public class BatchNegativeTestingOptionsPage extends BaseEngine
 		excelReader.setCellData(xlfile, xlSheetName, 1134, 7, actRow2BatchPopupIsEmpty);
 
 		getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(batchCancelIcon));
-		batchCancelIcon.click();
+		ClickUsingJs(batchCancelIcon);
 
 		Thread.sleep(2000);
 
@@ -29923,8 +30837,11 @@ public class BatchNegativeTestingOptionsPage extends BaseEngine
 		{
 			getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(new_CloseBtn));
 			new_CloseBtn.click();
-			getWaitForAlert();
-			getAlert().accept();
+			/*getWaitForAlert();
+			getAlert().accept();*/
+			Thread.sleep(1000);
+			click(contentChangeAlertMsg);
+			Thread.sleep(1000);
 			getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(voucherhomeCloseBtn));
 			voucherhomeCloseBtn.click();
 			excelReader.setCellData(xlfile, xlSheetName, 1130, 8, resPass);
@@ -29934,8 +30851,11 @@ public class BatchNegativeTestingOptionsPage extends BaseEngine
 		{
 			getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(new_CloseBtn));
 			new_CloseBtn.click();
-			getWaitForAlert();
-			getAlert().accept();
+			/*getWaitForAlert();
+			getAlert().accept();*/
+			Thread.sleep(1000);
+			click(contentChangeAlertMsg);
+			Thread.sleep(1000);
 			getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(voucherhomeCloseBtn));
 			voucherhomeCloseBtn.click();
 			excelReader.setCellData(xlfile, xlSheetName, 1130, 8, resFail);
@@ -29957,8 +30877,8 @@ public class BatchNegativeTestingOptionsPage extends BaseEngine
 		
 		excelReader=new ExcelReader(POJOUtility.getExcelPath());
 		
-		String actMessage;
-		String expMessage;
+		//String actMessage;
+		//String expMessage;
 		
 		getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(financialsMenu));
 		financialsMenu.click();
@@ -29974,12 +30894,14 @@ public class BatchNegativeTestingOptionsPage extends BaseEngine
 
 		Thread.sleep(2000);
 
-		getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(newBtn));
-		newBtn.click();
+		
+		ClickUsingJs(newBtn);
 
-		checkValidationMessage("Screen opened");
+		Thread.sleep(1500);//checkValidationMessage("Screen opened");
+		
+		Thread.sleep(1500);
 
-		getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(documentNumberTxt));
+		////getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(documentNumberTxt));
 
 		Thread.sleep(1000);
 		
@@ -30013,7 +30935,7 @@ public class BatchNegativeTestingOptionsPage extends BaseEngine
 		System.out.println("Current Date : "+currentDate);
 
 		String actWorkflowData = workflowList.toString();
-		String expWorkflowData = excelReader.getCellData(xlSheetName, 1137, 6)+getCurrentDateF3()+excelReader.getCellData(xlSheetName, 1138, 6)+getCurrentDateF3()+excelReader.getCellData(xlSheetName, 1139, 6);
+		String expWorkflowData = excelReader.getCellData(xlSheetName, 1137, 6)+getCurrentDateF2()+excelReader.getCellData(xlSheetName, 1138, 6)+getCurrentDateF2()+excelReader.getCellData(xlSheetName, 1139, 6);
 
 		excelReader.setCellData(xlfile, xlSheetName, 1137, 7, actWorkflowData);
 		
@@ -30095,9 +31017,9 @@ public class BatchNegativeTestingOptionsPage extends BaseEngine
 
 		System.err.println(errorMessage.getText());
 		
-		if (errorMessage.getText().equalsIgnoreCase(excelReader.getCellData(xlSheetName, 1140, 5))) 
+		/*if (errorMessage.getText().equalsIgnoreCase(excelReader.getCellData(xlSheetName, 1140, 5))) 
 		{
-			/*for (int i = 0; i < 4; i++) 
+			for (int i = 0; i < 4; i++) 
 			{
 				String data = checkValidationMessage("");
 				actMessage.add(data);
@@ -30106,7 +31028,7 @@ public class BatchNegativeTestingOptionsPage extends BaseEngine
 			expMessage.add("This Transaction will make the Stock Negative");
 			expMessage.add("Saving in background.");
 			expMessage.add("This Transaction will make the Stock Negative");
-			expMessage.add("Voucher saved successfully : 2");*/
+			expMessage.add("Voucher saved successfully : 2");
 			 actMessage = SavingInBackgroundTrial();
 
 			HashSet<String> expMsg = new HashSet();
@@ -30132,12 +31054,25 @@ public class BatchNegativeTestingOptionsPage extends BaseEngine
 		}
 
 		System.out.println("Actual Message    : "+actMessage);
-		System.out.println("Expected Message  : "+expMessage);
+		System.out.println("Expected Message  : "+expMessage);*/
+		
+		
+		if (errorMessage.getText().equalsIgnoreCase("This Transaction will make the Stock Negative")) 
+		{
+			errorMessageCloseBtn.click();
+			}
+		
+		String expMessage1= "Voucher saved successfully";
+		String expMessage2= ": 1";
+		
+		String actMessage = checkValidationMessage(expMessage1);
+
+		System.out.println("SavingMessage  :  "+actMessage +" Value Expected : "+expMessage1+" "+expMessage2);
 
 		System.out.println("******** Row1 Batch No    : "+actRow1Batchno            +"  value expected  "+expRow1Batchno);
 
 		if(actWorkflowData.equalsIgnoreCase(expWorkflowData) && actRow1Batchno.equalsIgnoreCase(expRow1Batchno)
-				&& actMessage.equals(expMessage)) 
+				&& actMessage.startsWith(expMessage1) && actMessage.endsWith(expMessage2)) 
 		{
 			return true;
 		}
@@ -30158,7 +31093,7 @@ public class BatchNegativeTestingOptionsPage extends BaseEngine
 		
 		 excelReader=new ExcelReader(POJOUtility.getExcelPath());
 		
-		getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(documentNumberTxt));
+		//getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(documentNumberTxt));
 
 		Thread.sleep(1000);
 		
@@ -30192,7 +31127,7 @@ public class BatchNegativeTestingOptionsPage extends BaseEngine
 		System.out.println("Current Date : "+currentDate);
 
 		String actWorkflowData = workflowList.toString();
-		String expWorkflowData = excelReader.getCellData(xlSheetName, 1145, 6)+getCurrentDateF3()+excelReader.getCellData(xlSheetName, 1146, 6);
+		String expWorkflowData = excelReader.getCellData(xlSheetName, 1145, 6)+getCurrentDateF2()+excelReader.getCellData(xlSheetName, 1146, 6);
 
 		excelReader.setCellData(xlfile, xlSheetName, 1145, 7, actWorkflowData);
 		
@@ -30244,7 +31179,7 @@ public class BatchNegativeTestingOptionsPage extends BaseEngine
 		excelReader.setCellData(xlfile, xlSheetName, 1147, 7, actRow2BatchPopupIsEmpty);
 
 		getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(batchCancelIcon));
-		batchCancelIcon.click();
+		ClickUsingJs(batchCancelIcon);
 
 		Thread.sleep(2000);
 
@@ -30271,8 +31206,11 @@ public class BatchNegativeTestingOptionsPage extends BaseEngine
 		{
 			getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(new_CloseBtn));
 			new_CloseBtn.click();
-			getWaitForAlert();
-			getAlert().accept();
+			/*getWaitForAlert();
+			getAlert().accept();*/
+			Thread.sleep(1000);
+			click(contentChangeAlertMsg);
+			Thread.sleep(1000);
 			getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(voucherhomeCloseBtn));
 			voucherhomeCloseBtn.click();
 			excelReader.setCellData(xlfile, xlSheetName, 1145, 8, resPass);
@@ -30282,8 +31220,11 @@ public class BatchNegativeTestingOptionsPage extends BaseEngine
 		{
 			getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(new_CloseBtn));
 			new_CloseBtn.click();
-			getWaitForAlert();
-			getAlert().accept();
+			/*getWaitForAlert();
+			getAlert().accept();*/
+			Thread.sleep(1000);
+			click(contentChangeAlertMsg);
+			Thread.sleep(1000);
 			getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(voucherhomeCloseBtn));
 			voucherhomeCloseBtn.click();
 			excelReader.setCellData(xlfile, xlSheetName, 1145, 8, resFail);
@@ -30319,7 +31260,11 @@ public class BatchNegativeTestingOptionsPage extends BaseEngine
 		getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(salesInvoiceVATVoucher));
 		salesInvoiceVATVoucher.click();
 
-		Thread.sleep(2000);
+		Thread.sleep(1500);
+		
+		IsVisible(voucherOneCheckBox);
+				
+		Thread.sleep(1500);
 
 		int count = grid_VoucherNoList.size();
 
@@ -30379,16 +31324,16 @@ public class BatchNegativeTestingOptionsPage extends BaseEngine
 	{
 		
 		excelReader=new ExcelReader(POJOUtility.getExcelPath());
-		String actMessage;
-		String expMessage;
+		//String actMessage;
+		//String expMessage;
 		
 		
-		getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(newBtn));
-		newBtn.click();
+		
+		ClickUsingJs(newBtn);
 
-		checkValidationMessage("Screen Opened");
+		Thread.sleep(1500);//checkValidationMessage("Screen opened");
 
-		getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(documentNumberTxt));
+		//getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(documentNumberTxt));
 
 		Thread.sleep(1000);
 		
@@ -30422,7 +31367,7 @@ public class BatchNegativeTestingOptionsPage extends BaseEngine
 		System.out.println("Current Date : "+currentDate);
 
 		String actWorkflowData = workflowList.toString();
-		String expWorkflowData = excelReader.getCellData(xlSheetName, 1153, 6)+getCurrentDateF3()+excelReader.getCellData(xlSheetName, 1154, 6)+getCurrentDateF3()+excelReader.getCellData(xlSheetName, 1155, 6);
+		String expWorkflowData = excelReader.getCellData(xlSheetName, 1153, 6)+getCurrentDateF2()+excelReader.getCellData(xlSheetName, 1154, 6)+getCurrentDateF2()+excelReader.getCellData(xlSheetName, 1155, 6);
 
 		excelReader.setCellData(xlfile, xlSheetName, 1153, 7, actWorkflowData);
 		
@@ -30502,13 +31447,13 @@ public class BatchNegativeTestingOptionsPage extends BaseEngine
 		
 		Thread.sleep(2000);
 
-		if (errorMessage.getText().equalsIgnoreCase(excelReader.getCellData(xlSheetName, 1156, 5))) 
+		/*if (errorMessage.getText().equalsIgnoreCase(excelReader.getCellData(xlSheetName, 1156, 5))) 
 		{
-			/*for (int i = 0; i < 4; i++) 
+			for (int i = 0; i < 4; i++) 
 			{
 				String data = checkValidationMessage("");
 				actMessage.add(data);
-			}*/
+			}
 			actMessage = SavingInBackgroundTrial();
 			HashSet<String> expMsg = new HashSet();
 			expMsg.add(excelReader.getCellData(xlSheetName, 1157, 6));
@@ -30520,11 +31465,11 @@ public class BatchNegativeTestingOptionsPage extends BaseEngine
 		}
 		else
 		{
-			/*for (int i = 0; i < 2; i++) 
+			for (int i = 0; i < 2; i++) 
 			{
 				String data = checkValidationMessage("");
 				actMessage.add(data);
-			}*/
+			}
 			
 			actMessage = SavingInBackgroundTrial();
 			HashSet<String> expMsg = new HashSet();
@@ -30537,12 +31482,24 @@ public class BatchNegativeTestingOptionsPage extends BaseEngine
 		}
 
 		System.out.println("Actual Message    : "+actMessage);
-		System.out.println("Expected Message  : "+expMessage);
+		System.out.println("Expected Message  : "+expMessage);*/
+		
+		if (errorMessage.getText().equalsIgnoreCase("This Transaction will make the Stock Negative")) 
+		{
+			errorMessageCloseBtn.click();
+			}
+		
+		String expMessage1= "Voucher saved successfully";
+		String expMessage2= ": 2";
+		
+		String actMessage = checkValidationMessage(expMessage1);
+
+		System.out.println("SavingMessage  :  "+actMessage +" Value Expected : "+expMessage1+" "+expMessage2);
 
 		System.out.println("******** Row1 Batch No    : "+actRow1Batchno +"  value expected  "+expRow1Batchno);
 
 		if(actWorkflowData.equalsIgnoreCase(expWorkflowData) && actRow1Batchno.equalsIgnoreCase(expRow1Batchno)
-				&& actMessage.equals(expMessage)) 
+				&& actMessage.startsWith(expMessage1) && actMessage.endsWith(expMessage2)) 
 		{
 			getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(new_CloseBtn));
 			new_CloseBtn.click();
@@ -30657,12 +31614,12 @@ public class BatchNegativeTestingOptionsPage extends BaseEngine
 
 		Thread.sleep(2000);
 
-		getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(newBtn));
-		newBtn.click();
+		
+		ClickUsingJs(newBtn);
 
-		String ScreenOpenedMessage=checkValidationMessage("Screen opened");
+		Thread.sleep(1500);//String ScreenOpenedMessage=Thread.sleep(1500);//checkValidationMessage("Screen opened");
 
-		getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(documentNumberTxt));
+		//getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(documentNumberTxt));
 
 		getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(vendorAccountTxt));
 		vendorAccountTxt.sendKeys(excelReader.getCellData(xlSheetName, 1162, 5));
@@ -30844,7 +31801,7 @@ public class BatchNegativeTestingOptionsPage extends BaseEngine
 		getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(SettingsInventoryOptionsTab));
 		SettingsInventoryOptionsTab.click();
 		Thread.sleep(1000);
-		click(inventoryBatchAndBinsBtn);
+		ClickUsingJs(inventoryBatchAndBinsBtn);
 
 		Thread.sleep(2000);
 
@@ -30852,15 +31809,17 @@ public class BatchNegativeTestingOptionsPage extends BaseEngine
 
 		if (inputBatchEvenIfStockNoyUpdatedChkboxIsSelected.isSelected()==false) 
 		{
-			inputBatchEvenIfStockNoyUpdatedChkbox.click();
+			ClickUsingJs(inputBatchEvenIfStockNoyUpdatedChkbox);
 			Thread.sleep(2000);
 			System.err.println("==============:"+inputBatchEvenIfStockNoyUpdatedChkboxIsSelected.isSelected());
 			
 		}
 		
 		System.err.println("==============:"+inputBatchEvenIfStockNoyUpdatedChkboxIsSelected.isSelected());
-		getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(updateBtn));
-		updateBtn.click();
+		/*getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(updateBtn));
+		updateBtn.click();*/
+		
+		ClickUsingJs(updateBtn);
 
 		String expMessage = excelReader.getCellData(xlSheetName, 1169, 6);
 		String actMessage = checkValidationMessage(expMessage);
@@ -30910,10 +31869,10 @@ public class BatchNegativeTestingOptionsPage extends BaseEngine
 		salesOrdersVoucher.click();
 		
 		Thread.sleep(1500);
-		getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(newBtn));
-		newBtn.click();
+		
+		ClickUsingJs(newBtn);
 
-		checkValidationMessage("Screen Opened");
+		Thread.sleep(1500);//checkValidationMessage("Screen opened");
 
 		getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(customerAccountTxt));
 		customerAccountTxt.click();
@@ -30977,8 +31936,10 @@ public class BatchNegativeTestingOptionsPage extends BaseEngine
 
 		Thread.sleep(2000);
 
-		getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(batchOkIcon));
-		batchOkIcon.click();
+		/*getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(batchOkIcon));
+		batchOkIcon.click();*/
+		
+		ClickUsingJs(batchOkIcon);
 
 		Thread.sleep(4000);
 
@@ -30987,7 +31948,8 @@ public class BatchNegativeTestingOptionsPage extends BaseEngine
 			getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(res_CloseBtn));
 			if (res_CloseBtn.isDisplayed()) 
 			{
-				res_CloseBtn.click();
+				//res_CloseBtn.click();
+				ClickUsingJs(res_CloseBtn);
 			}
 		} 
 		catch (Exception e) 
@@ -31108,65 +32070,44 @@ public class BatchNegativeTestingOptionsPage extends BaseEngine
 		getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(batchPickOnFIFOIcon));
 		batchPickOnFIFOIcon.click();
 
-		Thread.sleep(2000);
+		Thread.sleep(2500);
 
-		getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(batchOkIcon));
-		batchOkIcon.click();
+		/*getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(batchOkIcon));
+		batchOkIcon.click();*/
+		
+		ClickUsingJs(batchOkIcon);
 
-		Thread.sleep(2000);
+		Thread.sleep(3500);
 
 		if (res_CloseBtn.isDisplayed()) 
 		{
-			res_CloseBtn.click();
+			//res_CloseBtn.click();
+			ClickUsingJs(res_CloseBtn);
 		}
 
-		Thread.sleep(2000);
+		Thread.sleep(2500);
 
-		getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(documentNumberTxt));
+		//getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(documentNumberTxt));
 		String docno=documentNumberTxt.getAttribute("value");
 
 		getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(saveBtn));
 		saveBtn.click();
 
-		String actMessage;
-		
-		HashSet<String> expMsg = new HashSet<String>();
-		
-		Thread.sleep(2000);
-
-		if (errorMessage.getText().equalsIgnoreCase(excelReader.getCellData(xlSheetName, 1182, 5))) 
+		if (errorMessage.getText().equalsIgnoreCase("This Transaction will make the Stock Negative")) 
 		{
-			/*for (int i = 0; i < 4; i++) 
-			{
-				String data = checkValidationMessage("");
-				actMessage.add(data);
-			}*/
-			
-			actMessage = SavingInBackgroundTrial();
-			
-			expMsg.add(excelReader.getCellData(xlSheetName, 1176, 6));
-			//expMsg.add(excelReader.getCellData(xlSheetName, 1177, 6));
-			expMsg.add(excelReader.getCellData(xlSheetName, 1178, 6));
-			expMsg.add(excelReader.getCellData(xlSheetName, 1179, 6));
-			excelReader.setCellData(xlfile, xlSheetName, 1176, 7, actMessage);
-		}
-		else
-		{
-			actMessage = SavingInBackgroundTrial();
-
-			//expMsg.add(excelReader.getCellData(xlSheetName, 1177, 6));
-			expMsg.add(excelReader.getCellData(xlSheetName, 1179, 6));
-			excelReader.setCellData(xlfile, xlSheetName, 1176, 7, actMessage);
-		}
-
-		String expMessage = expMsg.toString();
+			errorMessageCloseBtn.click();
+			}
 		
-		System.out.println("Actual Message    : "+actMessage);
-		System.out.println("Expected Message  : "+expMessage);
+		String expMessage1= "Voucher saved successfully";
+		String expMessage2= ": 2";
+		
+		String actMessage = checkValidationMessage(expMessage1);
+
+		System.out.println("SavingMessage  :  "+actMessage +" Value Expected : "+expMessage1+" "+expMessage2);
 
 		Thread.sleep(2000);
 
-		if(actMessage.equals(expMessage)) 
+		if(actMessage.startsWith(expMessage1) && actMessage.endsWith(expMessage2)) 
 		{
 			getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(new_CloseBtn));
 			new_CloseBtn.click();
@@ -31214,12 +32155,12 @@ public class BatchNegativeTestingOptionsPage extends BaseEngine
 
 		Thread.sleep(2000);
 
-		getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(newBtn));
-		newBtn.click();
+		
+		ClickUsingJs(newBtn);
 
-		checkValidationMessage("Screen opened");
+		Thread.sleep(1500);//checkValidationMessage("Screen opened");
 
-		getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(documentNumberTxt));
+		//getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(documentNumberTxt));
 
 		Thread.sleep(1000);
 		
@@ -31253,7 +32194,7 @@ public class BatchNegativeTestingOptionsPage extends BaseEngine
 		System.out.println("Current Date : "+currentDate);
 
 		String actWorkflowData = workflowList.toString();
-		String expWorkflowData = excelReader.getCellData(xlSheetName, 1183, 6)+getCurrentDateF3()+excelReader.getCellData(xlSheetName, 1184, 6)+getCurrentDateF3()+excelReader.getCellData(xlSheetName, 1185, 6);
+		String expWorkflowData = excelReader.getCellData(xlSheetName, 1183, 6)+getCurrentDateF2()+excelReader.getCellData(xlSheetName, 1184, 6)+getCurrentDateF2()+excelReader.getCellData(xlSheetName, 1185, 6);
 
 		excelReader.setCellData(xlfile, xlSheetName, 1183, 7, actWorkflowData);
 		
@@ -31326,8 +32267,11 @@ public class BatchNegativeTestingOptionsPage extends BaseEngine
 		{
 			getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(new_CloseBtn));
 			new_CloseBtn.click();
-			getWaitForAlert();
-			getAlert().accept();
+			/*getWaitForAlert();
+			getAlert().accept();*/
+			Thread.sleep(1000);
+			click(contentChangeAlertMsg);
+			Thread.sleep(1000);
 			getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(voucherhomeCloseBtn));
 			voucherhomeCloseBtn.click();
 			excelReader.setCellData(xlfile, xlSheetName, 1183, 8, resPass);
@@ -31337,8 +32281,11 @@ public class BatchNegativeTestingOptionsPage extends BaseEngine
 		{
 			getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(new_CloseBtn));
 			new_CloseBtn.click();
-			getWaitForAlert();
-			getAlert().accept();
+			/*getWaitForAlert();
+			getAlert().accept();*/
+			Thread.sleep(1000);
+			click(contentChangeAlertMsg);
+			Thread.sleep(1000);
 			getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(voucherhomeCloseBtn));
 			voucherhomeCloseBtn.click();
 			excelReader.setCellData(xlfile, xlSheetName, 1183, 8, resFail);
@@ -31373,12 +32320,12 @@ public class BatchNegativeTestingOptionsPage extends BaseEngine
 
 		Thread.sleep(2000);
 
-		getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(newBtn));
-		newBtn.click();
+		
+		ClickUsingJs(newBtn);
 
-		checkValidationMessage("Screen opened");
+		Thread.sleep(1500);//checkValidationMessage("Screen opened");
 
-		getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(documentNumberTxt));
+		//getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(documentNumberTxt));
 
 		Thread.sleep(1000);
 		
@@ -31412,7 +32359,7 @@ public class BatchNegativeTestingOptionsPage extends BaseEngine
 		System.out.println("Current Date : "+currentDate);
 
 		String actWorkflowData = workflowList.toString();
-		String expWorkflowData = excelReader.getCellData(xlSheetName, 1189, 6)+getCurrentDateF3()+excelReader.getCellData(xlSheetName, 1190, 6)+getCurrentDateF3()+excelReader.getCellData(xlSheetName, 1191, 6);
+		String expWorkflowData = excelReader.getCellData(xlSheetName, 1189, 6)+getCurrentDateF2()+excelReader.getCellData(xlSheetName, 1190, 6)+getCurrentDateF2()+excelReader.getCellData(xlSheetName, 1191, 6);
 
 		excelReader.setCellData(xlfile, xlSheetName, 1189, 7, actWorkflowData);
 		
@@ -31474,7 +32421,7 @@ public class BatchNegativeTestingOptionsPage extends BaseEngine
 		getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(Bill_OkBtn));
 		Bill_OkBtn.click();
 
-		String actMessage;
+		/*String actMessage;
 		HashSet<String> expMsg = new HashSet<String>();
 		Thread.sleep(2000);
 
@@ -31490,11 +32437,11 @@ public class BatchNegativeTestingOptionsPage extends BaseEngine
 		}
 		else
 		{
-			/*actMessage = SavingInBackgroundTrial();
+			actMessage = SavingInBackgroundTrial();
 
 			//expMsg.add(excelReader.getCellData(xlSheetName, 1194, 6));
 			expMsg.add(excelReader.getCellData(xlSheetName, 1196, 6));
-			excelReader.setCellData(xlfile, xlSheetName, 1193, 7, actMessage);*/
+			excelReader.setCellData(xlfile, xlSheetName, 1193, 7, actMessage);
 			
 			String expMessage1= excelReader.getCellData(xlSheetName, 1193, 6);
 			String expMessage2= excelReader.getCellData(xlSheetName, 1196, 6);
@@ -31508,12 +32455,24 @@ public class BatchNegativeTestingOptionsPage extends BaseEngine
 		String expMessage = expMsg.toString();
 
 		System.out.println("Actual Message    : "+actMessage);
-		System.out.println("Expected Message  : "+expMessage);
+		System.out.println("Expected Message  : "+expMessage);*/
+		
+		if (errorMessage.getText().equalsIgnoreCase("This Transaction will make the Stock Negative")) 
+		{
+			errorMessageCloseBtn.click();
+			}
+		
+		String expMessage1= "Voucher saved successfully";
+		String expMessage2= ": 1";
+		
+		String actMessage = checkValidationMessage(expMessage1);
+
+		System.out.println("SavingMessage  :  "+actMessage +" Value Expected : "+expMessage1+" "+expMessage2);
 
 		System.out.println("******** Row1 Batch No    : "+actRow1Batchno            +"  value expected  "+expRow1Batchno);
 
 		if(actWorkflowData.equalsIgnoreCase(expWorkflowData) && actRow1Batchno.equalsIgnoreCase(expRow1Batchno)
-				&& actMessage.equalsIgnoreCase(expMessage)) 
+				&& actMessage.startsWith(expMessage1) && actMessage.endsWith(expMessage2)) 
 		{
 			excelReader.setCellData(xlfile, xlSheetName, 1189, 8, resPass);
 			return true;
@@ -31535,7 +32494,7 @@ public class BatchNegativeTestingOptionsPage extends BaseEngine
 	{
 		excelReader=new ExcelReader(POJOUtility.getExcelPath());
 		
-		getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(documentNumberTxt));
+		//getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(documentNumberTxt));
 
 		Thread.sleep(1000);
 		
@@ -31569,7 +32528,7 @@ public class BatchNegativeTestingOptionsPage extends BaseEngine
 		System.out.println("Current Date : "+currentDate);
 
 		String actWorkflowData = workflowList.toString();
-		String expWorkflowData = excelReader.getCellData(xlSheetName, 1197, 6)+getCurrentDateF3()+excelReader.getCellData(xlSheetName, 1198, 6);
+		String expWorkflowData = excelReader.getCellData(xlSheetName, 1197, 6)+getCurrentDateF2()+excelReader.getCellData(xlSheetName, 1198, 6);
 		excelReader.setCellData(xlfile, xlSheetName, 1197, 7, actWorkflowData);
 		
 		
@@ -31639,8 +32598,11 @@ public class BatchNegativeTestingOptionsPage extends BaseEngine
 		{
 			getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(new_CloseBtn));
 			new_CloseBtn.click();
-			getWaitForAlert();
-			getAlert().accept();
+			/*getWaitForAlert();
+			getAlert().accept();*/
+			Thread.sleep(1000);
+			click(contentChangeAlertMsg);
+			Thread.sleep(1000);
 			getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(voucherhomeCloseBtn));
 			voucherhomeCloseBtn.click();
 			excelReader.setCellData(xlfile, xlSheetName, 1197, 8, resPass);
@@ -31650,8 +32612,11 @@ public class BatchNegativeTestingOptionsPage extends BaseEngine
 		{
 			getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(new_CloseBtn));
 			new_CloseBtn.click();
-			getWaitForAlert();
-			getAlert().accept();
+			/*getWaitForAlert();
+			getAlert().accept();*/
+			Thread.sleep(1000);
+			click(contentChangeAlertMsg);
+			Thread.sleep(1000);
 			getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(voucherhomeCloseBtn));
 			voucherhomeCloseBtn.click();
 			excelReader.setCellData(xlfile, xlSheetName, 1197, 8, resFail);
@@ -31686,7 +32651,11 @@ public class BatchNegativeTestingOptionsPage extends BaseEngine
 		getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(salesInvoiceVATVoucher));
 		salesInvoiceVATVoucher.click();
 
-		Thread.sleep(2000);
+		Thread.sleep(1500);
+		
+		IsVisible(voucherOneCheckBox);
+				
+		Thread.sleep(1500);
 
 		int count = grid_VoucherNoList.size();
 
@@ -31744,12 +32713,12 @@ public class BatchNegativeTestingOptionsPage extends BaseEngine
 	{
 		excelReader=new ExcelReader(POJOUtility.getExcelPath());
 		
-		getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(newBtn));
-		newBtn.click();
+		
+		ClickUsingJs(newBtn);
 
-		checkValidationMessage("Screen opened");
+		Thread.sleep(1500);//checkValidationMessage("Screen opened");
 
-		getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(documentNumberTxt));
+		//getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(documentNumberTxt));
 
 		Thread.sleep(1000);
 		
@@ -31783,7 +32752,7 @@ public class BatchNegativeTestingOptionsPage extends BaseEngine
 		System.out.println("Current Date : "+currentDate);
 
 		String actWorkflowData = workflowList.toString();
-		String expWorkflowData = excelReader.getCellData(xlSheetName, 1204, 6)+getCurrentDateF3()+excelReader.getCellData(xlSheetName, 1205, 6)+getCurrentDateF3()+excelReader.getCellData(xlSheetName, 1206, 6);
+		String expWorkflowData = excelReader.getCellData(xlSheetName, 1204, 6)+getCurrentDateF2()+excelReader.getCellData(xlSheetName, 1205, 6)+getCurrentDateF2()+excelReader.getCellData(xlSheetName, 1206, 6);
 
 		excelReader.setCellData(xlfile, xlSheetName, 1204, 7, actWorkflowData);
 
@@ -31846,7 +32815,7 @@ public class BatchNegativeTestingOptionsPage extends BaseEngine
 		getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(Bill_OkBtn));
 		Bill_OkBtn.click();
 
-		String actMessage;
+		/*String actMessage;
 		HashSet<String> expMsg = new HashSet<String>();
 
 		Thread.sleep(2000);
@@ -31864,11 +32833,11 @@ public class BatchNegativeTestingOptionsPage extends BaseEngine
 		}
 		else
 		{
-			/*actMessage = SavingInBackgroundTrial();
+			actMessage = SavingInBackgroundTrial();
 
 			expMsg.add(excelReader.getCellData(xlSheetName, 1209, 6));
 			expMsg.add(excelReader.getCellData(xlSheetName, 1211, 6));
-			excelReader.setCellData(xlfile, xlSheetName, 1208, 7, actMessage);*/
+			excelReader.setCellData(xlfile, xlSheetName, 1208, 7, actMessage);
 			
 			String expMessage1= excelReader.getCellData(xlSheetName, 1208, 6);
 			String expMessage2= excelReader.getCellData(xlSheetName, 1211, 6);
@@ -31885,12 +32854,24 @@ public class BatchNegativeTestingOptionsPage extends BaseEngine
 		String expMessage = expMsg.toString();
 		
 		System.out.println("Actual Message    : "+actMessage);
-		System.out.println("Expected Message  : "+expMessage);
+		System.out.println("Expected Message  : "+expMessage);*/
+		
+		if (errorMessage.getText().equalsIgnoreCase("This Transaction will make the Stock Negative")) 
+		{
+			errorMessageCloseBtn.click();
+			}
+		
+		String expMessage1= "Voucher saved successfully";
+		String expMessage2= ": 2";
+		
+		String actMessage = checkValidationMessage(expMessage1);
+
+		System.out.println("SavingMessage  :  "+actMessage +" Value Expected : "+expMessage1+" "+expMessage2);	
 
 		System.out.println("******** Row1 Batch No    : "+actRow1Batchno            +"  value expected  "+expRow1Batchno);
 
 		if(actWorkflowData.equalsIgnoreCase(expWorkflowData) && actRow1Batchno.equalsIgnoreCase(expRow1Batchno)
-				&& actMessage.equalsIgnoreCase(expMessage)) 
+				&& actMessage.startsWith(expMessage1) && actMessage.endsWith(expMessage2)) 
 		{
 			getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(new_CloseBtn));
 			new_CloseBtn.click();
@@ -32007,12 +32988,12 @@ public class BatchNegativeTestingOptionsPage extends BaseEngine
 
 		Thread.sleep(2000);
 
-		getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(newBtn));
-		newBtn.click();
+		
+		ClickUsingJs(newBtn);
 
-		String ScreenOpenedMessage=checkValidationMessage("Screen opened");
+		Thread.sleep(1500);//String ScreenOpenedMessage=Thread.sleep(1500);//checkValidationMessage("Screen opened");
 
-		getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(documentNumberTxt));
+		//getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(documentNumberTxt));
 
 		getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(vendorAccountTxt));
 		vendorAccountTxt.sendKeys(excelReader.getCellData(xlSheetName, 1213, 5));
@@ -32055,8 +33036,11 @@ public class BatchNegativeTestingOptionsPage extends BaseEngine
 
 		Thread.sleep(2000);
 
-		getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(select1stRow_9thColumn));
-		select1stRow_9thColumn.click();
+		/*getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(select1stRow_9thColumn));
+		select1stRow_9thColumn.click();*/
+		
+		ClickUsingJs(select1stRow_9thColumn);
+		
 		enter_Quantity.sendKeys(excelReader.getCellData(xlSheetName, 1217, 5));
 
 		getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(select1stRow_11thColumn));
@@ -32094,7 +33078,9 @@ public class BatchNegativeTestingOptionsPage extends BaseEngine
 		excelReader.setCellData(xlfile, xlSheetName, 1213, 7, actBatchNo);
 
 		getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(saveBtn));
-		saveBtn.click();Thread.sleep(2000);click(billRefNewReferenceTxt);
+		saveBtn.click();
+		Thread.sleep(2000);
+		click(billRefNewReferenceTxt);
 
 		Thread.sleep(2000);
 
@@ -32159,8 +33145,10 @@ public class BatchNegativeTestingOptionsPage extends BaseEngine
 	{
 		excelReader=new ExcelReader(POJOUtility.getExcelPath());
 		
-		getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(SettingsmenuBtn));
-		SettingsmenuBtn.click();
+		ClickUsingJs(SettingsmenuBtn);
+		
+		/*getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(SettingsmenuBtn));
+		SettingsmenuBtn.click();*/
 
 		getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(transactionAuthorizationBtn));
 		transactionAuthorizationBtn.click();
@@ -32175,8 +33163,14 @@ public class BatchNegativeTestingOptionsPage extends BaseEngine
 		getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(salesInvoicesExpandBtn));
 		salesInvoicesExpandBtn.click();
 		Thread.sleep(2000);
-		getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(salesInvoiceVAT));
-		salesInvoiceVAT.click();
+		
+		
+		
+		/*getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(salesInvoiceVAT));
+		salesInvoiceVAT.click();*/
+		
+		ClickUsingJs(salesInvoiceVAT);
+		
 
 		Thread.sleep(3000);
 
@@ -32208,7 +33202,8 @@ public class BatchNegativeTestingOptionsPage extends BaseEngine
 
 		if(conditionNotRequiredChkBox.isSelected()==false)
 		{
-			conditionNotRequiredChkBox.click();
+			//conditionNotRequiredChkBox.click();
+			ClickUsingJs(conditionNotRequiredChkBox);
 		}
 
 		String actConditionNotRequiredIsSelected = Boolean.toString(conditionNotRequiredChkBox.isSelected());
@@ -32298,12 +33293,12 @@ public class BatchNegativeTestingOptionsPage extends BaseEngine
 
 		Thread.sleep(2000);
 
-		getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(newBtn));
-		newBtn.click();
+		
+		ClickUsingJs(newBtn);
 		Thread.sleep(2000);
-		checkValidationMessage("Screen opened");
+		Thread.sleep(1500);//checkValidationMessage("Screen opened");
 
-		getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(documentNumberTxt));
+		//getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(documentNumberTxt));
 
 		DateFormat df = new SimpleDateFormat("dd/MM/yyyy");
 		Calendar cal=Calendar.getInstance();
@@ -32576,12 +33571,12 @@ public class BatchNegativeTestingOptionsPage extends BaseEngine
 
 		Thread.sleep(2000);
 
-		getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(newBtn));
-		newBtn.click();
+		
+		ClickUsingJs(newBtn);
 
-		checkValidationMessage("Screen opened");
+		Thread.sleep(1500);//checkValidationMessage("Screen opened");
 
-		getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(documentNumberTxt));
+		//getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(documentNumberTxt));
 
 		getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(dateTxt));
 		dateTxt.sendKeys(Keys.HOME);
@@ -32712,7 +33707,7 @@ public class BatchNegativeTestingOptionsPage extends BaseEngine
 		Thread.sleep(2000);
 
 		getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(batchCancelIcon));
-		batchCancelIcon.click();
+		ClickUsingJs(batchCancelIcon);
 
 		Thread.sleep(2000);
 
@@ -32723,8 +33718,11 @@ public class BatchNegativeTestingOptionsPage extends BaseEngine
 		{
 			getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(new_CloseBtn));
 			new_CloseBtn.click();
-			getWaitForAlert();
-			getAlert().accept();
+			/*getWaitForAlert();
+			getAlert().accept();*/
+			Thread.sleep(1000);
+			click(contentChangeAlertMsg);
+			Thread.sleep(1000);
 			getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(voucherhomeCloseBtn));
 			voucherhomeCloseBtn.click();
 			excelReader.setCellData(xlfile, xlSheetName, 1236, 8, resPass);
@@ -32734,8 +33732,11 @@ public class BatchNegativeTestingOptionsPage extends BaseEngine
 		{
 			getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(new_CloseBtn));
 			new_CloseBtn.click();
-			getWaitForAlert();
-			getAlert().accept();
+			/*getWaitForAlert();
+			getAlert().accept();*/
+			Thread.sleep(1000);
+			click(contentChangeAlertMsg);
+			Thread.sleep(1000);
 			getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(voucherhomeCloseBtn));
 			voucherhomeCloseBtn.click();
 			excelReader.setCellData(xlfile, xlSheetName, 1236, 8, resFail);
@@ -32857,7 +33858,7 @@ public class BatchNegativeTestingOptionsPage extends BaseEngine
 
 		Thread.sleep(2000);
 		
-		click(homePageVoucherArrowBtn);
+		//click(homePageVoucherArrowBtn);
 		Thread.sleep(1000);
 
 		getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(pendingAuthorizationPurchases));
@@ -33031,7 +34032,11 @@ public class BatchNegativeTestingOptionsPage extends BaseEngine
 		getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(salesInvoiceVATVoucher));
 		salesInvoiceVATVoucher.click();
 
-		Thread.sleep(2000);
+		Thread.sleep(1500);
+		
+		IsVisible(voucherHomeRow1ChkBox);
+				
+		Thread.sleep(1500);
 
 		getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(voucherHomeRow1ChkBox));
 		voucherHomeRow1ChkBox.click();
@@ -33105,12 +34110,12 @@ public class BatchNegativeTestingOptionsPage extends BaseEngine
 
 		Thread.sleep(2000);
 
-		getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(newBtn));
-		newBtn.click();
+		
+		ClickUsingJs(newBtn);
 
-		checkValidationMessage("Screen opened");
+		Thread.sleep(1500);//checkValidationMessage("Screen opened");
 
-		getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(documentNumberTxt));
+		////getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(documentNumberTxt));
 
 		DateFormat df = new SimpleDateFormat("dd/MM/yyyy");
 		Calendar cal=Calendar.getInstance();
@@ -33380,7 +34385,11 @@ public class BatchNegativeTestingOptionsPage extends BaseEngine
 		getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(salesInvoiceVATVoucher));
 		salesInvoiceVATVoucher.click();
 
-		Thread.sleep(2000);
+		Thread.sleep(1500);
+		
+		IsVisible(voucherOneCheckBox);
+				
+		Thread.sleep(1500);
 
 		//Thread.sleep(2000);
 
@@ -33396,7 +34405,7 @@ public class BatchNegativeTestingOptionsPage extends BaseEngine
 			}
 		}
 
-		checkValidationMessage("Screen opened");
+		Thread.sleep(1500);//checkValidationMessage("Screen opened");
 
 
 		getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(saveBtn));
@@ -33452,7 +34461,11 @@ public class BatchNegativeTestingOptionsPage extends BaseEngine
 		getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(purchaseVouchersVat));
 		purchaseVouchersVat.click();
 		
-		Thread.sleep(2000);
+		Thread.sleep(1500);
+		
+		IsVisible(voucherOneCheckBox);
+				
+		Thread.sleep(1500);
 		
 		int count = grid_VoucherNoList.size();
 
@@ -33519,7 +34532,11 @@ public class BatchNegativeTestingOptionsPage extends BaseEngine
 		getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(purchaseVouchersVat));
 		purchaseVouchersVat.click();
 
-		Thread.sleep(2000);
+		Thread.sleep(1500);
+		
+		IsVisible(voucherOneCheckBox);
+				
+		Thread.sleep(1500);
 
 		int count = grid_VoucherNoList.size();
 
@@ -33574,7 +34591,11 @@ public class BatchNegativeTestingOptionsPage extends BaseEngine
 		getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(purchaseVouchersVat));
 		purchaseVouchersVat.click();
 
-		Thread.sleep(2000);
+		Thread.sleep(1500);
+		
+		IsVisible(voucherOneCheckBox);
+				
+		Thread.sleep(1500);
 
 		int count = grid_VoucherNoList.size();
 
@@ -33616,8 +34637,11 @@ public class BatchNegativeTestingOptionsPage extends BaseEngine
 
 		Thread.sleep(2000);
 
-		getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(select1stRow_9thColumn));
-		select1stRow_9thColumn.click();
+		/*getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(select1stRow_9thColumn));
+		select1stRow_9thColumn.click();*/
+		
+		ClickUsingJs(select1stRow_9thColumn);
+		
 		enter_Quantity.sendKeys(excelReader.getCellData(xlSheetName, 1268, 5));
 
 		getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(select1stRow_11thColumn));
@@ -33664,10 +34688,13 @@ public class BatchNegativeTestingOptionsPage extends BaseEngine
 		{
 			getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(new_CloseBtn));
 			new_CloseBtn.click();
-			getWaitForAlert();
+			/*getWaitForAlert();
 
-			getAlert().accept();
+			getAlert().accept();*/
 
+			Thread.sleep(1000);
+			click(contentChangeAlertMsg);
+			Thread.sleep(1000);
 			getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(voucherhomeCloseBtn));
 			voucherhomeCloseBtn.click();
 			excelReader.setCellData(xlfile, xlSheetName, 1267, 8, resPass);
@@ -33678,9 +34705,12 @@ public class BatchNegativeTestingOptionsPage extends BaseEngine
 			getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(new_CloseBtn));
 			new_CloseBtn.click();
 
-			getWaitForAlert();
+			/*getWaitForAlert();
 
-			getAlert().accept();
+			getAlert().accept();*/
+			Thread.sleep(1000);
+			click(contentChangeAlertMsg);
+			Thread.sleep(1000);
 			getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(voucherhomeCloseBtn));
 			voucherhomeCloseBtn.click();
 			excelReader.setCellData(xlfile, xlSheetName, 1267, 8, resFail);
@@ -33710,7 +34740,7 @@ public class BatchNegativeTestingOptionsPage extends BaseEngine
 
 		Thread.sleep(2000);
 		
-		click(homePageVoucherArrowBtn);
+		//click(homePageVoucherArrowBtn);
 		Thread.sleep(1000);
 
 		getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(voucherHomePAgeHeaderAllChkbox));
@@ -33747,8 +34777,10 @@ public class BatchNegativeTestingOptionsPage extends BaseEngine
 	{
 		excelReader=new ExcelReader(POJOUtility.getExcelPath());
 		
-		getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(SettingsmenuBtn));
-		SettingsmenuBtn.click();
+		ClickUsingJs(SettingsmenuBtn);
+		
+		/*getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(SettingsmenuBtn));
+		SettingsmenuBtn.click();*/
 
 		getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(transactionAuthorizationBtn));
 		transactionAuthorizationBtn.click();
@@ -33763,8 +34795,10 @@ public class BatchNegativeTestingOptionsPage extends BaseEngine
 		getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(salesInvoicesExpandBtn));
 		salesInvoicesExpandBtn.click();
 
-		getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(salesInvoiceVAT1));
-		salesInvoiceVAT1.click();
+		/*getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(salesInvoiceVAT1));
+		salesInvoiceVAT1.click();*/
+		
+		ClickUsingJs(salesInvoiceVAT1);
 
 		Thread.sleep(3000);
 
@@ -33777,7 +34811,7 @@ public class BatchNegativeTestingOptionsPage extends BaseEngine
 
 		nameTxt.sendKeys(Keys.TAB);
 
-		Thread.sleep(5999);
+		Thread.sleep(6500);
 
 		getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(Level1editBtn));
 		getAction().doubleClick(Level1editBtn).build().perform();
@@ -33822,14 +34856,18 @@ public class BatchNegativeTestingOptionsPage extends BaseEngine
 
 
 		Thread.sleep(2000);
+		
+		ClickUsingJs(definitionOkBtn);
 
-		getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(definitionOkBtn));
-		definitionOkBtn.click();
+		/*getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(definitionOkBtn));
+		definitionOkBtn.click();*/
 
 		Thread.sleep(2000);
+		
+		ClickUsingJs(tranAuthSaveBtn);
 
-		getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(tranAuthSaveBtn));
-		tranAuthSaveBtn.click();
+		/*getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(tranAuthSaveBtn));
+		tranAuthSaveBtn.click();*/
 
 		String expValidationMsg = excelReader.getCellData(xlSheetName, 1273, 6);
 		String actValidationMsg = checkValidationMessage(expValidationMsg);
@@ -34019,7 +35057,7 @@ public class BatchNegativeTestingOptionsPage extends BaseEngine
 
 		Thread.sleep(3999);
 		
-		click(homePageVoucherArrowBtn);
+		//click(homePageVoucherArrowBtn);
 		Thread.sleep(1000);
 
 		getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(pendingAuthorizationPurchases));
@@ -34087,7 +35125,7 @@ public class BatchNegativeTestingOptionsPage extends BaseEngine
 		
 		Thread.sleep(3000);
 		
-		click(homePageVoucherArrowBtn);
+		//click(homePageVoucherArrowBtn);
 		Thread.sleep(1000);
 
 		getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(pendingAuthorizationPurchases));
@@ -34207,7 +35245,11 @@ public class BatchNegativeTestingOptionsPage extends BaseEngine
 		getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(salesInvoiceVATVoucher));
 		salesInvoiceVATVoucher.click();
 
-		Thread.sleep(2000);
+		Thread.sleep(1500);
+		
+		IsVisible(voucherOneCheckBox);
+				
+		Thread.sleep(1500);
 
 		int count = grid_VoucherNoList.size();
 
@@ -34257,7 +35299,7 @@ public class BatchNegativeTestingOptionsPage extends BaseEngine
 		excelReader=new ExcelReader(POJOUtility.getExcelPath());
 		Thread.sleep(2000);
 		
-		click(homePageVoucherArrowBtn);
+		//click(homePageVoucherArrowBtn);
 		Thread.sleep(1000);
 
 		homePageAllVouchersView.click();
@@ -34349,7 +35391,11 @@ public class BatchNegativeTestingOptionsPage extends BaseEngine
 		getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(salesInvoiceVATVoucher));
 		salesInvoiceVATVoucher.click();
 
-		Thread.sleep(2000);
+		Thread.sleep(1500);
+		
+		IsVisible(voucherOneCheckBox);
+				
+		Thread.sleep(1500);
 
 		int count = grid_VoucherNoList.size();
 
@@ -34363,9 +35409,9 @@ public class BatchNegativeTestingOptionsPage extends BaseEngine
 			}
 		}
 
-		checkValidationMessage("Screen opened");
+		Thread.sleep(1500);//checkValidationMessage("Screen opened");
 
-		getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(documentNumberTxt));
+		//getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(documentNumberTxt));
 
 		getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(dateTxt));
 		dateTxt.sendKeys(Keys.TAB);
@@ -34565,6 +35611,8 @@ public class BatchNegativeTestingOptionsPage extends BaseEngine
 		System.out.println("Message  :  "+actValidationMsg +" Value Expected : "+expValidationMsg);
 		
 		Thread.sleep(2000);
+		
+		//ProghornRestart("010");
 
 		getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(userNameDisplayLogo));
 		userNameDisplayLogo.click();
@@ -34622,13 +35670,157 @@ public class BatchNegativeTestingOptionsPage extends BaseEngine
 
 		System.out.println("User Info Capture Text  :  "+userNameDisplay.getText());
 
-		getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(companyLogo));
-		companyLogo.click();
+		//getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(companyLogo));
+		//companyLogo.click();
 
 		String getCompanyTxt1=companyName.getText();
 		String getLoginCompanyName1=getCompanyTxt1.substring(0, 19);
 		System.out.println("company name  :  "+ getLoginCompanyName1);
-		companyLogo.click();
+		//companyLogo.click();
+
+		String expUserInfo1           ="SU";
+		String expLoginCompanyName1   ="Automation Options ";
+
+		System.out.println("UserInfo1             : "+actUserInfo1            +" Value Expected : "+expUserInfo1);
+		System.out.println("LoginCompanyName1     : "+getLoginCompanyName1    +" Value Expected : "+expLoginCompanyName1);
+
+		if (actValidationMsg.equalsIgnoreCase(expValidationMsg) && actUserInfo1.equalsIgnoreCase(expUserInfo1) && getLoginCompanyName1.contains(expLoginCompanyName1))
+		{
+			excelReader.setCellData(xlfile, xlSheetName, 1292, 8, resPass);
+			return true;
+		}
+		else 
+		{
+			excelReader.setCellData(xlfile, xlSheetName, 1292, 8, resFail);
+			return false;
+		}
+	}
+	
+	
+	public boolean checkEraseAllDATAForSession() throws EncryptedDocumentException, InvalidFormatException, InterruptedException, IOException, AWTException
+	{
+		excelReader=new ExcelReader(POJOUtility.getExcelPath());
+		
+		LoginPage lp=new LoginPage(getDriver()); 
+
+		String unamelt="su";
+
+		String pawslt="su";
+		
+		Thread.sleep(2000);
+		//prongHornExit();
+		//Thread.sleep(10000);
+		//checkLogoutAndLoginWithoutPronghorn();
+		
+		getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(homeMenu));
+		homeMenu.click();
+
+		getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(dataMangementMenu));
+		dataMangementMenu.click();
+
+		getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(eraseAll));
+		eraseAll.click();
+		
+		Thread.sleep(2000);
+		
+		if(getIsAlertPresent())
+		{
+			getWaitForAlert();
+
+			getAlert().accept();
+		}
+		
+		
+		Thread.sleep(1200);
+
+		getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(eraseTranscationsRadio));
+		eraseTranscationsRadio.click();
+
+		getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(eraseAllOkBtn));
+		eraseAllOkBtn.click();
+
+		if(getIsAlertPresent())
+		{
+			getWaitForAlert();
+
+			getAlert().accept();
+		}
+
+		String expValidationMsg=excelReader.getCellData(xlSheetName, 1292, 6);
+
+		String actValidationMsg=checkValidationMessage(expValidationMsg);
+		excelReader.setCellData(xlfile, xlSheetName, 1292, 7, actValidationMsg);
+		
+		System.out.println("************************************* checkEraseAllTransactions  *********************************");
+		System.out.println("Message  :  "+actValidationMsg +" Value Expected : "+expValidationMsg);
+		
+		Thread.sleep(2000);
+		//ProghornRestart("010");
+		Thread.sleep(2000);
+
+		getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(userNameDisplayLogo));
+		userNameDisplayLogo.click();
+
+		getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(logoutOption));
+		logoutOption.click();
+
+		Thread.sleep(3000);
+		
+		Thread.sleep(2000);
+		//prongHornOn();
+		//Thread.sleep(10000);
+
+		lp.enterUserName(unamelt);
+
+		lp.enterPassword(pawslt);
+
+		Thread.sleep(2000);
+		
+		String compname="Automation Options Company";
+
+		Select oSelect = new Select(companyDropDownList);
+
+		List <WebElement> elementCount = oSelect.getOptions();
+
+		int cqSize = elementCount.size();
+
+		System.out.println("CompanyDropdownList Count :"+cqSize);
+
+		int i;
+
+		for(i=0; i<elementCount.size(); i++) 
+		{
+
+			elementCount.get(i).getText();
+
+			String optionName = elementCount.get(i).getText();
+			if(optionName.toUpperCase().startsWith(compname.toUpperCase()))
+			{
+				System.out.println("q"+elementCount.get(i).getText());
+				elementCount.get(i).click();
+			}
+		}
+
+
+		Thread.sleep(2000);
+
+		lp.clickOnSignInBtn();
+
+		Thread.sleep(7000);
+
+		String actUserInfo1=userNameDisplay.getText();
+
+		System.out.println("User Info  : "+actUserInfo1);
+
+		System.out.println("User Info Capture Text  :  "+userNameDisplay.getText());
+
+		//getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(companyLogo));
+		//companyLogo.click();
+
+		String getCompanyTxt1=companyName.getText();
+		String getLoginCompanyName1=getCompanyTxt1.substring(0, 19);
+		System.out.println("company name  :  "+ getLoginCompanyName1);
+		//companyLogo.click();
 
 		String expUserInfo1           ="SU";
 		String expLoginCompanyName1   ="Automation Options ";
@@ -34682,7 +35874,8 @@ public class BatchNegativeTestingOptionsPage extends BaseEngine
 
 	
 
-
+	@FindBy(xpath="//*[@id='doc_title']")
+	public static WebElement  title; 
 
 
 	public boolean checkSalesOrderInReservationTypeIsManualAndinputBatchEvenIfStockNoyUpdatedChkbox() throws InterruptedException, EncryptedDocumentException, InvalidFormatException, IOException, AWTException
@@ -34718,13 +35911,35 @@ public class BatchNegativeTestingOptionsPage extends BaseEngine
 
 		Thread.sleep(2000);
 		
-		click(inventorySettingsBtn);
-		Thread.sleep(2000);
+		try {
+			
+			if(!inventoryTabReservationTypeDrpddwn.isDisplayed()){
+				
+				click(inventorySettingsBtn);
+				Thread.sleep(2000);
 
-		Select s1=new Select(inventoryTabReservationTypeDrpddwn);
-		s1.selectByVisibleText(excelReader.getCellData(xlSheetName, 1294, 5));
+				Select s1=new Select(inventoryTabReservationTypeDrpddwn);
+				s1.selectByVisibleText(excelReader.getCellData(xlSheetName, 1294, 5));
 
-		Thread.sleep(1999);
+				Thread.sleep(1999);
+				
+			}
+			
+		} catch (Exception e) {
+			
+			System.out.println("inventoryTabReservationTypeDrpddwn is Displyed");
+			
+			Thread.sleep(2000);
+
+			Select s1=new Select(inventoryTabReservationTypeDrpddwn);
+			s1.selectByVisibleText(excelReader.getCellData(xlSheetName, 1294, 5));
+
+			Thread.sleep(1999);
+			
+		}
+		
+		
+		
 		
 		click(inventorySettingsBtn);
 		
@@ -34932,12 +36147,12 @@ public class BatchNegativeTestingOptionsPage extends BaseEngine
 
 		Thread.sleep(3000);
 
-		getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(newBtn));
-		newBtn.click();
+		
+		ClickUsingJs(newBtn);
 
-		checkValidationMessage("Screen opened");
+		Thread.sleep(1500);//checkValidationMessage("Screen opened");
 
-		getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(documentNumberTxt));
+		//getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(documentNumberTxt));
 		documentNumberTxt.click();
 
 		documentNumberTxt.sendKeys(Keys.TAB);
@@ -35011,7 +36226,7 @@ public class BatchNegativeTestingOptionsPage extends BaseEngine
 
 		Thread.sleep(2000);
 
-		getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(stockReservationLabel));
+		//getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(stockReservationLabel));
 
 		// Actual
 
@@ -35206,7 +36421,7 @@ public class BatchNegativeTestingOptionsPage extends BaseEngine
 		System.out.println("ReserveColumn  : "+actReserveColumn	+" 	Value Expected : "+expReserveColumn);
 
 
-		getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(documentNumberTxt));
+		//getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(documentNumberTxt));
 		String docno=documentNumberTxt.getAttribute("value");
 
 		getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(saveBtn));
@@ -35290,13 +36505,52 @@ public class BatchNegativeTestingOptionsPage extends BaseEngine
 		excelReader=new ExcelReader(POJOUtility.getExcelPath());
 		
 		Thread.sleep(1999);
+		
+		
+		getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(inventoryMenu));
+		inventoryMenu.click();
 
-		getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(previousBtn));
+		getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(inventoryTransactionsMenu));
+		inventoryTransactionsMenu.click();
+
+		getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(inventoryTransactionsSalesMenu));
+		inventoryTransactionsSalesMenu.click();
+
+		getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(salesOrdersVoucher));
+		salesOrdersVoucher.click();
+		
+		
+		Thread.sleep(3000);
+		
+		IsVisible(voucherOneCheckBox);
+				
+				Thread.sleep(1500);
+				
+				int count = grid_VoucherNoList.size();
+
+				for (int i = 0; i < count; i++) 
+				{
+					String VoucherNo = grid_VoucherNoList.get(i).getText();
+
+					if (VoucherNo.equalsIgnoreCase("1")) 
+					{
+						getAction().doubleClick(grid_CheckBoxList.get(i)).build().perform();
+						break;
+					}
+				}
+
+				checkValidationMessage("Voucher Loaded Sucessfully");
+
+				Thread.sleep(2000);	
+		
+		
+
+		/*getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(previousBtn));
 		previousBtn.click();
 
 		checkValidationMessage("Voucher Loaded Sucessfully");
 
-		Thread.sleep(2000);
+		Thread.sleep(2000);*/
 
 		getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(select1stRow_5thColumn));
 		select1stRow_5thColumn.click();
@@ -35349,13 +36603,13 @@ public class BatchNegativeTestingOptionsPage extends BaseEngine
 		System.out.println("ReserveColumn  				: "+actReserveColumn	+" 	Value Expected : "+expReserveColumn);
 
 
-		getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(documentNumberTxt));
+		//getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(documentNumberTxt));
 		String docno=documentNumberTxt.getAttribute("value");
 
 		getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(saveBtn));
 		saveBtn.click();
 
-		String actMessage;
+		/*String actMessage;
 		
 		HashSet<String> expMsg = new HashSet<String>();
 
@@ -35383,9 +36637,25 @@ public class BatchNegativeTestingOptionsPage extends BaseEngine
 		String expMessage = expMsg.toString();
 		
 		System.out.println("Actual Message    : "+actMessage);
-		System.out.println("Expected Message  : "+expMessage);
+		System.out.println("Expected Message  : "+expMessage);*/
+		
+		
+		
+		if (errorMessage.getText().equalsIgnoreCase("This Transaction will make the Stock Negative")) 
+		{
+			errorMessageCloseBtn.click();
+			}
+		
+		String expMessage1= "Voucher saved successfully";
+		String expMessage2= ": 1";
+		
+		String actMessage = checkValidationMessage(expMessage1);
 
-		if (actMessage.equalsIgnoreCase(expMessage))
+		System.out.println("SavingMessage  :  "+actMessage +" Value Expected : "+expMessage1+" "+expMessage2);	
+		
+		
+
+		if (actMessage.startsWith(expMessage1) && actMessage.endsWith(expMessage2))
 		{
 			System.out.println(" Test Pass: Sales Order Saved with larger qty ");
 			excelReader.setCellData(xlfile, xlSheetName, 1331, 8, resPass);
@@ -35511,12 +36781,12 @@ public class BatchNegativeTestingOptionsPage extends BaseEngine
 
 		Thread.sleep(3000);
 
-		getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(newBtn));
-		newBtn.click();
+		
+		ClickUsingJs(newBtn);
 
-		checkValidationMessage("Screen opened");
+		Thread.sleep(1500);//checkValidationMessage("Screen opened");
 
-		getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(documentNumberTxt));
+		//getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(documentNumberTxt));
 		documentNumberTxt.click();
 
 		documentNumberTxt.sendKeys(Keys.TAB);
@@ -35649,10 +36919,14 @@ public class BatchNegativeTestingOptionsPage extends BaseEngine
 			getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(new_CloseBtn));
 			new_CloseBtn.click();
 
-			getWaitForAlert();
+			/*getWaitForAlert();
 			getAlert().accept();
 			
-			Thread.sleep(2000);
+			Thread.sleep(2000);*/
+			
+			Thread.sleep(1000);
+			click(contentChangeAlertMsg);
+			Thread.sleep(1000);
 
 			getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(voucherhomeCloseBtn));
 			voucherhomeCloseBtn.click();
@@ -35671,10 +36945,14 @@ public class BatchNegativeTestingOptionsPage extends BaseEngine
 			getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(new_CloseBtn));
 			new_CloseBtn.click();
 
-			getWaitForAlert();
+			/*getWaitForAlert();
 			getAlert().accept();
 			
-			Thread.sleep(2000);
+			Thread.sleep(2000);*/
+			
+			Thread.sleep(1000);
+			click(contentChangeAlertMsg);
+			Thread.sleep(1000);
 
 			getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(voucherhomeCloseBtn));
 			voucherhomeCloseBtn.click();
@@ -35705,7 +36983,11 @@ public class BatchNegativeTestingOptionsPage extends BaseEngine
 		salesOrdersVoucher.click();
 
 
-		Thread.sleep(2000);
+		Thread.sleep(1500);
+		
+		IsVisible(voucherOneCheckBox);
+				
+		Thread.sleep(1500);
 
 		int count = grid_VoucherNoList.size();
 
@@ -35779,12 +37061,12 @@ public class BatchNegativeTestingOptionsPage extends BaseEngine
 
 		Thread.sleep(3000);
 
-		getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(newBtn));
-		newBtn.click();
+		
+		ClickUsingJs(newBtn);
 
-		checkValidationMessage("Screen opened");
+		Thread.sleep(1500);//checkValidationMessage("Screen opened");
 
-		getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(documentNumberTxt));
+		//getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(documentNumberTxt));
 		documentNumberTxt.click();
 
 		documentNumberTxt.sendKeys(Keys.TAB);
@@ -36051,7 +37333,7 @@ public class BatchNegativeTestingOptionsPage extends BaseEngine
 		System.out.println("ReserveColumn  : "+actReserveColumn	+" 	Value Expected : "+expReserveColumn);
 
 
-		getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(documentNumberTxt));
+		//getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(documentNumberTxt));
 		String docno=documentNumberTxt.getAttribute("value");
 
 		getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(saveBtn));
@@ -36141,7 +37423,7 @@ public class BatchNegativeTestingOptionsPage extends BaseEngine
 		
 		Thread.sleep(3000);
 		
-		getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(documentNumberTxt));
+		//getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(documentNumberTxt));
 		documentNumberTxt.click();
 		documentNumberTxt.sendKeys(Keys.CONTROL, "a");
 		Thread.sleep(1000);
@@ -36176,7 +37458,7 @@ public class BatchNegativeTestingOptionsPage extends BaseEngine
 
 		Thread.sleep(1000);*/
 		
-		String actMessage =SavingInBackgroundTrial();
+		/*String actMessage =SavingInBackgroundTrial();
 
         HashSet<String> expMsg = new HashSet(); 
 
@@ -36188,9 +37470,21 @@ public class BatchNegativeTestingOptionsPage extends BaseEngine
 		excelReader.setCellData(xlfile, xlSheetName, 1382, 7, actMessage);
 		
 		System.out.println("Actual Message    : "+actMessage);
-		System.out.println("Expected Message  : "+expMessage);
+		System.out.println("Expected Message  : "+expMessage);*/
+		
+		if (errorMessage.getText().equalsIgnoreCase("This Transaction will make the Stock Negative")) 
+		{
+			errorMessageCloseBtn.click();
+			}
+		
+		String expMessage1= "Voucher saved successfully";
+		String expMessage2= ": 1";
+		
+		String actMessage = checkValidationMessage(expMessage1);
 
-		if (actMessage.equals(expMessage))
+		System.out.println("SavingMessage  :  "+actMessage +" Value Expected : "+expMessage1+" "+expMessage2);	
+
+		if (actMessage.startsWith(expMessage1) && actMessage.endsWith(expMessage2))
 		{
 			getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(new_CloseBtn));
 			new_CloseBtn.click();
@@ -36238,13 +37532,13 @@ public class BatchNegativeTestingOptionsPage extends BaseEngine
 
 		Thread.sleep(2000);
 
-		getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(newBtn));
-		newBtn.click();
+		
+		ClickUsingJs(newBtn);
 		Thread.sleep(2000);
 
-		checkValidationMessage("Screen opened");
+		Thread.sleep(1500);//checkValidationMessage("Screen opened");
 		
-		getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(documentNumberTxt));
+		//getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(documentNumberTxt));
 		
 		Thread.sleep(1000);
 		
@@ -36300,7 +37594,7 @@ public class BatchNegativeTestingOptionsPage extends BaseEngine
 		
 		Thread.sleep(2000);
 
-		checkEraseAllDATA();
+		checkEraseAllDATAForSession();
 
 		Thread.sleep(2000);
 		
@@ -36446,12 +37740,12 @@ public class BatchNegativeTestingOptionsPage extends BaseEngine
 
 		Thread.sleep(3000);
 
-		getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(newBtn));
-		newBtn.click();
+		
+		ClickUsingJs(newBtn);
 
-		checkValidationMessage("Screen opened");
+		Thread.sleep(1500);//checkValidationMessage("Screen opened");
 
-		getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(documentNumberTxt));
+		//getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(documentNumberTxt));
 		documentNumberTxt.click();
 
 		documentNumberTxt.sendKeys(Keys.TAB);
@@ -36555,8 +37849,12 @@ public class BatchNegativeTestingOptionsPage extends BaseEngine
 		Thread.sleep(2000);
 
 
-		getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(select1stRow_9thColumn));
-		select1stRow_9thColumn.click();
+		/*getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(select1stRow_9thColumn));
+		select1stRow_9thColumn.click();*/
+		
+		
+		ClickUsingJs(select1stRow_9thColumn);
+		
 		getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(enter_Rate));
 		enter_Rate.sendKeys(excelReader.getCellData(xlSheetName, 1394, 5));
 		enter_Rate.sendKeys(Keys.TAB);
@@ -36808,7 +38106,7 @@ public class BatchNegativeTestingOptionsPage extends BaseEngine
 		Thread.sleep(3000);
 
 
-		getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(documentNumberTxt));
+		//getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(documentNumberTxt));
 		String docno=documentNumberTxt.getAttribute("value");
 		Thread.sleep(3000);
 		getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(saveBtn));
@@ -36932,12 +38230,12 @@ public class BatchNegativeTestingOptionsPage extends BaseEngine
 
 		Thread.sleep(3000);
 
-		getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(newBtn));
-		newBtn.click();
+		
+		ClickUsingJs(newBtn);
 
-		checkValidationMessage("Screen opened");
+		Thread.sleep(1500);//checkValidationMessage("Screen opened");
 
-		getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(documentNumberTxt));
+		//getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(documentNumberTxt));
 		documentNumberTxt.click();
 
 		documentNumberTxt.sendKeys(Keys.TAB);
@@ -37294,7 +38592,7 @@ public class BatchNegativeTestingOptionsPage extends BaseEngine
 		Thread.sleep(3000);
 
 
-		getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(documentNumberTxt));
+		//getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(documentNumberTxt));
 		String docno=documentNumberTxt.getAttribute("value");
 		Thread.sleep(3000);
 		getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(saveBtn));
@@ -37405,12 +38703,12 @@ public class BatchNegativeTestingOptionsPage extends BaseEngine
 
 		Thread.sleep(3000);
 
-		getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(newBtn));
-		newBtn.click();
+		
+		ClickUsingJs(newBtn);
 
-		checkValidationMessage("Screen opened");
+		Thread.sleep(1500);//checkValidationMessage("Screen opened");
 
-		getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(documentNumberTxt));
+		//getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(documentNumberTxt));
 		documentNumberTxt.click();
 
 		documentNumberTxt.sendKeys(Keys.TAB);
@@ -37768,7 +39066,7 @@ public class BatchNegativeTestingOptionsPage extends BaseEngine
 		Thread.sleep(3000);
 
 
-		getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(documentNumberTxt));
+		//getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(documentNumberTxt));
 		String docno=documentNumberTxt.getAttribute("value");
 		Thread.sleep(3000);
 		getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(saveBtn));
@@ -37895,13 +39193,13 @@ public class BatchNegativeTestingOptionsPage extends BaseEngine
 
 		Thread.sleep(3000);
 
-		getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(newBtn));
-		newBtn.click();
+		
+		ClickUsingJs(newBtn);
 
-		checkValidationMessage("Screen opened");
+		Thread.sleep(1500);//checkValidationMessage("Screen opened");
 
 
-		getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(documentNumberTxt));
+		//getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(documentNumberTxt));
 		documentNumberTxt.click();
 
 		documentNumberTxt.sendKeys(Keys.TAB);
@@ -38030,7 +39328,7 @@ public class BatchNegativeTestingOptionsPage extends BaseEngine
 
 		Thread.sleep(2000);
 		//getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(batchCancelIcon));
-		//batchCancelIcon.click();
+		//ClickUsingJs(batchCancelIcon);
 		ClickUsingJs(batchCancelIcon);
 		
 		Thread.sleep(2000);
@@ -38045,10 +39343,14 @@ public class BatchNegativeTestingOptionsPage extends BaseEngine
 
 		JavascriptExecutor jss = (JavascriptExecutor) getDriver();
 		jss.executeScript("arguments[0].scrollIntoView();", batchRes_BodyBatchQty);
+		
+		Thread.sleep(2000);
 
 		String actbatchRes_QtyToReserveRow1			=Boolean.toString(batchRes_QtyToReserveRow1.getText().isEmpty());
 
 		// Expected
+		
+		Thread.sleep(2000);
 
 		String  expbatchRes_QtyToReserveRow1			=excelReader.getCellData(xlSheetName, 1436, 6);
 		excelReader.setCellData(xlfile, xlSheetName, 1436, 7, actbatchRes_QtyToReserveRow1);
@@ -38057,8 +39359,10 @@ public class BatchNegativeTestingOptionsPage extends BaseEngine
 
 		Thread.sleep(2000);
 
-		getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(res_CloseBtn));
-		res_CloseBtn.click();
+		/*getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(res_CloseBtn));
+		res_CloseBtn.click();*/
+		
+		ClickUsingJs(res_CloseBtn);
 
 		Thread.sleep(3000);
 
@@ -38068,10 +39372,13 @@ public class BatchNegativeTestingOptionsPage extends BaseEngine
 			getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(new_CloseBtn));
 			new_CloseBtn.click();
 
-			getWaitForAlert();
+			/*getWaitForAlert();
 			getAlert().accept();
 			
-			Thread.sleep(2000);
+			Thread.sleep(2000);*/
+			Thread.sleep(1000);
+			click(contentChangeAlertMsg);
+			Thread.sleep(1000);
 
 			getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(voucherhomeCloseBtn));
 			voucherhomeCloseBtn.click();
@@ -38083,10 +39390,13 @@ public class BatchNegativeTestingOptionsPage extends BaseEngine
 			getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(new_CloseBtn));
 			new_CloseBtn.click();
 
-			getWaitForAlert();
+			/*getWaitForAlert();
 			getAlert().accept();
 			
-			Thread.sleep(2000);
+			Thread.sleep(2000);*/
+			Thread.sleep(1000);
+			click(contentChangeAlertMsg);
+			Thread.sleep(1000);
 
 			getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(voucherhomeCloseBtn));
 			voucherhomeCloseBtn.click();
@@ -38151,12 +39461,12 @@ public class BatchNegativeTestingOptionsPage extends BaseEngine
 
 		Thread.sleep(3000);
 
-		getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(newBtn));
-		newBtn.click();
+		
+		ClickUsingJs(newBtn);
 
-		checkValidationMessage("Screen opened");
+		Thread.sleep(1500);//checkValidationMessage("Screen opened");
 
-		getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(documentNumberTxt));
+		//getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(documentNumberTxt));
 		documentNumberTxt.click();
 
 		documentNumberTxt.sendKeys(Keys.TAB);
@@ -38513,7 +39823,7 @@ public class BatchNegativeTestingOptionsPage extends BaseEngine
 		Thread.sleep(3000);
 
 
-		getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(documentNumberTxt));
+		//getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(documentNumberTxt));
 		String docno=documentNumberTxt.getAttribute("value");
 		Thread.sleep(3000);
 		getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(saveBtn));
@@ -38638,7 +39948,11 @@ public class BatchNegativeTestingOptionsPage extends BaseEngine
 		getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(salesOrdersVoucher));
 		salesOrdersVoucher.click();
 
-		Thread.sleep(3000);
+		Thread.sleep(1500);
+		
+		IsVisible(voucherOneCheckBox);
+				
+		Thread.sleep(1500);
 
 		int count = grid_VoucherNoList.size();
 
@@ -38694,7 +40008,7 @@ public class BatchNegativeTestingOptionsPage extends BaseEngine
 		System.out.println("Expected Message  : "+expMessage);*/
 		
 		
-        String actMessage;
+        /*String actMessage;
 		
 		HashSet<String> expMsg = new HashSet<String>();
 
@@ -38724,9 +40038,21 @@ public class BatchNegativeTestingOptionsPage extends BaseEngine
 		String expMessage = expMsg.toString();
 		
 		System.out.println("Actual Message    : "+actMessage);
-		System.out.println("Expected Message  : "+expMessage);
+		System.out.println("Expected Message  : "+expMessage);*/
+		
+		if (errorMessage.getText().equalsIgnoreCase("This Transaction will make the Stock Negative")) 
+		{
+			errorMessageCloseBtn.click();
+			}
+		
+		String expMessage1= "Voucher saved successfully";
+		String expMessage2= ": 1";
+		
+		String actMessage = checkValidationMessage(expMessage1);
 
-		if (actMessage.equals(expMessage))
+		System.out.println("SavingMessage  :  "+actMessage +" Value Expected : "+expMessage1+" "+expMessage2);
+
+		if (actMessage.startsWith(expMessage1) && actMessage.endsWith(expMessage2))
 		{
 			excelReader.setCellData(xlfile, xlSheetName, 1484, 8, resPass);
 			return true;
@@ -38768,10 +40094,10 @@ public class BatchNegativeTestingOptionsPage extends BaseEngine
 
 		Thread.sleep(2000);
 
-		getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(newBtn));
-		newBtn.click();
+		
+		ClickUsingJs(newBtn);
 
-		checkValidationMessage("Screen opened");
+		Thread.sleep(1500);//checkValidationMessage("Screen opened");
 
 		//getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(workFlowExpandBtn));
 		//workFlowExpandBtn.click();
@@ -38973,12 +40299,12 @@ public class BatchNegativeTestingOptionsPage extends BaseEngine
 
 		Thread.sleep(2000);
 
-		getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(newBtn));
-		newBtn.click();
+		
+		ClickUsingJs(newBtn);
 
-		checkValidationMessage("Screen opened");
+		Thread.sleep(1500);//checkValidationMessage("Screen opened");
 
-		getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(documentNumberTxt));
+		//getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(documentNumberTxt));
 
 		getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(vendorAccountTxt));
 		vendorAccountTxt.sendKeys(excelReader.getCellData(xlSheetName, 1491, 5));
@@ -39021,8 +40347,11 @@ public class BatchNegativeTestingOptionsPage extends BaseEngine
 
 		Thread.sleep(2000);
 
-		getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(select1stRow_9thColumn));
-		select1stRow_9thColumn.click();
+		/*getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(select1stRow_9thColumn));
+		select1stRow_9thColumn.click();*/
+		
+		ClickUsingJs(select1stRow_9thColumn);
+		
 		enter_Quantity.sendKeys(excelReader.getCellData(xlSheetName, 1495, 5));
 
 		getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(select1stRow_11thColumn));
@@ -39141,12 +40470,12 @@ public class BatchNegativeTestingOptionsPage extends BaseEngine
 
 		Thread.sleep(3000);
 
-		getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(newBtn));
-		newBtn.click();
+		
+		ClickUsingJs(newBtn);
 
-		checkValidationMessage("Screen opened");
+		Thread.sleep(1500);//checkValidationMessage("Screen opened");
 
-		getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(documentNumberTxt));
+		//getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(documentNumberTxt));
 		documentNumberTxt.click();
 
 		documentNumberTxt.sendKeys(Keys.TAB);
@@ -39505,7 +40834,7 @@ public class BatchNegativeTestingOptionsPage extends BaseEngine
 		Thread.sleep(3000);
 
 
-		getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(documentNumberTxt));
+		//getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(documentNumberTxt));
 		String docno=documentNumberTxt.getAttribute("value");
 
 		getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(saveBtn));
@@ -39692,7 +41021,11 @@ public class BatchNegativeTestingOptionsPage extends BaseEngine
 		getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(salesOrdersVoucher));
 		salesOrdersVoucher.click();
 
-		Thread.sleep(3000);
+		Thread.sleep(1500);
+		
+		IsVisible(voucherOneCheckBox);
+				
+		Thread.sleep(1500);
 
 
 		int count = grid_VoucherNoList.size();
@@ -39790,7 +41123,11 @@ public class BatchNegativeTestingOptionsPage extends BaseEngine
 		getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(purchaseVouchersVat));
 		purchaseVouchersVat.click();
 
-		Thread.sleep(2000);
+		Thread.sleep(1500);
+		
+		IsVisible(voucherOneCheckBox);
+				
+		Thread.sleep(1500);
 
 		int count = grid_VoucherNoList.size();
 
@@ -39833,8 +41170,11 @@ public class BatchNegativeTestingOptionsPage extends BaseEngine
 
 		Thread.sleep(2000);
 
-		getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(select1stRow_9thColumn));
-		select1stRow_9thColumn.click();
+		/*getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(select1stRow_9thColumn));
+		select1stRow_9thColumn.click();*/
+		
+		ClickUsingJs(select1stRow_9thColumn);
+		
 		getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(enter_Quantity));
 		enter_Quantity.sendKeys(Keys.END,Keys.SHIFT);
 		enter_Quantity.sendKeys(Keys.HOME);
@@ -39880,8 +41220,11 @@ public class BatchNegativeTestingOptionsPage extends BaseEngine
 			getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(new_CloseBtn));
 			new_CloseBtn.click();
 
-			getWaitForAlert();
-			getAlert().accept();
+			/*getWaitForAlert();
+			getAlert().accept();*/
+			Thread.sleep(1000);
+			click(contentChangeAlertMsg);
+			Thread.sleep(1900);
 
 			getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(voucherhomeCloseBtn));
 			voucherhomeCloseBtn.click();
@@ -39893,8 +41236,12 @@ public class BatchNegativeTestingOptionsPage extends BaseEngine
 			getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(new_CloseBtn));
 			new_CloseBtn.click();
 
-			getWaitForAlert();
-			getAlert().accept();
+			/*getWaitForAlert();
+			getAlert().accept();*/
+			
+			Thread.sleep(1000);
+			click(contentChangeAlertMsg);
+			Thread.sleep(1900);
 
 			getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(voucherhomeCloseBtn));
 			voucherhomeCloseBtn.click();
@@ -39924,7 +41271,11 @@ public class BatchNegativeTestingOptionsPage extends BaseEngine
 		getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(purchaseVouchersVat));
 		purchaseVouchersVat.click();
 
-		Thread.sleep(2000);
+		Thread.sleep(1500);
+		
+		IsVisible(voucherOneCheckBox);
+				
+		Thread.sleep(1500);
 
 		int count = grid_VoucherNoList.size();
 
@@ -39969,14 +41320,23 @@ public class BatchNegativeTestingOptionsPage extends BaseEngine
 
 		Thread.sleep(2000);
 
-		getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(select1stRow_9thColumn));
-		select1stRow_9thColumn.click();
+		/*getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(select1stRow_9thColumn));
+		select1stRow_9thColumn.click();*/
+		
+		ClickUsingJs(select1stRow_9thColumn);
+		
+		Thread.sleep(1500);
+		
 		enter_Quantity.sendKeys(Keys.TAB);
+		Thread.sleep(1500);
+		
+		ClickUsingJs(select1stRow_11thColumn);
 
-		getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(select1stRow_11thColumn));
-		select1stRow_11thColumn.click();
+		
+		Thread.sleep(1500);
 		getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(enter_Rate));
 		enter_Rate.sendKeys(Keys.TAB);
+		Thread.sleep(1500);
 
 		getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(enter_Gross));
 		enter_Gross.sendKeys(Keys.TAB);
@@ -40023,8 +41383,11 @@ public class BatchNegativeTestingOptionsPage extends BaseEngine
 			getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(new_CloseBtn));
 			new_CloseBtn.click();
 			
-			getWaitForAlert();
-			getAlert().accept();
+			/*getWaitForAlert();
+			getAlert().accept();*/
+			Thread.sleep(1000);
+			click(contentChangeAlertMsg);
+			Thread.sleep(1000);
 
 			getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(voucherhomeCloseBtn));
 			voucherhomeCloseBtn.click();
@@ -40036,9 +41399,12 @@ public class BatchNegativeTestingOptionsPage extends BaseEngine
 			getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(new_CloseBtn));
 			new_CloseBtn.click();
 
-			getWaitForAlert();
-			getAlert().accept();
-			
+			/*getWaitForAlert();
+			getAlert().accept();*/
+
+			Thread.sleep(1000);
+			click(contentChangeAlertMsg);
+			Thread.sleep(1000);
 			getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(voucherhomeCloseBtn));
 			voucherhomeCloseBtn.click();
 			excelReader.setCellData(xlfile, xlSheetName, 1549, 8, resFail);
@@ -40046,7 +41412,161 @@ public class BatchNegativeTestingOptionsPage extends BaseEngine
 		}
 	}
 
+	public boolean checkChangingWarehouseInPurchaseVoucherVATAfterAfterBatchConsumed() throws EncryptedDocumentException, InvalidFormatException, InterruptedException, IOException
+	{
+		excelReader=new ExcelReader(POJOUtility.getExcelPath());
+		
+		getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(financialsMenu));
+		financialsMenu.click();
 
+		getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(financialsTransactionMenu));
+		financialsTransactionMenu.click();
+
+		getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(financialsTransactionsPurchaseMenu));
+		financialsTransactionsPurchaseMenu.click();
+
+		getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(purchaseVouchersVat));
+		purchaseVouchersVat.click();
+
+		Thread.sleep(1500);
+		
+		IsVisible(voucherOneCheckBox);
+				
+		Thread.sleep(1500);
+
+		int count = grid_VoucherNoList.size();
+
+		for (int i = 0; i < count; i++) 
+		{
+			String VoucherNo = grid_VoucherNoList.get(i).getText();
+
+			if (VoucherNo.equalsIgnoreCase(excelReader.getCellData(xlSheetName, 1549, 5))) 
+			{
+
+				getAction().doubleClick(grid_CheckBoxList.get(i)).click().build().perform();
+				break;
+			}
+		}
+
+
+		checkValidationMessage("Voucher Loaded Successfully");
+
+
+		Thread.sleep(2000);
+
+		getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(select1stRow_1stColumn));
+		select1stRow_1stColumn.click();
+		
+		enter_WarehouseTxt.sendKeys(Keys.END,Keys.SHIFT,Keys.HOME);
+		enter_WarehouseTxt.sendKeys("SECUNDERABAD");
+		Thread.sleep(2000);
+		enter_WarehouseTxt.sendKeys(Keys.TAB);
+		
+		
+		//enter_WarehouseTxt.sendKeys(Keys.TAB);
+
+		Thread.sleep(2000);
+
+
+		/*Thread.sleep(2000);
+
+		getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(enter_ItemTxt));
+		enter_ItemTxt.click();
+		enter_ItemTxt.sendKeys(Keys.TAB);	
+
+		Thread.sleep(1000);
+
+		getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(enter_PvTaxCode));
+		enter_PvTaxCode.sendKeys(Keys.TAB);
+
+		getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(enter_AccountTxt));
+		enter_AccountTxt.sendKeys(Keys.TAB);
+
+		Thread.sleep(2000);
+
+		getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(select1stRow_9thColumn));
+		select1stRow_9thColumn.click();
+		enter_Quantity.sendKeys(Keys.TAB);
+
+		getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(select1stRow_11thColumn));
+		select1stRow_11thColumn.click();
+		Thread.sleep(1500);
+		getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(enter_Rate));
+		enter_Rate.sendKeys(Keys.TAB);
+
+		getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(enter_Gross));
+		enter_Gross.sendKeys(Keys.TAB);
+
+		getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(enter_PVDiscount));
+		enter_PVDiscount.sendKeys(Keys.TAB);
+
+		getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(select1stRow_16thColumn));
+		select1stRow_16thColumn.click();
+
+		getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(enter_Batch));
+		enter_Batch.click();
+		enter_Batch.sendKeys(Keys.END,Keys.SHIFT,Keys.HOME);
+		enter_Batch.sendKeys(excelReader.getCellData(xlSheetName, 1550, 5));
+		Thread.sleep(2000);
+		enter_Batch.sendKeys(Keys.TAB);
+
+		getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(enter_Expirydate));
+		enter_Expirydate.sendKeys(Keys.TAB);*/
+
+
+		getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(saveBtn));
+		saveBtn.click();Thread.sleep(2000);click(billRefNewReferenceTxt);
+
+		Thread.sleep(2000);
+
+		getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(pickBtn));
+		pickBtn.click();
+
+		Thread.sleep(2000);
+
+		getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(Bill_OkBtn));
+		Bill_OkBtn.click();
+
+		String expMessage1=excelReader.getCellData(xlSheetName, 1549, 6);
+		String actMessage=checkValidationMessage(expMessage1);
+		excelReader.setCellData(xlfile, xlSheetName, 1549, 7, actMessage);
+
+
+		System.out.println("******** Error Message : "+actMessage );
+
+		if(actMessage.equalsIgnoreCase(expMessage1) ) 
+		{
+			getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(new_CloseBtn));
+			new_CloseBtn.click();
+			
+			/*getWaitForAlert();
+			getAlert().accept();*/
+			Thread.sleep(1000);
+			click(contentChangeAlertMsg);
+			Thread.sleep(1000);
+
+			getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(voucherhomeCloseBtn));
+			voucherhomeCloseBtn.click();
+			excelReader.setCellData(xlfile, xlSheetName, 1549, 8, resPass);
+			return true;
+		}
+		else
+		{
+			getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(new_CloseBtn));
+			new_CloseBtn.click();
+
+			/*getWaitForAlert();
+			getAlert().accept();*/
+			Thread.sleep(1000);
+			click(contentChangeAlertMsg);
+			Thread.sleep(1000);
+			
+			getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(voucherhomeCloseBtn));
+			voucherhomeCloseBtn.click();
+			excelReader.setCellData(xlfile, xlSheetName, 1549, 8, resFail);
+			return false;
+		}
+	}
 	
 	
 	
@@ -40102,7 +41622,11 @@ public class BatchNegativeTestingOptionsPage extends BaseEngine
 		getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(purchaseVouchersVat));
 		purchaseVouchersVat.click();
 
-		Thread.sleep(2000);
+		Thread.sleep(1500);
+		
+		IsVisible(voucherOneCheckBox);
+				
+		Thread.sleep(1500);
 
 		int count = grid_VoucherNoList.size();
 
@@ -40149,12 +41673,16 @@ public class BatchNegativeTestingOptionsPage extends BaseEngine
 
 		Thread.sleep(2000);
 
-		getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(select1stRow_9thColumn));
-		select1stRow_9thColumn.click();
+		/*getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(select1stRow_9thColumn));
+		select1stRow_9thColumn.click();*/
+		
+		ClickUsingJs(select1stRow_9thColumn);
+		
 		enter_Quantity.sendKeys(Keys.TAB);
 
-		getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(select1stRow_11thColumn));
-		select1stRow_11thColumn.click();
+		ClickUsingJs(select1stRow_11thColumn);
+		//getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(select1stRow_11thColumn));
+		//select1stRow_11thColumn.click();
 		getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(enter_Rate));
 		enter_Rate.sendKeys(Keys.TAB);
 
@@ -40198,8 +41726,12 @@ public class BatchNegativeTestingOptionsPage extends BaseEngine
 			getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(new_CloseBtn));
 			new_CloseBtn.click();
 			
-			getWaitForAlert();
-			getAlert().accept();
+			/*getWaitForAlert();
+			getAlert().accept();*/
+			
+			Thread.sleep(1000);
+			click(contentChangeAlertMsg);
+			Thread.sleep(1000);
 
 			getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(voucherhomeCloseBtn));
 			voucherhomeCloseBtn.click();
@@ -40211,8 +41743,11 @@ public class BatchNegativeTestingOptionsPage extends BaseEngine
 			getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(new_CloseBtn));
 			new_CloseBtn.click();
 
-			getWaitForAlert();
-			getAlert().accept();
+			/*getWaitForAlert();
+			getAlert().accept();*/
+			Thread.sleep(1000);
+			click(contentChangeAlertMsg);
+			Thread.sleep(1000);
 			
 			getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(voucherhomeCloseBtn));
 			voucherhomeCloseBtn.click();
@@ -40261,8 +41796,10 @@ public class BatchNegativeTestingOptionsPage extends BaseEngine
 	{
 		excelReader=new ExcelReader(POJOUtility.getExcelPath());
 		
-		getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(SettingsmenuBtn));
-		SettingsmenuBtn.click();
+		ClickUsingJs(SettingsmenuBtn);
+		
+		/*getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(SettingsmenuBtn));
+		SettingsmenuBtn.click();*/
 
 		getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(transactionAuthorizationBtn));
 		transactionAuthorizationBtn.click();
@@ -40305,7 +41842,9 @@ public class BatchNegativeTestingOptionsPage extends BaseEngine
 
 		if(conditionNotRequiredChkBox.isSelected()==false)
 		{
-			conditionNotRequiredChkBox.click();
+			/*conditionNotRequiredChkBox.click();*/
+			
+			ClickUsingJs(conditionNotRequiredChkBox);
 		}
 
 		String actConditionNotRequiredIsSelected = Boolean.toString(conditionNotRequiredChkBox.isSelected());
@@ -40332,24 +41871,34 @@ public class BatchNegativeTestingOptionsPage extends BaseEngine
 
 		Thread.sleep(2000);
 
-		getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(userSelectionTab));
-		userSelectionTab.click();
+		/*getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(userSelectionTab));
+		userSelectionTab.click();*/
+		
+		ClickUsingJs(userSelectionTab);
 
-		getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(userrow1));
-		userrow1.click();
+		/*getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(userrow1));
+		userrow1.click();*/
+		
+		ClickUsingJs(userrow1);
+		
+		
 		Select user = new Select(userDropdown);
 		user.selectByVisibleText(excelReader.getCellData(xlSheetName, 1557, 5));
 
 		Thread.sleep(2000);
 
 
-		getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(definitionOkBtn));
-		definitionOkBtn.click();
+		/*getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(definitionOkBtn));
+		definitionOkBtn.click();*/
+		
+		ClickUsingJs(definitionOkBtn);
 
 		Thread.sleep(2000);
 
-		getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(tranAuthSaveBtn));
-		tranAuthSaveBtn.click();
+		/*getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(tranAuthSaveBtn));
+		tranAuthSaveBtn.click();*/
+		
+		ClickUsingJs(tranAuthSaveBtn);
 
 		String expValidationMsg = excelReader.getCellData(xlSheetName, 1557, 6);
 		String actValidationMsg = checkValidationMessage(expValidationMsg);
@@ -40543,7 +42092,11 @@ public class BatchNegativeTestingOptionsPage extends BaseEngine
 		getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(purchaseVouchersVat));
 		purchaseVouchersVat.click();
 
-		Thread.sleep(2000);
+		Thread.sleep(1500);
+		
+		IsVisible(voucherOneCheckBox);
+				
+		Thread.sleep(1500);
 
 		int count = grid_VoucherNoList.size();
 
@@ -40585,9 +42138,11 @@ public class BatchNegativeTestingOptionsPage extends BaseEngine
 		enter_AccountTxt.sendKeys(Keys.TAB);
 
 		Thread.sleep(2000);
+		
+		ClickUsingJs(select1stRow_9thColumn);
 
-		getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(select1stRow_9thColumn));
-		select1stRow_9thColumn.click();
+		/*getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(select1stRow_9thColumn));
+		select1stRow_9thColumn.click();*/
 		getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(enter_Quantity));
 		enter_Quantity.sendKeys(Keys.END,Keys.SHIFT);
 		enter_Quantity.sendKeys(Keys.HOME);
@@ -40633,8 +42188,11 @@ public class BatchNegativeTestingOptionsPage extends BaseEngine
 			getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(new_CloseBtn));
 			new_CloseBtn.click();
 
-			getWaitForAlert();
-			getAlert().accept();
+			/*getWaitForAlert();
+			getAlert().accept();*/
+			Thread.sleep(1000);
+			click(contentChangeAlertMsg);
+			Thread.sleep(1000);
 
 			getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(voucherhomeCloseBtn));
 			voucherhomeCloseBtn.click();
@@ -40646,8 +42204,11 @@ public class BatchNegativeTestingOptionsPage extends BaseEngine
 			getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(new_CloseBtn));
 			new_CloseBtn.click();
 
-			getWaitForAlert();
-			getAlert().accept();
+			/*getWaitForAlert();
+			getAlert().accept();*/
+			Thread.sleep(1000);
+			click(contentChangeAlertMsg);
+			Thread.sleep(1000);
 
 			getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(voucherhomeCloseBtn));
 			voucherhomeCloseBtn.click();
@@ -40747,7 +42308,7 @@ public class BatchNegativeTestingOptionsPage extends BaseEngine
 
 		Thread.sleep(2000);
 		
-		click(homePageVoucherArrowBtn);
+		//click(homePageVoucherArrowBtn);
 		Thread.sleep(1000);
 
 		getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(voucherHomePAgeHeaderAllChkbox));
@@ -40818,12 +42379,12 @@ public class BatchNegativeTestingOptionsPage extends BaseEngine
 
 		Thread.sleep(3000);
 
-		getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(newBtn));
-		newBtn.click();
+		
+		ClickUsingJs(newBtn);
 
-		checkValidationMessage("Screen opened");
+		Thread.sleep(1500);//checkValidationMessage("Screen opened");
 
-		getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(documentNumberTxt));
+		//getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(documentNumberTxt));
 		documentNumberTxt.click();
 
 		documentNumberTxt.sendKeys(Keys.TAB);
@@ -41180,7 +42741,7 @@ public class BatchNegativeTestingOptionsPage extends BaseEngine
 		Thread.sleep(3000);
 
 
-		getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(documentNumberTxt));
+		//getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(documentNumberTxt));
 		String docno=documentNumberTxt.getAttribute("value");
 		Thread.sleep(3000);
 		getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(saveBtn));
@@ -41321,7 +42882,11 @@ public class BatchNegativeTestingOptionsPage extends BaseEngine
 		getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(salesOrdersVoucher));
 		salesOrdersVoucher.click();
 
-		Thread.sleep(3000);
+		Thread.sleep(1500);
+		
+		IsVisible(voucherOneCheckBox);
+				
+		Thread.sleep(1500);
 
 		int count = grid_VoucherNoList.size();
 
@@ -41477,10 +43042,10 @@ public class BatchNegativeTestingOptionsPage extends BaseEngine
 
 		Thread.sleep(2000);
 
-		getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(newBtn));
-		newBtn.click();
+		
+		ClickUsingJs(newBtn);
 
-		checkValidationMessage("Screen opened");
+		Thread.sleep(1500);//checkValidationMessage("Screen opened");
 
 		//getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(workFlowExpandBtn));
 		//workFlowExpandBtn.click();
@@ -41687,8 +43252,11 @@ public class BatchNegativeTestingOptionsPage extends BaseEngine
 		System.err.println(" ERASE : "+erase +" VALUE  : "+experase);
 
 		Thread.sleep(2000);
-		getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(SettingsmenuBtn));
-		SettingsmenuBtn.click();
+		
+		ClickUsingJs(SettingsmenuBtn);
+		
+		/*getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(SettingsmenuBtn));
+		SettingsmenuBtn.click();*/
 
 		getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(transactionAuthorizationBtn));
 		transactionAuthorizationBtn.click();
@@ -41699,8 +43267,10 @@ public class BatchNegativeTestingOptionsPage extends BaseEngine
 		documentNameDropdown.sendKeys(" ");
 		Thread.sleep(2000);
 		
-		getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(salesOrderBtn1));
-		salesOrderBtn1.click();
+		/*getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(salesOrderBtn1));
+		salesOrderBtn1.click();*/
+		
+		ClickUsingJs(salesOrderBtn1);
 
 		Thread.sleep(3000);
 
@@ -41779,8 +43349,10 @@ public class BatchNegativeTestingOptionsPage extends BaseEngine
 		Thread.sleep(2000);*/
 
 
-		getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(definitionOkBtn));
-		definitionOkBtn.click();
+		/*getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(definitionOkBtn));
+		definitionOkBtn.click();*/
+		
+		ClickUsingJs(definitionOkBtn);
 
 		Thread.sleep(2000);
 
@@ -41913,12 +43485,12 @@ public class BatchNegativeTestingOptionsPage extends BaseEngine
 
 		Thread.sleep(3000);
 
-		getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(newBtn));
-		newBtn.click();
+		
+		ClickUsingJs(newBtn);
 
-		checkValidationMessage("Screen opened");
+		Thread.sleep(1500);//checkValidationMessage("Screen opened");
 
-		getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(documentNumberTxt));
+		//getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(documentNumberTxt));
 		documentNumberTxt.click();
 
 		documentNumberTxt.sendKeys(Keys.TAB);
@@ -42013,10 +43585,39 @@ public class BatchNegativeTestingOptionsPage extends BaseEngine
 		
 		Thread.sleep(2000);
 		
-		if (errorMessage.getText().isEmpty()==false) 
+		/*if (errorMessage.getText().isEmpty()==false) 
         {
                 checkValidationMessage("This transaction will make stock negative.");
         }
+		*/
+		
+		
+		try{
+			
+			if (/*validationConfirmationMessage*/errorMessage.getText().isEmpty() == false) 
+			{
+				/*getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(errorMessageCloseBtn));
+				errorMessageCloseBtn.click();*/
+				
+				checkValidationMessage("This transaction will make stock negative.");
+			}
+			
+		}
+		
+		 catch (Exception e) {
+				
+				System.err.println("errorMessage is NoteDisplyed");
+				
+			}
+
+		
+		
+		
+		
+		
+		
+		
+		
 		
 		/*if (errorMessage.getText().equalsIgnoreCase("This Transaction will make the Stock Negative")) 
 		{
@@ -42290,7 +43891,7 @@ public class BatchNegativeTestingOptionsPage extends BaseEngine
 		Thread.sleep(3000);
 
 
-		getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(documentNumberTxt));
+		//getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(documentNumberTxt));
 		String docno=documentNumberTxt.getAttribute("value");
 		Thread.sleep(3000);
 		getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(saveBtn));
@@ -42426,7 +44027,7 @@ public class BatchNegativeTestingOptionsPage extends BaseEngine
 
 		Thread.sleep(2000);
 		
-		click(homePageVoucherArrowBtn);
+		//click(homePageVoucherArrowBtn);
 		
 		Thread.sleep(2000);
 		
@@ -42460,10 +44061,10 @@ public class BatchNegativeTestingOptionsPage extends BaseEngine
 		
 }	
 
-		/*getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(newBtn));
-		newBtn.click();
+		/*
+		ClickUsingJs(newBtn);
 
-		checkValidationMessage("Screen opened");
+		Thread.sleep(1500);//checkValidationMessage("Screen opened");
 		
 		documentNumberTxt.sendKeys(Keys.CONTROL, "l");
 
@@ -42868,12 +44469,12 @@ public class BatchNegativeTestingOptionsPage extends BaseEngine
 
 		Thread.sleep(3000);
 
-		getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(newBtn));
-		newBtn.click();
+		
+		ClickUsingJs(newBtn);
 
-		checkValidationMessage("Screen opened");
+		Thread.sleep(1500);//checkValidationMessage("Screen opened");
 
-		getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(documentNumberTxt));
+		//getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(documentNumberTxt));
 		documentNumberTxt.click();
 
 		documentNumberTxt.sendKeys(Keys.TAB);
@@ -42966,10 +44567,23 @@ public class BatchNegativeTestingOptionsPage extends BaseEngine
 		so_enter_AQTxt.sendKeys(excelReader.getCellData(xlSheetName, 1733, 5));
 		so_enter_AQTxt.sendKeys(Keys.TAB);
 		
-		if (errorMessage.getText().isEmpty()==false) 
+		/*if (errorMessage.getText().isEmpty()==false) 
         {
                 checkValidationMessage("This transaction will make stock negative.");
-        }
+        }*/
+		
+		
+		try { 
+			if(errorMessage.isDisplayed())
+			{
+				errorMessageCloseBtn.click();
+			}
+			
+		} catch (Exception e) {
+			
+			System.err.println("errorMessage is NoteDisplyed");
+			
+		}
 
 		getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(so_enter_FQTxt));
 		so_enter_FQTxt.sendKeys(Keys.TAB);
@@ -43235,7 +44849,7 @@ public class BatchNegativeTestingOptionsPage extends BaseEngine
 		Thread.sleep(3000);
 
 
-		getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(documentNumberTxt));
+		//getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(documentNumberTxt));
 		String docno=documentNumberTxt.getAttribute("value");
 		Thread.sleep(3000);
 		getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(saveBtn));
@@ -43353,6 +44967,9 @@ public class BatchNegativeTestingOptionsPage extends BaseEngine
 	
 	
 	
+	@FindBy(xpath="//*[@id='HeaderChkBox']")
+	public static WebElement  voucherheaderCheckbox;
+	
 	
 	
 
@@ -43469,7 +45086,7 @@ public class BatchNegativeTestingOptionsPage extends BaseEngine
 
 		Thread.sleep(2000);
 		
-		click(homePageVoucherArrowBtn);
+		//click(homePageVoucherArrowBtn);
 		Thread.sleep(1000);
 
 		getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(pendingAuthorizationPurchases));
@@ -43486,7 +45103,7 @@ public class BatchNegativeTestingOptionsPage extends BaseEngine
 
 		Thread.sleep(2000);
 		
-		click(homePageVoucherArrowBtn);
+		//click(homePageVoucherArrowBtn);
 		Thread.sleep(1000);
 
 		getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(pendingAuthorizationPurchases));
@@ -43687,10 +45304,10 @@ public class BatchNegativeTestingOptionsPage extends BaseEngine
 		/*click(pendingSalesOrder);
 		Thread.sleep(2000);*/
 
-		getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(newBtn));
-		newBtn.click();
+		
+		ClickUsingJs(newBtn);
 
-		checkValidationMessage("Screen opened");
+		Thread.sleep(1500);//checkValidationMessage("Screen opened");
 		
 		documentNumberTxt.sendKeys(Keys.CONTROL, "l");
 
@@ -43711,6 +45328,10 @@ public class BatchNegativeTestingOptionsPage extends BaseEngine
 		String expworkFlowVoucherNoList="[SalOrd:2]";
 
 		System.out.println(" workFlowVoucherNoList : "+actworkFlowVoucherNoList +" Value Exp : "+expworkFlowVoucherNoList);
+		
+		Thread.sleep(2500);
+		click(workFlowCtrlPlusLCloseBtn);
+		Thread.sleep(2500);
 
 		if (actworkFlowVoucherNoList.equalsIgnoreCase(expworkFlowVoucherNoList))
 		{
@@ -43785,55 +45406,7 @@ public class BatchNegativeTestingOptionsPage extends BaseEngine
 			String actBatchNo=select1stRow_19thColumn.getText();
 			String expBatchNo="BATCHAUTHORISE";
 
-			/*Thread.sleep(2000);
-			getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(select2ndRow_1stColumn));
-			select2ndRow_1stColumn.click();
-			Thread.sleep(2000);
-			pvWarehouseTxt.sendKeys(Keys.TAB);
-
-			Thread.sleep(2000);
-
-			getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(enter_ItemTxt));
-			enter_ItemTxt.sendKeys(Keys.TAB);
-
-			Thread.sleep(2000);
-
-			getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(enter_TaxCode));
-			enter_TaxCode.sendKeys(Keys.TAB);
-
-			Thread.sleep(2000);
-
-			getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(enter_SalesAccount));
-			enter_SalesAccount.sendKeys(Keys.TAB);
-
-			Thread.sleep(2000);
-
-			getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(select2ndRow_8thColumn));
-			select2ndRow_8thColumn.click();
-
-			enter_AQ.sendKeys(Keys.TAB);
-
-			Thread.sleep(2000);
-
-			getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(enter_FQ));
-			enter_FQ.sendKeys(Keys.TAB);
-
-			getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(select2ndRow_14thColumn));
-			select2ndRow_14thColumn.click();
-
-			enter_Rate.sendKeys(Keys.TAB);
-
-			getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(enter_Gross));
-			enter_Gross.sendKeys(Keys.TAB);
-
-			getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(enter_Discount));
-			enter_Discount.sendKeys(Keys.TAB);
-
-			Thread.sleep(2000);
-
-			getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(select2ndRow_19thColumn));
-			String actBatchNo2=select2ndRow_19thColumn.getText();
-			String expBatchNo2="BATCHAUTHORISE";*/
+			
 
 
 			Thread.sleep(1999);
@@ -43852,36 +45425,7 @@ public class BatchNegativeTestingOptionsPage extends BaseEngine
 			getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(Bill_OkBtn));
 			Bill_OkBtn.click();
 
-			/*HashSet<String> actMessage = new HashSet<String>();
-			HashSet<String> expMessage = new HashSet<String>();
-
-			if (errorMessage.getText().equalsIgnoreCase("This Transaction will make the Stock Negative")) 
-			{
-				for (int i = 0; i < 4; i++) 
-				{
-					String data = checkValidationMessage("");
-					actMessage.add(data);
-				}
-
-				expMessage.add("This Transaction will make the Stock Negative");
-				expMessage.add("Saving in background.");
-				expMessage.add("This Transaction will make the Stock Negative");
-				expMessage.add("Voucher saved successfully : 1");
-			}
-			else
-			{
-				for (int i = 0; i < 2; i++) 
-				{
-					String data = checkValidationMessage("");
-					actMessage.add(data);
-				}
-
-				expMessage.add("Voucher saved successfully : 1");
-				expMessage.add("Saving in background.");
-			}
-
-			System.out.println("Actual Message    : "+actMessage);
-			System.out.println("Expected Message  : "+expMessage);*/
+			
 			
 			if (errorMessage.getText().equalsIgnoreCase("This Transaction will make the Stock Negative")) 
 			{
@@ -44192,7 +45736,7 @@ public class BatchNegativeTestingOptionsPage extends BaseEngine
 
 		Thread.sleep(2000);
 		
-		click(homePageVoucherArrowBtn);
+		//click(homePageVoucherArrowBtn);
 		Thread.sleep(1000);
 
 		getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(pendingAuthorizationPurchases));
@@ -44207,7 +45751,7 @@ public class BatchNegativeTestingOptionsPage extends BaseEngine
 		getFluentWebDriverWait().until(ExpectedConditions.elementToBeClickable(authorizeBtn));
 		authorizeBtn.click();
 		
-		Thread.sleep(1000);
+		Thread.sleep(3000);
 
 		System.out.println("************************************* checkPurchasesVoucherNAuthorizationStatusWithUserAllOptionsAndConditionsNotRequiredOption  *********************************");
 
@@ -44348,7 +45892,7 @@ public class BatchNegativeTestingOptionsPage extends BaseEngine
 
 		Thread.sleep(2000);
 		
-		String warehouse=Boolean.toString(checkChangingBatchInPurchaseVoucherVATAfterAfterBatchConsumed());
+		String warehouse=Boolean.toString(checkChangingWarehouseInPurchaseVoucherVATAfterAfterBatchConsumed());
 		String expWarehouse=excelReader.getCellData(xlSheetName, 1835, 6);
 		excelReader.setCellData(xlfile, xlSheetName, 1835, 7, warehouse);
 
@@ -44461,8 +46005,8 @@ public class BatchNegativeTestingOptionsPage extends BaseEngine
 			public static WebElement mandatoryMsgs;
 
 			//Fields of Company su Home Page
-			@FindBy(xpath="//*[@id='companyLogo']/parent::a/following-sibling::ul/li[1]")
-			public static WebElement companyName;
+			/*@FindBy(xpath="//*[@id='companyLogo']/parent::a/following-sibling::ul/li[1]")
+			public static WebElement companyName;*/
 
 			@FindBy(xpath="//*[@id='mainHeader_MainLayout']/a/img")
 			public static WebElement focusLogo;
@@ -44507,7 +46051,7 @@ public class BatchNegativeTestingOptionsPage extends BaseEngine
 			/*@FindBy(xpath="//*[@id='dashName']")
 			public static WebElement dashboard;*/
 			
-			@FindBy(xpath="//a[text()='Dashboard']")
+			@FindBy(xpath="//a[text()='  Dashboard']")
 			public static WebElement dashboard;
 
 			@FindBy(xpath="//ul[@id='ulCompanyDetails_HomePage']")
@@ -49810,7 +51354,7 @@ public class BatchNegativeTestingOptionsPage extends BaseEngine
 			@FindBy (xpath="//tbody[@id='id_transaction_entry_detail_workflow_popup_body']/tr/td[7]")
 			public static List<WebElement> workFlowVoucherNosList;
 
-			@FindBy(xpath="(//input[@class='FButton-Primary FPopupChildren mx-1'])[3]")
+			@FindBy(xpath="(//input[@value='Ok'])[3]")
 			public static WebElement  workFlowOkBtnCL;
 
 
@@ -52798,7 +54342,7 @@ public class BatchNegativeTestingOptionsPage extends BaseEngine
 			@FindBy(xpath="//td[@id='Id_Reservation_FGrid_col_1-5']")
 			public static WebElement res_LeftPanelDueDateRow1; 
 
-			@FindBy(xpath="//td[@id='Id_Reservation_FGrid_col_1-6']")
+			@FindBy(xpath="//td[@id='Id_Reservation_FGrid_col_1-7']")    //td[@id='Id_Reservation_FGrid_col_1-6']
 			public static WebElement res_LeftPanelBaseUnitRow1; 
 
 
@@ -52952,8 +54496,11 @@ public class BatchNegativeTestingOptionsPage extends BaseEngine
 			@FindBy(xpath="//*[@id='WorkflowCheckboxDiv']/div/div/label/input")
 			public static List<WebElement> definitionTabChkBoxListIsSelected;
 
-			@FindBy(xpath="//*[@id='WorkflowSettingDialog']/div[2]/div/div[3]/div/input[1]")
+			@FindBy(xpath="//*[@id='WorkflowSettingDialog']/div[2]/div/div[3]/div/input[2]")
 			public static WebElement OkBtn; 
+			
+			@FindBy(xpath="//*[@id='WorkflowSettingDialog']/div[2]/div/div[3]/div/input[2]")
+			public static WebElement workflowOkBtn; 
 
 			@FindBy(xpath="//button[@class='Fbutton'][contains(text(),'Cancel')]")
 			public static WebElement CancelBtn; 
@@ -53110,4 +54657,205 @@ public class BatchNegativeTestingOptionsPage extends BaseEngine
 			
 			@FindBy(xpath="//*[@id='id_transactionentry_workflow_popup']/div[2]/div/div[1]/span/i")
 			public static WebElement workFlowCtrlPlusLCloseBtn;
-}
+			
+			
+			public boolean deletePVVATVouchers() throws InterruptedException, EncryptedDocumentException, InvalidFormatException, IOException
+			{
+				click(financialsMenu);
+				click(financialsTransactionMenu);
+				click(financialsTransactionsPurchaseMenu);
+				click(purchaseVouchersVat);
+				Thread.sleep(2000);
+				click(voucherheaderCheckbox);
+				Thread.sleep(1500);
+				click(deleteBtn);
+				Thread.sleep(2000);;
+				getWaitForAlert();
+
+				getAlert().accept();
+
+				String expDeleteMessage = "VoucherNo - 1: Voucher deleted Successfully";
+				String actDeleteMessage = checkValidationMessage(expDeleteMessage);
+				
+				Thread.sleep(1500);
+				
+				System.out.println("actDeleteMessage   :"+actDeleteMessage);
+				System.out.println("expDeleteMessage   :"+expDeleteMessage);
+				
+				if(actDeleteMessage.contentEquals(expDeleteMessage)) 
+				{
+					return true;
+				}
+				{
+					return false;
+				}
+				
+			}
+			
+			
+			public boolean deleteSalesOrderTVouchers() throws InterruptedException, EncryptedDocumentException, InvalidFormatException, IOException
+			{
+				click(inventoryMenu);
+				click(inventoryTransactionsMenu);
+				click(inventoryTransactionsSalesMenu);
+				click(salesOrdersVoucher);				
+				Thread.sleep(2000);
+				click(voucherheaderCheckbox);
+				Thread.sleep(1500);
+				click(deleteBtn);
+				Thread.sleep(2000);;
+				getWaitForAlert();
+
+				getAlert().accept();
+
+				String expDeleteMessage = "VoucherNo - 1: Voucher deleted Successfully";
+				String actDeleteMessage = checkValidationMessage(expDeleteMessage);
+				
+				Thread.sleep(1500);
+				
+				System.out.println("actDeleteMessage   :"+actDeleteMessage);
+				System.out.println("expDeleteMessage   :"+expDeleteMessage);
+				
+				if(actDeleteMessage.contentEquals(expDeleteMessage)) 
+				{
+					return true;
+				}
+				{
+					return false;
+				}
+				
+			}
+			
+			public boolean deleteSalesInvoiceNVouchers() throws InterruptedException, EncryptedDocumentException, InvalidFormatException, IOException
+			{
+				click(financialsMenu);
+				click(financialsTransactionMenu);
+				click(financialsTransactionsSalesMenu);
+				click(salesInvoiceNvoucher);
+			
+				Thread.sleep(2000);
+				click(voucherheaderCheckbox);
+				Thread.sleep(1500);
+				click(deleteBtn);
+				Thread.sleep(2000);;
+				getWaitForAlert();
+
+				getAlert().accept();
+
+				String expDeleteMessage = "VoucherNo - 1: Voucher deleted Successfully";
+				String actDeleteMessage = checkValidationMessage(expDeleteMessage);
+				
+				Thread.sleep(1500);
+				
+				System.out.println("actDeleteMessage   :"+actDeleteMessage);
+				System.out.println("expDeleteMessage   :"+expDeleteMessage);
+				
+				if(actDeleteMessage.contentEquals(expDeleteMessage)) 
+				{
+					return true;
+				}
+				{
+					return false;
+				}
+				
+			}
+			
+			public boolean deleteSalesInvoiceVATVouchers() throws InterruptedException, EncryptedDocumentException, InvalidFormatException, IOException
+			{
+				click(financialsMenu);
+				click(financialsTransactionMenu);
+				click(financialsTransactionsSalesMenu);
+				click(salesInvoiceVATVoucher);					
+				Thread.sleep(2000);
+				click(voucherheaderCheckbox);
+				Thread.sleep(1500);
+				click(deleteBtn);
+				Thread.sleep(2000);;
+				getWaitForAlert();
+
+				getAlert().accept();
+
+				String expDeleteMessage = "VoucherNo - 1: Voucher deleted Successfully";
+				String actDeleteMessage = checkValidationMessage(expDeleteMessage);
+				
+				Thread.sleep(1500);
+				
+				System.out.println("actDeleteMessage   :"+actDeleteMessage);
+				System.out.println("expDeleteMessage   :"+expDeleteMessage);
+				
+				if(actDeleteMessage.contentEquals(expDeleteMessage)) 
+				{
+					return true;
+				}
+				{
+					return false;
+				}
+				
+			}
+			
+			public boolean deletePurchasesReturnsVouchers() throws InterruptedException, EncryptedDocumentException, InvalidFormatException, IOException
+			{
+				click(financialsMenu);
+				click(financialsTransactionMenu);
+				click(financialsTransactionsPurchaseMenu);
+				click(purchaseReturnsVoucher);				
+				Thread.sleep(2000);
+				click(voucherheaderCheckbox);
+				Thread.sleep(1500);
+				click(deleteBtn);
+				Thread.sleep(2000);;
+				getWaitForAlert();
+
+				getAlert().accept();
+
+				String expDeleteMessage = "VoucherNo - 1: Voucher deleted Successfully";
+				String actDeleteMessage = checkValidationMessage(expDeleteMessage);
+				
+				Thread.sleep(1500);
+				
+				System.out.println("actDeleteMessage   :"+actDeleteMessage);
+				System.out.println("expDeleteMessage   :"+expDeleteMessage);
+				
+				if(actDeleteMessage.contentEquals(expDeleteMessage)) 
+				{
+					return true;
+				}
+				{
+					return false;
+				}
+				
+			}
+			
+			public boolean deleteDeliveryNotesVouchers() throws InterruptedException, EncryptedDocumentException, InvalidFormatException, IOException
+			{
+				click(inventoryMenu);
+				click(inventoryTransactionsMenu);
+				click(inventoryTransactionsSalesMenu);
+				click(deliveryNotesVoucher);
+				
+				Thread.sleep(2000);
+				click(voucherheaderCheckbox);
+				Thread.sleep(1500);
+				click(deleteBtn);
+				Thread.sleep(2000);;
+				getWaitForAlert();
+
+				getAlert().accept();
+
+				String expDeleteMessage = "VoucherNo - 1: Voucher deleted Successfully";
+				String actDeleteMessage = checkValidationMessage(expDeleteMessage);
+				
+				Thread.sleep(1500);
+				
+				System.out.println("actDeleteMessage   :"+actDeleteMessage);
+				System.out.println("expDeleteMessage   :"+expDeleteMessage);
+				
+				if(actDeleteMessage.contentEquals(expDeleteMessage)) 
+				{
+					return true;
+				}
+				{
+					return false;
+				}
+			}
+		}

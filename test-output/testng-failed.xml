@@ -1,19 +1,51 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE suite SYSTEM "http://testng.org/testng-1.0.dtd">
-<suite guice-stage="DEVELOPMENT" name="Failed suite [Suite]">
+<suite name="Failed suite [Suite]" guice-stage="DEVELOPMENT">
   <listeners>
     <listener class-name="com.focus.listeners.Listener"/>
   </listeners>
   <test thread-count="5" name="Test">
     <classes>
       <class name="com.focus.testcases.URLBrowserTest"/>
-      <class name="com.focus.testcases.DesignWorkFlowOptionsTest"/>
+      <class name="com.focus.testcases.BatchNegativeTestingOptionsTest"/>
     </classes>
   </test> <!-- Test -->
   <test name="Test(failed)">
     <classes>
+      <class name="com.focus.testcases.BatchNegativeTestingOptionsTest">
+        <methods>
+          <include name="checkSavingSalesVou2AfterSuspendingVou1"/>
+          <include name="checksavingsalesInvoiceVATAfterTwoVouchersAuthorised"/>
+          <include name="checksavingPVVATAndSavingSalesOrder"/>
+          <include name="checkResavingSalesOrderWithGraeterQtyThanInward"/>
+          <include name="checkSavingSalesOrderVoucher1"/>
+          <include name="checkResavingSales1stVoucherAfterBatchConsumedIn2ndVoucher"/>
+          <include name="checkReservedPopAfterBatchFullConsumedinSalesOrder"/>
+          <include name="checkSavingVou2AfterAuthorisationInsalesOrder"/>
+          <include name="checkLinksInSalesInvoiceAfterSavingSalesOrder"/>
+          <include name="checkResavingSalesOrderVou1AfterVou2Saved"/>
+          <include name="checkSavingSalesOrderVoucherAfterEnableInputBatchEvenIfStockNotUpdatedChkbox3"/>
+          <include name="checkSavingVoucherInSO2AfterSuspendingVoucherSO1"/>
+          <include name="checkSavingSalOrdVou1AfterAuthorisation"/>
+          <include name="beforeMethodExecution"/>
+          <include name="checkSavingSalesOrderVopucher2"/>
+          <include name="checkSavingSalesOrderVoucherAfterEnableInputBatchEvenIfStockNotUpdatedChkbox"/>
+          <include name="checkSavingSalesOrder2AfterSuspendingVoucher1"/>
+          <include name="checkSavingSalesOrderWithFullConsumptionInward"/>
+          <include name="checkSavingSalesOrderWithConsumingHalfQtyFromPurVouVat"/>
+          <include name="checkSavingSIWithLoadingLinks"/>
+          <include name="checkSavingVoucherInsalesOrderafterBatchConsumed"/>
+          <include name="checkResavingSalesOrd1AfterSavingSalesOrd2"/>
+          <include name="checkSavingSO1AfterChangingInAuthorisation"/>
+          <include name="checkResavingSalesOrder1AfterSavingVoucher2WithFullBatchConsumption"/>
+          <include name="checkSavingSalesOrdervoucher2AfterConsumedBatchInVoucher1"/>
+          <include name="checkSavingSO2AfterChangingInAuthorisation"/>
+          <include name="afterMethodExecution"/>
+        </methods>
+      </class> <!-- com.focus.testcases.BatchNegativeTestingOptionsTest -->
       <class name="com.focus.testcases.URLBrowserTest">
         <methods>
+          <include name="closeBrowser"/>
           <include name="beforeMethodExecution"/>
           <include name="generateReports"/>
           <include name="intialiseReports"/>
@@ -21,13 +53,6 @@
           <include name="afterMethodExecution"/>
         </methods>
       </class> <!-- com.focus.testcases.URLBrowserTest -->
-      <class name="com.focus.testcases.DesignWorkFlowOptionsTest">
-        <methods>
-          <include name="beforeMethodExecution"/>
-          <include name="checkCannotExceedTheBaseValueOptionOnEditing"/>
-          <include name="afterMethodExecution"/>
-        </methods>
-      </class> <!-- com.focus.testcases.DesignWorkFlowOptionsTest -->
     </classes>
   </test> <!-- Test(failed) -->
 </suite> <!-- Failed suite [Suite] -->

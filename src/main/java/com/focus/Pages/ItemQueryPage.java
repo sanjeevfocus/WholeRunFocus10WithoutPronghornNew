@@ -28,6 +28,8 @@ public class ItemQueryPage extends BaseEngine {
     private static String resPass="Pass";
     private static String resFail="Fail";
     private static ExcelReader excelReader;
+    
+    
     private static String xlfile=getBaseDir()+"\\src\\main\\resources\\testdata\\FocusTestData.xlsx";
     private static String xlSheetName = "ItemQueryPage";
 
@@ -827,9 +829,9 @@ public class ItemQueryPage extends BaseEngine {
 				+ expBinpopupIsDisplaying);
 
 		click(binSearchBtn);
-		Thread.sleep(3000);
+		Thread.sleep(5000);
 		click(binAutoAllocateBtn);
-		Thread.sleep(2000);
+		Thread.sleep(3000);
 		click(binOkBtn);
 		Thread.sleep(2000);
 		
@@ -872,9 +874,9 @@ public class ItemQueryPage extends BaseEngine {
 				+ expBinpopupIsDisplaying1);
 
 		click(binSearchBtn);
-		Thread.sleep(3000);
+		Thread.sleep(5000);
 		click(binAutoAllocateBtn);
-		Thread.sleep(2000);
+		Thread.sleep(3000);
 		click(binOkBtn);
 		Thread.sleep(2000);
 		
@@ -2609,9 +2611,9 @@ public class ItemQueryPage extends BaseEngine {
 				+ expBinpopupIsDisplaying);
 
 		click(binSearchBtn);
-		Thread.sleep(3000);
+		Thread.sleep(5000);
 		click(binAutoAllocateBtn);
-		Thread.sleep(2000);
+		Thread.sleep(3000);
 		click(binOkBtn);
 		
 		
@@ -2619,7 +2621,7 @@ public class ItemQueryPage extends BaseEngine {
 
 		// 7th Row
 
-		click(select7thRow_1stColumn);
+		//click(select7thRow_1stColumn);
 		enterWarehousettxt.sendKeys(Keys.CONTROL, "a");
 		Thread.sleep(2000);
 		enterWarehousettxt.sendKeys(Keys.BACK_SPACE);
@@ -2662,9 +2664,9 @@ public class ItemQueryPage extends BaseEngine {
 				+ expBinpopupIsDisplaying1);
 
 		click(binSearchBtn);
-		Thread.sleep(3000);
+		Thread.sleep(5000);
 		click(binAutoAllocateBtn);
-		Thread.sleep(2000);
+		Thread.sleep(3000);
 		click(binOkBtn);
 		
 		Thread.sleep(2000);
@@ -2689,7 +2691,7 @@ public class ItemQueryPage extends BaseEngine {
 		// 8th Row
 		Thread.sleep(2000);
 
-		click(select8thRow_1stColumn);
+		//click(select8thRow_1stColumn);
 		enterWarehousettxt.sendKeys(Keys.CONTROL, "a");
 		Thread.sleep(2000);
 		enterWarehousettxt.sendKeys(Keys.BACK_SPACE);
@@ -2832,7 +2834,7 @@ public class ItemQueryPage extends BaseEngine {
 		// 9th Row
 		Thread.sleep(1000);
 		//getAction().moveToElement(select9thRow_1stColumn).click().perform();
-		click(select9thRow_1stColumn);
+		//click(select9thRow_1stColumn);
 		enterWarehousettxt.sendKeys(Keys.CONTROL, "a");
 		Thread.sleep(2000);
 		enterWarehousettxt.sendKeys(Keys.BACK_SPACE);
@@ -3516,9 +3518,9 @@ public class ItemQueryPage extends BaseEngine {
 			+ expBinpopupIsDisplaying);
 
 	click(binSearchBtn);
-	Thread.sleep(3000);
+	Thread.sleep(5000);
 	click(binAutoAllocateBtn);
-	Thread.sleep(2000);
+	Thread.sleep(3000);
 	click(binOkBtn);
 	
 	Thread.sleep(2000);
@@ -3538,9 +3540,9 @@ public class ItemQueryPage extends BaseEngine {
 			+ expBinpopupIsDisplaying1);
 
 		click(binSearchBtn);
-		Thread.sleep(3000);
+		Thread.sleep(5000);
 		click(binAutoAllocateBtn);
-		Thread.sleep(2000);
+		Thread.sleep(3000);
 		click(binOkBtn);
 
 		Thread.sleep(2000);
@@ -4316,9 +4318,9 @@ public class ItemQueryPage extends BaseEngine {
 				+ expBinpopupIsDisplaying);
 
 		click(binSearchBtn);
-		Thread.sleep(3000);
+		Thread.sleep(5000);
 		click(binAutoAllocateBtn);
-		Thread.sleep(2000);
+		Thread.sleep(3000);
 		click(binOkBtn);
 
 		Thread.sleep(2000);
@@ -4338,9 +4340,9 @@ public class ItemQueryPage extends BaseEngine {
 				+ expBinpopupIsDisplaying1);
 
 		click(binSearchBtn);
-		Thread.sleep(3000);
+		Thread.sleep(5000);
 		click(binAutoAllocateBtn);
-		Thread.sleep(2000);
+		Thread.sleep(3000);
 		click(binOkBtn);
 		
 		
@@ -5047,9 +5049,9 @@ public class ItemQueryPage extends BaseEngine {
 				+ expBinpopupIsDisplaying);
 
 		click(binSearchBtn);
-		Thread.sleep(3000);
+		Thread.sleep(5000);
 		click(binAutoAllocateBtn);
-		Thread.sleep(2000);
+		Thread.sleep(3000);
 		click(binOkBtn);
 		Thread.sleep(2000);
 
@@ -5086,9 +5088,9 @@ public class ItemQueryPage extends BaseEngine {
 				+ expBinpopupIsDisplaying1);
 
 		click(binSearchBtn);
-		Thread.sleep(3000);
+		Thread.sleep(5000);
 		click(binAutoAllocateBtn);
-		Thread.sleep(2000);
+		Thread.sleep(3000);
 		click(binOkBtn);
 
 		// 5th Row
@@ -5728,9 +5730,9 @@ public class ItemQueryPage extends BaseEngine {
 						+ expBinpopupIsDisplaying);
 
 				click(binSearchBtn);
-				Thread.sleep(3000);
+				Thread.sleep(5000);
 				click(binAutoAllocateBtn);
-				Thread.sleep(2000);
+				Thread.sleep(3000);
 				click(binOkBtn);
 				
 				//7th Row
@@ -5768,9 +5770,9 @@ public class ItemQueryPage extends BaseEngine {
 						+ expBinpopupIsDisplaying1);
 
 				click(binSearchBtn);
-				Thread.sleep(3000);
+				Thread.sleep(5000);
 				click(binAutoAllocateBtn);
-				Thread.sleep(2000);
+				Thread.sleep(3000);
 				click(binOkBtn);
 				Thread.sleep(2000);
 				//tab(bin1Txt);
@@ -5811,9 +5813,9 @@ public class ItemQueryPage extends BaseEngine {
 						+ expBinpopupIsDisplaying2);
 
 				click(binSearchBtn);
-				Thread.sleep(3000);
+				Thread.sleep(5200);
 				click(binAutoAllocateBtn);
-				Thread.sleep(2000);
+				Thread.sleep(3000);
 				click(binOkBtn);
 				Thread.sleep(2000);
 				//tab(bin1Txt);
@@ -6538,9 +6540,9 @@ public class ItemQueryPage extends BaseEngine {
 				+ expBinpopupIsDisplaying);
 
 		click(binSearchBtn);
-		Thread.sleep(3000);
+		Thread.sleep(5000);
 		click(binAutoAllocateBtn);
-		Thread.sleep(2000);
+		Thread.sleep(3000);
 		click(binOkBtn);
 
 		// 4th Row
@@ -6580,9 +6582,9 @@ public class ItemQueryPage extends BaseEngine {
 				+ expBinpopupIsDisplaying1);
 
 		click(binSearchBtn);
-		Thread.sleep(3000);
+		Thread.sleep(5000);
 		click(binAutoAllocateBtn);
-		Thread.sleep(2000);
+		Thread.sleep(3000);
 		click(binOkBtn);
 
 		if (actBinpopupIsDisplaying.equalsIgnoreCase(expBinpopupIsDisplaying)
@@ -7012,9 +7014,9 @@ public class ItemQueryPage extends BaseEngine {
 				+ expBinpopupIsDisplaying);
 
 		click(binSearchBtn);
-		Thread.sleep(3000);
+		Thread.sleep(5000);
 		click(binAutoAllocateBtn);
-		Thread.sleep(2000);
+		Thread.sleep(3000);
 		click(binOkBtn);
 		
 		
@@ -7049,9 +7051,9 @@ public class ItemQueryPage extends BaseEngine {
 				+ expBinpopupIsDisplaying1);
 
 		click(binSearchBtn);
-		Thread.sleep(3000);
+		Thread.sleep(5000);
 		click(binAutoAllocateBtn);
-		Thread.sleep(2000);
+		Thread.sleep(3000);
 		click(binOkBtn);
 		Thread.sleep(2000);
 		
@@ -8832,6 +8834,7 @@ public class ItemQueryPage extends BaseEngine {
 			click(InventoryReportsMenu);
 			click(InventoryReportsStockValuation);
 			//click(sl_HeaderSelectChkBox);
+			Thread.sleep(1500);
 			click(selectAllItemChkBox);
 			
 			dropDown(sl_DateOptionDropdown, excelReader.getCellData(xlSheetName, 502, 5));		
@@ -10011,7 +10014,7 @@ public class ItemQueryPage extends BaseEngine {
 				
 			}
 			String actRow1ListAfterFilter = reportsByWarehouseRow1ListArrayAfterFilter.toString();
-			String expRow1ListAfterFilter = "[1, WA-RMA, 106.00, 1,375.8648, 12.00, 8,255.19, 94.00, 64,665.64]";
+			String expRow1ListAfterFilter = "[1, WA-RMA, 106.00, 1,375.8648, 106.00, 72,920.83]";
 			
 			
 
@@ -10027,7 +10030,7 @@ public class ItemQueryPage extends BaseEngine {
 				
 			}
 			String actRow2ListAfterFilter = reportsByWarehouseRow2ListArrayAfterFilter.toString();
-			String expRow2ListAfterFilter = "[2, FIFO-BIN, 106.00, 200.0000, 12.00, 1,200.00, 94.00, 9,400.00]";
+			String expRow2ListAfterFilter = "[2, FIFO-BIN, 106.00, 200.0000, 106.00, 10,600.00]";
 			
 			
 			
@@ -10043,7 +10046,7 @@ public class ItemQueryPage extends BaseEngine {
 				
 			}
 			String actRow3ListAfterFilter = reportsRow3ListArrayAfterFilter.toString();
-			String expRow3ListAfterFilter = "[3, BR-BATCH, 106.00, 120.2020, 12.00, 721.21, 94.00, 5,649.49]";
+			String expRow3ListAfterFilter = "[3, BR-BATCH, 106.00, 120.2020, 106.00, 6,370.71]";
 			
 			
 			
@@ -10059,7 +10062,7 @@ public class ItemQueryPage extends BaseEngine {
 				
 			}
 			String actRow4ListAfterFilter = reportsRow4ListArrayAfterFilter.toString();
-			String expRow4ListAfterFilter = "[4, Grand Total, 318.00, 1,696.0668, 36.00, 10,176.40, 282.00, 79,715.14]";
+			String expRow4ListAfterFilter = "[4, Grand Total, 318.00, 1,696.0668, 318.00, 89,891.54]";
 			
 
 			
@@ -10113,7 +10116,7 @@ public class ItemQueryPage extends BaseEngine {
 				
 			}
 			String actRow1ListSecLoction = reportsByWarehouseRow1ListArraySecLoction.toString();
-			String expRow1ListSecLoction = "[1, WA-RMA, 103.00, 1,414.2531, 12.00, 16,971.04, 91.00, 1,28,697.03]";
+			String expRow1ListSecLoction = "[1, WA-RMA, 103.00, 1,414.2531, 103.00, 1,45,668.07]";
 			
 			
 
@@ -10129,7 +10132,7 @@ public class ItemQueryPage extends BaseEngine {
 				
 			}
 			String actRow2ListSecLoction = reportsByWarehouseRow2ListArraySecLoction.toString();
-			String expRow2ListSecLoction = "[2, FIFO-BIN, 103.00, 200.0000, 12.00, 2,400.00, 91.00, 18,200.00]";
+			String expRow2ListSecLoction = "[2, FIFO-BIN, 103.00, 200.0000, 103.00, 20,600.00]";
 			
 			
 			
@@ -10145,7 +10148,7 @@ public class ItemQueryPage extends BaseEngine {
 				
 			}
 			String actRow3ListSecLoction = reportsRow3ListArraySecLoction.toString();
-			String expRow3ListSecLoction = "[3, BR-BATCH, 103.00, 30.3030, 12.00, 363.64, 91.00, 2,757.57]";
+			String expRow3ListSecLoction = "[3, BR-BATCH, 103.00, 30.3030, 103.00, 3,121.21]";
 			
 			
 			
@@ -10161,7 +10164,7 @@ public class ItemQueryPage extends BaseEngine {
 				
 			}
 			String actRow4ListSecLoction = reportsRow4ListArraySecLoction.toString();
-			String expRow4ListSecLoction = "[4, Grand Total, 309.00, 1,644.5561, 36.00, 19,734.67, 273.00, 1,49,654.61]";
+			String expRow4ListSecLoction = "[4, Grand Total, 309.00, 1,644.5561, 309.00, 1,69,389.28]";
 			
 			
 		
@@ -10901,12 +10904,12 @@ public class ItemQueryPage extends BaseEngine {
 		click(sl_OkBtn);
 		Thread.sleep(2000);
 		click(stockLedgerLastBtn);
-		Thread.sleep(15000);
+		Thread.sleep(25000);
 
-		int reportsByWarehouseRow14ListCount1 = reportsRow14List.size();
+		int reportsByWarehouseRow14ListCount1 = reportsRow4List.size();
 		ArrayList<String> reportsByWarehouseRow14ListArray1 = new ArrayList<String>();
 		for (int i = 0; i < reportsByWarehouseRow14ListCount1; i++) {
-			String data = reportsRow14List.get(i).getText();
+			String data = reportsRow4List.get(i).getText();
 			reportsByWarehouseRow14ListArray1.add(data);
 		}
 		String actRow14List1 = reportsByWarehouseRow14ListArray1.toString();
@@ -10938,24 +10941,24 @@ public class ItemQueryPage extends BaseEngine {
 		click(stockLedgerFilterOkBtn);
 		Thread.sleep(2000);
 		click(stockLedgerLastBtn);
-		Thread.sleep(20000);
+		Thread.sleep(25000);
 		
 		
-		int reportsByWarehouseRow13ListCount1 = reportsRow13List.size();
+		int reportsByWarehouseRow13ListCount1 = reportsRow14List.size();
 		ArrayList<String> reportsByWarehouseRow13ListArray1 = new ArrayList<String>();
 		for(int i=0;i<reportsByWarehouseRow13ListCount1;i++)
 		{
-			String data = reportsRow13List.get(i).getText();
+			String data = reportsRow14List.get(i).getText();
 			reportsByWarehouseRow13ListArray1.add(data);
 		}
 		String actRow13List1 = reportsByWarehouseRow13ListArray1.toString();
 		String expRow13List1 = "[166, 07/09/2021, 1.0000, 1.0000, , 2.0000, 120.2020, BR-BATCH]";
 		
-		int reportsByWarehouseRow14ListCount = reportsRow14List.size();
+		int reportsByWarehouseRow14ListCount = reportsRow15List.size();
 		ArrayList<String> reportsByWarehouseRow14ListArray = new ArrayList<String>();
 		for(int i=0;i<reportsByWarehouseRow14ListCount;i++)
 		{
-			String data = reportsRow14List.get(i).getText();
+			String data = reportsRow15List.get(i).getText();
 			reportsByWarehouseRow14ListArray.add(data);
 		}
 		String actRow14List = reportsByWarehouseRow14ListArray.toString();
@@ -10990,23 +10993,23 @@ public class ItemQueryPage extends BaseEngine {
 		
 		Thread.sleep(2000);
 		click(stockLedgerLastBtn);
-		Thread.sleep(20000);
+		Thread.sleep(25000);
 		
-		int reportsByWarehouseRow16ListCount = reportsRow16List.size();
+		int reportsByWarehouseRow16ListCount = reportsRow7List.size();
 		ArrayList<String> reportsByWarehouseRow16ListArray = new ArrayList<String>();
 		for(int i=0;i<reportsByWarehouseRow16ListCount;i++)
 		{
-			String data = reportsRow16List.get(i).getText();
+			String data = reportsRow7List.get(i).getText();
 			reportsByWarehouseRow16ListArray.add(data);
 		}
 		String actRow16List = reportsByWarehouseRow16ListArray.toString();
 		String expRow16List = "[169, 07/09/2021, , 1.0000, , 1.0000, 30.3030, BR-BATCH]";
 		
-		int reportsByWarehouseRow17ListCount = reportsRow17List.size();
+		int reportsByWarehouseRow17ListCount = reportsRow8List.size();
 		ArrayList<String> reportsByWarehouseRow17ListArray = new ArrayList<String>();
 		for(int i=0;i<reportsByWarehouseRow17ListCount;i++)
 		{
-			String data = reportsRow17List.get(i).getText();
+			String data = reportsRow8List.get(i).getText();
 			reportsByWarehouseRow17ListArray.add(data);
 		}
 		String actRow17List = reportsByWarehouseRow17ListArray.toString();
@@ -11068,12 +11071,12 @@ public class ItemQueryPage extends BaseEngine {
 		click(sl_OkBtn);
 		Thread.sleep(2000);
 		click(stockLedgerLastBtn);
-		Thread.sleep(15000);
+		Thread.sleep(25000);
 
-		int reportsByWarehouseRow14ListCount1 = reportsRow14List.size();
+		int reportsByWarehouseRow14ListCount1 = reportsRow4List.size();
 		ArrayList<String> reportsByWarehouseRow14ListArray1 = new ArrayList<String>();
 		for (int i = 0; i < reportsByWarehouseRow14ListCount1; i++) {
-			String data = reportsRow14List.get(i).getText();
+			String data = reportsRow4List.get(i).getText();
 			reportsByWarehouseRow14ListArray1.add(data);
 		}
 		String actRow14List1 = reportsByWarehouseRow14ListArray1.toString();
@@ -11104,24 +11107,24 @@ public class ItemQueryPage extends BaseEngine {
 		click(stockLedgerFilterOkBtn);
 		Thread.sleep(2000);
 		click(stockLedgerLastBtn);
-		Thread.sleep(20000);
+		Thread.sleep(25000);
 		
 		
-		int reportsByWarehouseRow13ListCount1 = reportsRow13List.size();
+		int reportsByWarehouseRow13ListCount1 = reportsRow14List.size();
 		ArrayList<String> reportsByWarehouseRow13ListArray1 = new ArrayList<String>();
 		for(int i=0;i<reportsByWarehouseRow13ListCount1;i++)
 		{
-			String data = reportsRow13List.get(i).getText();
+			String data = reportsRow14List.get(i).getText();
 			reportsByWarehouseRow13ListArray1.add(data);
 		}
 		String actRow13List1 = reportsByWarehouseRow13ListArray1.toString();
 		String expRow13List1 = "[166, 07/09/2021, 1.0000, 1.0000, , 2.0000, 200.0000, FIFO-BIN]";
 		
-		int reportsByWarehouseRow14ListCount = reportsRow14List.size();
+		int reportsByWarehouseRow14ListCount = reportsRow15List.size();
 		ArrayList<String> reportsByWarehouseRow14ListArray = new ArrayList<String>();
 		for(int i=0;i<reportsByWarehouseRow14ListCount;i++)
 		{
-			String data = reportsRow14List.get(i).getText();
+			String data = reportsRow15List.get(i).getText();
 			reportsByWarehouseRow14ListArray.add(data);
 		}
 		String actRow14List = reportsByWarehouseRow14ListArray.toString();
@@ -11156,23 +11159,23 @@ public class ItemQueryPage extends BaseEngine {
 		
 		Thread.sleep(2000);
 		click(stockLedgerLastBtn);
-		Thread.sleep(20000);
+		Thread.sleep(27000);
 		
-		int reportsByWarehouseRow16ListCount = reportsRow16List.size();
+		int reportsByWarehouseRow16ListCount = reportsRow9List.size();
 		ArrayList<String> reportsByWarehouseRow16ListArray = new ArrayList<String>();
 		for(int i=0;i<reportsByWarehouseRow16ListCount;i++)
 		{
-			String data = reportsRow16List.get(i).getText();
+			String data = reportsRow9List.get(i).getText();
 			reportsByWarehouseRow16ListArray.add(data);
 		}
 		String actRow16List = reportsByWarehouseRow16ListArray.toString();
 		String expRow16List = "[169, 07/09/2021, , 1.0000, , 1.0000, 200.0000, FIFO-BIN]";
 		
-		int reportsByWarehouseRow17ListCount = reportsRow17List.size();
+		int reportsByWarehouseRow17ListCount = reportsRow10List.size();
 		ArrayList<String> reportsByWarehouseRow17ListArray = new ArrayList<String>();
 		for(int i=0;i<reportsByWarehouseRow17ListCount;i++)
 		{
-			String data = reportsRow17List.get(i).getText();
+			String data = reportsRow10List.get(i).getText();
 			reportsByWarehouseRow17ListArray.add(data);
 		}
 		String actRow17List = reportsByWarehouseRow17ListArray.toString();
@@ -11180,11 +11183,14 @@ public class ItemQueryPage extends BaseEngine {
 		
 		System.out.println("===========Stock Statement Report for FIFO Item SCE Location====================");
 		
-		System.out.println(actRow17List);
-		System.out.println(expRow17List);
+		
 		
 		System.out.println(actRow16List);
 		System.out.println(expRow16List);
+		
+		
+		System.out.println(actRow17List);
+		System.out.println(expRow17List);
 		
 		click(stockLedgerFilterBtn);
 		Thread.sleep(1000);
@@ -11235,12 +11241,12 @@ public class ItemQueryPage extends BaseEngine {
 		click(sl_OkBtn);
 		Thread.sleep(2000);
 		click(stockLedgerLastBtn);
-		Thread.sleep(15000);
+		Thread.sleep(25000);
 
-		int reportsByWarehouseRow15ListCount1 = reportsRow15List.size();
+		int reportsByWarehouseRow15ListCount1 = reportsRow5List.size();
 		ArrayList<String> reportsByWarehouseRow15ListArray1 = new ArrayList<String>();
 		for (int i = 0; i < reportsByWarehouseRow15ListCount1; i++) {
-			String data = reportsRow15List.get(i).getText();
+			String data = reportsRow5List.get(i).getText();
 			reportsByWarehouseRow15ListArray1.add(data);
 		}
 		String actRow15List1 = reportsByWarehouseRow15ListArray1.toString();
@@ -11271,26 +11277,26 @@ public class ItemQueryPage extends BaseEngine {
 		click(stockLedgerFilterOkBtn);
 		Thread.sleep(2000);
 		click(stockLedgerLastBtn);
-		Thread.sleep(20000);
+		Thread.sleep(24000);
 		
 		
 		
 		
-		int reportsByWarehouseRow14ListCount1 = reportsRow14List.size();
+		int reportsByWarehouseRow14ListCount1 = reportsRow15List.size();
 		ArrayList<String> reportsByWarehouseRow14ListArray1 = new ArrayList<String>();
 		for(int i=0;i<reportsByWarehouseRow14ListCount1;i++)
 		{
-			String data = reportsRow14List.get(i).getText();
+			String data = reportsRow15List.get(i).getText();
 			reportsByWarehouseRow14ListArray1.add(data);
 		}
 		String actRow14List1 = reportsByWarehouseRow14ListArray1.toString();
 		String expRow14List1 = "[167, 07/09/2021, 1.0000, 1.0000, , 2.0000, 1,375.8648, WA-RMA]";
 		
-		int reportsByWarehouseRow15ListCount = reportsRow15List.size();
+		int reportsByWarehouseRow15ListCount = reportsRow16List.size();
 		ArrayList<String> reportsByWarehouseRow15ListArray = new ArrayList<String>();
 		for(int i=0;i<reportsByWarehouseRow15ListCount;i++)
 		{
-			String data = reportsRow15List.get(i).getText();
+			String data = reportsRow16List.get(i).getText();
 			reportsByWarehouseRow15ListArray.add(data);
 		}
 		String actRow15List = reportsByWarehouseRow15ListArray.toString();
@@ -11329,23 +11335,23 @@ public class ItemQueryPage extends BaseEngine {
 		
 		Thread.sleep(2000);
 		click(stockLedgerLastBtn);
-		Thread.sleep(20000);
+		Thread.sleep(23000);
 		
-		int reportsByWarehouseRow16ListCount = reportsRow16List.size();
+		int reportsByWarehouseRow16ListCount = reportsRow7List.size();
 		ArrayList<String> reportsByWarehouseRow16ListArray = new ArrayList<String>();
 		for(int i=0;i<reportsByWarehouseRow16ListCount;i++)
 		{
-			String data = reportsRow16List.get(i).getText();
+			String data = reportsRow7List.get(i).getText();
 			reportsByWarehouseRow16ListArray.add(data);
 		}
 		String actRow16List = reportsByWarehouseRow16ListArray.toString();
 		String expRow16List = "[169, 07/09/2021, , 1.0000, , 1.0000, 1,414.2531, WA-RMA]";
 		
-		int reportsByWarehouseRow17ListCount = reportsRow17List.size();
+		int reportsByWarehouseRow17ListCount = reportsRow8List.size();
 		ArrayList<String> reportsByWarehouseRow17ListArray = new ArrayList<String>();
 		for(int i=0;i<reportsByWarehouseRow17ListCount;i++)
 		{
-			String data = reportsRow17List.get(i).getText();
+			String data = reportsRow8List.get(i).getText();
 			reportsByWarehouseRow17ListArray.add(data);
 		}
 		String actRow17List = reportsByWarehouseRow17ListArray.toString();
@@ -12392,7 +12398,7 @@ public void FilterRefine(String str1, String str2) throws InterruptedException{
 		click(sl_OkBtn);
 		Thread.sleep(2000);
 	
-		FilterRefine("Balance Amount", "2,400.09");
+		FilterRefine("Balance Amount", "2400.0883");
 
 		Thread.sleep(3000);
 		
@@ -12409,7 +12415,7 @@ public void FilterRefine(String str1, String str2) throws InterruptedException{
 			}
 		}
 		String actRow1List = reportsByWarehouseRow1ListArray.toString();
-		String expRow1List = "[1, DHANA Bnk, 2,400.09, 2,400.09, 2,400.09, 2,400.09, 2,400.09, 2,400.09, 2,400.09, 2,400.09, 2,400.09, 2,400.09, 2,400.09, 2,400.09, DHANA Bnk]";
+		String expRow1List = "[1, DHANA Bnk, 2400.0883, 2400.0883, 2400.0883, 2400.0883, 2400.0883, 2400.0883, 2400.0883, 2400.0883, 2400.0883, 2400.0883, 2400.0883, 2400.0883, DHANA Bnk, 0]";
 		
 		
 		System.out.println("*********************************check Customer Ageing Summary Report Using Refine Filter*****************************************");

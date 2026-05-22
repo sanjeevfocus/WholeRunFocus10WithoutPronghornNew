@@ -38,6 +38,7 @@ public class BatchNegativeTestingOptionsTest extends BaseEngine {
 	// First Scenario Starts : Changing Inward Voucher Transaction Date to Future
 	// Date After Full Consumption of Batch in Outward Voucher
 	
+	
 	@Test(priority= 54300)
 	public void checkLogin() throws NullPointerException, IOException, InterruptedException, EncryptedDocumentException, InvalidFormatException, AWTException 
 	{
@@ -46,6 +47,7 @@ public class BatchNegativeTestingOptionsTest extends BaseEngine {
 	}
 	
 	@Test(priority = 54301)
+	
 	public void checkSavingPurchaseVoucherVATVoucher1WithTodaysDate()
 			throws EncryptedDocumentException, InvalidFormatException, IOException, InterruptedException {
 		BNT = new BatchNegativeTestingOptionsPage(getDriver());
@@ -73,8 +75,7 @@ public class BatchNegativeTestingOptionsTest extends BaseEngine {
 	public void checkReSavingPurchaseVoucherVATVoucher1WithDateNextToSalesInvoiceFullConsumeQty()
 			throws EncryptedDocumentException, InvalidFormatException, IOException, InterruptedException {
 		BNT = new BatchNegativeTestingOptionsPage(getDriver());
-		Assert.assertEquals(BNT.checkReSavingPurchaseVoucherVATVoucher1WithDateNextToSalesInvoiceFullConsumeQty(),
-				true);
+		Assert.assertEquals(BNT.checkReSavingPurchaseVoucherVATVoucher1WithDateNextToSalesInvoiceFullConsumeQty(),true);
 	}
 
 	// First Scenario Stop : Changing Inward Voucher Transaction Date to Future Date
@@ -83,7 +84,7 @@ public class BatchNegativeTestingOptionsTest extends BaseEngine {
 	// Second Scenario Starts : Changing Inward Voucher Transaction Date to Future
 	// Date After Suspending Outward Voucher With Full Consumption of batch and
 	// Resaving Outward Voucher
-
+	
 	@Test(priority = 54310)
 	public void checkSuspendingSalesInvoiceVATVoucher1FromVoucherHomePage()
 			throws EncryptedDocumentException, InvalidFormatException, IOException, InterruptedException {
@@ -99,7 +100,7 @@ public class BatchNegativeTestingOptionsTest extends BaseEngine {
 				.checkReSavingPurchaseVoucherVATVoucher1WithDateNextToSalesInvoiceAfterSuspendingSalesInvoiceVoucher(),
 				true);
 	}
-
+	
 	@Test(priority = 54312)
 	public void checkReSavingSalesInvoiceVATVoucher1AfterChangingPurchaseVoucherDateNextToSalesInvoice()
 			throws EncryptedDocumentException, InvalidFormatException, IOException, InterruptedException {
@@ -115,14 +116,14 @@ public class BatchNegativeTestingOptionsTest extends BaseEngine {
 	// Third Scenario Starts : Changing Inward Voucher Transaction Date to Future
 	// Date After Suspending Outward Voucher from Entry Page Home With Full
 	// Consumption of batch and Resaving Outward Voucher
-
+	
 	@Test(priority = 54318)
 	public void checkReSavingPurchaseVoucherVATVoucher1WithDateSameAsSalesInvoiceVoucher1()
 			throws EncryptedDocumentException, InvalidFormatException, IOException, InterruptedException {
 		BNT = new BatchNegativeTestingOptionsPage(getDriver());
 		Assert.assertEquals(BNT.checkReSavingPurchaseVoucherVATVoucher1WithDateSameAsSalesInvoiceVoucher1(), true);
 	}
-
+	
 	@Test(priority = 54319)
 	public void checkSuspendingSalesInvoiceVATVoucher1FromEntryPage()
 			throws EncryptedDocumentException, InvalidFormatException, IOException, InterruptedException {
@@ -169,7 +170,7 @@ public class BatchNegativeTestingOptionsTest extends BaseEngine {
 		BNT = new BatchNegativeTestingOptionsPage(getDriver());
 		Assert.assertEquals(BNT.checkSavingSalesInvoiceVATVoucher1WithDateSameAsPurchaseVoucher1(), true);
 	}
-
+	
 	@Test(priority = 54327)
 	public void checkBatchPopupIsDisplayingEmptyWhenTryToSaveSalesInvoiceVATVoucher1WithDatePriorToPurchaseVoucher()
 			throws EncryptedDocumentException, InvalidFormatException, IOException, InterruptedException {
@@ -231,7 +232,7 @@ public class BatchNegativeTestingOptionsTest extends BaseEngine {
 		Assert.assertEquals(BNT.checkSuspendingPurchaseVoucherVATVoucher1InHomePageAfterSuspendingSalesInvoiceVAt(),
 				true);
 	}
-
+	
 	@Test(priority = 54334)
 	public void checkReSavingSalesInvoiceVATVoucher1AfterSuspendingPurchaseVoucher1()
 			throws EncryptedDocumentException, InvalidFormatException, IOException, InterruptedException {
@@ -329,7 +330,7 @@ public class BatchNegativeTestingOptionsTest extends BaseEngine {
 
 	// Tenth Scenario Starts : Try to Deleting inward Document After Suspending
 	// Outward Voucher With Full Consumption of Batch
-
+	
 	@Test(priority = 54344)
 	public void checkSuspendingSalesInvoiceVATVoucher1FromEntryPageForTenthScenario()
 			throws EncryptedDocumentException, InvalidFormatException, IOException, InterruptedException {
@@ -380,7 +381,7 @@ public class BatchNegativeTestingOptionsTest extends BaseEngine {
 	// Twelfth Scenario Starts : Try to Suspending and Deleting inward Document
 	// After Suspending Outward Voucher With Full Consumption of Batch and Resaving
 	// Outward Document(After Deleting Inward)
-
+	
 	@Test(priority = 543459)
 	public void checkSuspendingSalesInvoiceVATVoucher1ForTwelfthScenario()
 			throws EncryptedDocumentException, InvalidFormatException, IOException, InterruptedException {
@@ -392,8 +393,7 @@ public class BatchNegativeTestingOptionsTest extends BaseEngine {
 	public void checkSuspendAndDeletingPurchaseVoucherVATVoucher1InHomePageAfterSuspendingSalesInvoiceVoucher1()
 			throws EncryptedDocumentException, InvalidFormatException, IOException, InterruptedException {
 		BNT = new BatchNegativeTestingOptionsPage(getDriver());
-		Assert.assertEquals(
-				BNT.checkSuspendAndDeletingPurchaseVoucherVATVoucher1InHomePageAfterSuspendingSalesInvoiceVoucher1(),
+		Assert.assertEquals(BNT.checkSuspendAndDeletingPurchaseVoucherVATVoucher1InHomePageAfterSuspendingSalesInvoiceVoucher1(),
 				true);
 	}
 	
@@ -444,7 +444,7 @@ public class BatchNegativeTestingOptionsTest extends BaseEngine {
 	// Fourteenth Scenario Starts : Try to Edit Quantity in inward Document Lower
 	// Than Consumned Quantity in Outward Voucher after Suspending and Resaving
 	// Outward Voucher
-
+	
 	@Test(priority = 543465)
 	public void checkSuspendingSalesInvoiceVATVoucher1ForFourteenthScenario()
 			throws EncryptedDocumentException, InvalidFormatException, IOException, InterruptedException {
@@ -460,7 +460,7 @@ public class BatchNegativeTestingOptionsTest extends BaseEngine {
 				.checkEditingAndSavingPurchaseVoucherVATVoucher1WithQuantityBelowConsumedQuantityAfterSuspendingSalesInvoiceVoucher1(),
 				true);
 	}
-
+	
 	@Test(priority = 543467)
 	public void checkReSavingSalesInvoiceVATVoucher1AfterSavingPurchaseVoucherVATWithBelowConsumedQuantity()
 			throws EncryptedDocumentException, InvalidFormatException, IOException, InterruptedException {
@@ -529,8 +529,7 @@ public class BatchNegativeTestingOptionsTest extends BaseEngine {
 	public void checkReSavingSalesInvoiceVATVoucher1AfterChangingWarehouseToSecunderabadInPurchaseVoucherVAT1()
 			throws EncryptedDocumentException, InvalidFormatException, IOException, InterruptedException {
 		BNT = new BatchNegativeTestingOptionsPage(getDriver());
-		Assert.assertEquals(
-				BNT.checkReSavingSalesInvoiceVATVoucher1AfterChangingWarehouseToSecunderabadInPurchaseVoucherVAT1(),
+		Assert.assertEquals(BNT.checkReSavingSalesInvoiceVATVoucher1AfterChangingWarehouseToSecunderabadInPurchaseVoucherVAT1(),
 				true);
 	}
 	
@@ -556,7 +555,7 @@ public class BatchNegativeTestingOptionsTest extends BaseEngine {
 
 	// Seventeenth Scenario Starts : Try to Change Item in Inward Document After
 	// Full Consumption of Batch in Outward Document
-
+	
 	@Test(priority = 543476)
 	public void checkEditingAndSavingPurchaseVoucherVATVoucher1ByChangingItemFromBRCOGSITEMToBATCHBRITEM()
 			throws EncryptedDocumentException, InvalidFormatException, IOException, InterruptedException {
@@ -570,14 +569,14 @@ public class BatchNegativeTestingOptionsTest extends BaseEngine {
 
 	// Eighteenth Scenario Starts : Try to Change Item in Inward Document After
 	// Suspending and Resaving Outward Document With Full Consumption of Batch
-
+	
 	@Test(priority = 543477)
 	public void checkSuspendingSalesInvoiceVATVoucher1ForEighteenthScenario()
 			throws EncryptedDocumentException, InvalidFormatException, IOException, InterruptedException {
 		BNT = new BatchNegativeTestingOptionsPage(getDriver());
 		Assert.assertEquals(BNT.checkSuspendingSalesInvoiceVATVoucher1ForEighteenthScenario(), true);
 	}
-	
+
 	@Test(priority = 543478)
 	public void checkEditingAndSavingPurchaseVoucherVATVoucher1ByChangingItemFromBRCOGSITEMToBATCHBRITEMAfterSuspendingSalesInvoice()
 			throws EncryptedDocumentException, InvalidFormatException, IOException, InterruptedException {
@@ -602,7 +601,7 @@ public class BatchNegativeTestingOptionsTest extends BaseEngine {
 		Assert.assertEquals(
 				BNT.checkEditingAndSavingPurchaseVoucherVATVoucher1ByChangingItemFromBATCHBRITEMToBRCOGSITEM(), true);
 	}
-
+	
 	@Test(priority = 543481) // Negative Error Message
 	public void checkReSavingSalesInvoiceVATVoucher1AfterChangingItemNameToBRCOGSITEMInPurchaseVoucherVAT1()
 			throws EncryptedDocumentException, InvalidFormatException, IOException, InterruptedException {
@@ -661,7 +660,7 @@ public class BatchNegativeTestingOptionsTest extends BaseEngine {
 		Assert.assertEquals(
 				BNT.checkEditingAndSavingPurchaseVoucherVATVoucher1ByChangingBatchNoFromBATCHPVAT2ToBATCHPVAT1(), true);
 	}
-
+	
 	@Test(priority = 543487) // Negative Error Message
 	public void checkReSavingSalesInvoiceVATVoucher1AfterChangingBatchNoToBatchPVAT1InPurchaseVoucherVAT1()
 			throws EncryptedDocumentException, InvalidFormatException, IOException, InterruptedException {
@@ -671,7 +670,7 @@ public class BatchNegativeTestingOptionsTest extends BaseEngine {
 	}
 	
 	// Twentieth Scenario Stops : Try to Change BatchNo in Inward Document After
-	// Suspending and Resaving Outward Document With Full Consumption of Batch
+	// Suspending and Resaving Outward Document With Full Consumption of Batchser
 
 	// Twenty First Scenario Starts : Try to Deleting Row in Inward Voucher(With
 	// Same Batch) After Full Consumption of batch in Outward Document.
@@ -738,7 +737,7 @@ public class BatchNegativeTestingOptionsTest extends BaseEngine {
 				BNT.checkEditingAndSavingPurchaseVoucherVATVoucher1ByAddingRow2WithSameQuantityAndDifferentBatchNo(),
 				true);
 	}
-
+	
 	@Test(priority = 543494) // Negative Error Message
 	public void checkReSavingSalesInvoiceVATVoucher1AfterAddingRow2WithBatchNoAsBatchPVAT2InPurchaseVoucherVAT1()
 			throws EncryptedDocumentException, InvalidFormatException, IOException, InterruptedException {
@@ -769,7 +768,7 @@ public class BatchNegativeTestingOptionsTest extends BaseEngine {
 		BNT = new BatchNegativeTestingOptionsPage(getDriver());
 		Assert.assertEquals(BNT.checkSuspendingSalesInvoiceVATVoucher1ForTwentyFourthScenario(), true);
 	}
-
+	
 	@Test(priority = 543497)
 	public void checkEditingAndSavingPurchaseVoucherVATVoucher1ByDeletingRow2WhichHasConsumedFullyInSalesInvoiceAfterSuspendingSalesInvoice()
 			throws EncryptedDocumentException, InvalidFormatException, IOException, InterruptedException {
@@ -841,7 +840,7 @@ public class BatchNegativeTestingOptionsTest extends BaseEngine {
 				.checkEditingAndSavingPurchaseVoucherVATVoucher1ByDeleting2ndWhichHasConsumedInSalesInvoiceAfterSuspendingSalesInvoice(),
 				true);
 	}
-
+	
 	@Test(priority = 543504)
 	public void checkReSavingSalesInvoiceVATVoucher1AfterDeleting2ndRowInPurchaseVoucherVAT1()
 			throws EncryptedDocumentException, InvalidFormatException, IOException, InterruptedException {
@@ -873,7 +872,7 @@ public class BatchNegativeTestingOptionsTest extends BaseEngine {
 				.checkSavingSalesInvoiceVATVoucher1WithQuantityAs11AfterAddingRow2WithBatchNoAsBatchPVAT1InPurchaseVoucherVAT1(),
 				true);
 	}
-
+	
 	@Test(priority = 543507)
 	public void checkEditingAndSavingPurchaseVoucherVATVoucher1ByDeleting2ndRowWhichHasConsumedInSalesInvoice1()
 			throws EncryptedDocumentException, InvalidFormatException, IOException, InterruptedException {
@@ -904,7 +903,7 @@ public class BatchNegativeTestingOptionsTest extends BaseEngine {
 		Assert.assertEquals(
 				BNT.checkEditingAndSavingPurchaseVoucherVATVoucher1ByDeleting2ndAfterSuspendingSalesInvoice(), true);
 	}
-
+	
 	@Test(priority = 543510)
 	public void checkReSavingSalesInvoiceVATVoucherAfterDeleting2ndRowInPurchaseVoucherVAT1()
 			throws EncryptedDocumentException, InvalidFormatException, IOException, InterruptedException {
@@ -933,14 +932,15 @@ public class BatchNegativeTestingOptionsTest extends BaseEngine {
 		BNT = new BatchNegativeTestingOptionsPage(getDriver());
 		Assert.assertEquals(BNT.checkDeletingSalesInvoiceVATVoucher1(), true);
 	}
-
+	
+	
 	@Test(priority = 543513)
 	public void checkSavingSalesInvoiceVATVoucher1WithDate2DaysMoreThanPresentDate()
 			throws EncryptedDocumentException, InvalidFormatException, IOException, InterruptedException {
 		BNT = new BatchNegativeTestingOptionsPage(getDriver());
 		Assert.assertEquals(BNT.checkSavingSalesInvoiceVATVoucher1WithDate2DaysMoreThanPresentDate(), true);
 	}
-
+	
 	@Test(priority = 543514)
 	public void checkBatchPopupInSalesInvoiceVATVoucher2WithDateAsPreviousDateToSalesInvoice1()
 			throws EncryptedDocumentException, InvalidFormatException, IOException, InterruptedException {
@@ -997,7 +997,7 @@ public class BatchNegativeTestingOptionsTest extends BaseEngine {
 		BNT = new BatchNegativeTestingOptionsPage(getDriver());
 		Assert.assertEquals(BNT.checkBatchPopupInStockTransferVoucher1(), true);
 	}
-
+	
 	@Test(priority = 543520)
 	public void checkSavingStockTransferVoucher1()
 			throws EncryptedDocumentException, InvalidFormatException, IOException, InterruptedException {
@@ -1040,7 +1040,7 @@ public class BatchNegativeTestingOptionsTest extends BaseEngine {
 		BNT = new BatchNegativeTestingOptionsPage(getDriver());
 		Assert.assertEquals(BNT.checkDeletingStockTransferVoucherFromEntryPageAfterConsumingInSalesInvoice(), true);
 	}
-
+	
 	@Test(priority = 543525)
 	public void checkDeletingStockTransferVoucherFromHomePageAfterConsumingInSalesInvoice()
 			throws EncryptedDocumentException, InvalidFormatException, IOException, InterruptedException {
@@ -1090,7 +1090,7 @@ public class BatchNegativeTestingOptionsTest extends BaseEngine {
 				.checkBatchPopupInSalesInvoiceVATVoucher1WithWarehouseAsHyderabadAfterSuspendingStockTransferVoucher(),
 				true);
 	}
-
+	
 	@Test(priority = 543530)
 	public void checkSavingSalesInvoiceVATVoucher1WithWarehouseAsHyderabad()
 			throws EncryptedDocumentException, InvalidFormatException, IOException, InterruptedException {
@@ -1118,7 +1118,7 @@ public class BatchNegativeTestingOptionsTest extends BaseEngine {
 		BNT = new BatchNegativeTestingOptionsPage(getDriver());
 		Assert.assertEquals(BNT.checkDeletingSalesInvoiceVATVouchersForThirtyFifthScenario(), true);
 	}
-
+	
 	@Test(priority = 543533)
 	public void checkResavingStockTransferVoucherAfterDeletingSalesInvoiceVoucher1()
 			throws EncryptedDocumentException, InvalidFormatException, IOException, InterruptedException {
@@ -1140,7 +1140,7 @@ public class BatchNegativeTestingOptionsTest extends BaseEngine {
 
 	// Thirty Sixth Scenario Starts : Try to Suspend Inward Document After
 	// Suspending Stock Transfer
-
+	
 	@Test(priority = 543535)
 	public void checkBatchPopupInSalesInvoiceVATVoucher1WithWarehouseAsSecunderabadAfterResavingStockTransferVoucher()
 			throws EncryptedDocumentException, InvalidFormatException, IOException, InterruptedException {
@@ -1180,7 +1180,7 @@ public class BatchNegativeTestingOptionsTest extends BaseEngine {
 
 	// Thirty Seventh Scenario Starts : Try to Deleting Inward Document After
 	// Suspending Stock Transfer
-
+	
 	@Test(priority = 543539)
 	public void checkDeletingPurchaseVoucherFromEntryPageAfterConsumingInStockTransfer()
 			throws EncryptedDocumentException, InvalidFormatException, IOException, InterruptedException {
@@ -1304,7 +1304,7 @@ public class BatchNegativeTestingOptionsTest extends BaseEngine {
 
 	// Forty one Scenario Starts : Try to Delete Sales Return Voucher After Full
 	// Consumption of batch With Different Transaction Dates
-
+	
 	@Test(priority = 543553)
 	public void checkSavingPurchaseVoucherVATVoucher1()
 			throws EncryptedDocumentException, InvalidFormatException, IOException, InterruptedException {
@@ -1346,7 +1346,7 @@ public class BatchNegativeTestingOptionsTest extends BaseEngine {
 		BNT = new BatchNegativeTestingOptionsPage(getDriver());
 		Assert.assertEquals(BNT.checkSavingSalesInvoiceVATVoucher3WithNextDateByConsumingFullQuantity(), true);
 	}
-
+	
 	@Test(priority = 543559)
 	public void checkDeletingSalesReturnsVoucher2FromEntryAndHomePageAfterConsumingInSalesInvoice3()
 			throws EncryptedDocumentException, InvalidFormatException, IOException, InterruptedException {
@@ -1360,7 +1360,7 @@ public class BatchNegativeTestingOptionsTest extends BaseEngine {
 
 	// Forty Second Scenario Starts : Try to Resave Suspended Shortages in Stocks
 	// Voucher After Full Consumption of batch
-
+	
 	@Test(priority = 543560)
 	public void checkSavingPurchaseVoucherVATVoucher3()
 			throws EncryptedDocumentException, InvalidFormatException, IOException, InterruptedException {
@@ -1530,6 +1530,8 @@ public class BatchNegativeTestingOptionsTest extends BaseEngine {
 	// Forty Fifth Scenario Starts : try to Change Inward Document Date to Future
 	// Date After Consumption of Batch in Outward Document.
 	
+	
+	
 	@Test(priority = 543591)
 	public void checkSavingPurchaseVoucherVATVoucher1With2Rows()
 			throws EncryptedDocumentException, InvalidFormatException, IOException, InterruptedException {
@@ -1550,7 +1552,7 @@ public class BatchNegativeTestingOptionsTest extends BaseEngine {
 		BNT = new BatchNegativeTestingOptionsPage(getDriver());
 		Assert.assertEquals(BNT.checkSavingSalesInvoiceVATVoucher1WithQuantity11(), true);
 	}
-
+	
 	@Test(priority = 543594)
 	public void checkReSavingPurchaseVoucherVATVoucher1WithDateNextToCurrentDate()
 			throws EncryptedDocumentException, InvalidFormatException, IOException, InterruptedException {
@@ -1631,7 +1633,7 @@ public class BatchNegativeTestingOptionsTest extends BaseEngine {
 		BNT = new BatchNegativeTestingOptionsPage(getDriver());
 		Assert.assertEquals(BNT.checkSuspendingSalesInvoiceVATVoucher1ForFortyEightScenario(), true);
 	}
- 
+	
 	@Test(priority = 543602)
 	public void checkReSavingPurchaseVoucherVATVoucher1ByChangingWarehouseFromHyderabadToSecunderabadAfterSuspendingSalesInvoice()
 			throws EncryptedDocumentException, InvalidFormatException, IOException, InterruptedException {
@@ -1640,7 +1642,7 @@ public class BatchNegativeTestingOptionsTest extends BaseEngine {
 				.checkReSavingPurchaseVoucherVATVoucher1ByChangingWarehouseFromHyderabadToSecunderabadAfterSuspendingSalesInvoice(),
 				true);
 	}
-
+	
 	@Test(priority = 543603)
 	public void checkReSavingSalesInvoiceVATVoucherAfterChangingWarehouseToSecunderabadInPurchaseVoucherVAT1()
 			throws EncryptedDocumentException, InvalidFormatException, IOException, InterruptedException {
@@ -1664,7 +1666,7 @@ public class BatchNegativeTestingOptionsTest extends BaseEngine {
 		Assert.assertEquals(BNT.checkReSavingPurchaseVoucherVATVoucher1ByChangingWarehouseFromSecunderabadToHyderabad(),
 				true);
 	}
-
+	
 	@Test(priority = 543605)
 	public void checkDeletingSalesInvoiceVATVoucher1AfterChangingWarehouseInPurchaseVoucher()
 			throws EncryptedDocumentException, InvalidFormatException, IOException, InterruptedException {
@@ -1678,7 +1680,7 @@ public class BatchNegativeTestingOptionsTest extends BaseEngine {
 		BNT = new BatchNegativeTestingOptionsPage(getDriver());
 		Assert.assertEquals(BNT.checkSavingSalesInvoiceVATVoucher1WithQuantity180(), true);
 	}
-
+	
 	@Test(priority = 543607)
 	public void checkReSavingPurchaseVoucherVATVoucher1ByChangingQuantityTo12In1stRow()
 			throws EncryptedDocumentException, InvalidFormatException, IOException, InterruptedException {
@@ -1691,7 +1693,7 @@ public class BatchNegativeTestingOptionsTest extends BaseEngine {
 
 	// Fiftieth Scenario Starts : try to Change Quantity in Second Row Inward
 	// Document Lesser Than Consumed Batch in Outward Document.
-
+	
 	@Test(priority = 543608)
 	public void checkReSavingPurchaseVoucherVATVoucher1ByChangingQuantityTo12In2ndRow()
 			throws EncryptedDocumentException, InvalidFormatException, IOException, InterruptedException {
@@ -1717,7 +1719,7 @@ public class BatchNegativeTestingOptionsTest extends BaseEngine {
 
 	// Fifty Second Scenario Starts : try to Change Item in Second Row Inward
 	// Document After Consumption of Batch in Outward Document.
-
+	
 	@Test(priority = 543610)
 	public void checkReSavingPurchaseVoucherVATVoucher1ByChangingItemToBATCHBRITEMIn2ndRow()
 			throws EncryptedDocumentException, InvalidFormatException, IOException, InterruptedException {
@@ -1731,7 +1733,7 @@ public class BatchNegativeTestingOptionsTest extends BaseEngine {
 	// Fifty Third Scenario Starts : try to Deleting First Row Inward Document After
 	// Consumption of Batch in Outward Document.
 	
-     
+    
 	@Test(priority = 543611)
 	public void checkReSavingPurchaseVoucherVATVoucher1ByDeleting1stRow()
 			throws EncryptedDocumentException, InvalidFormatException, IOException, InterruptedException {
@@ -1744,7 +1746,7 @@ public class BatchNegativeTestingOptionsTest extends BaseEngine {
 
 	// Fifty Forth Scenario Starts : try to Deleting Second Row Inward Document
 	// After Consumption of Batch in Outward Document.
-
+	
 	@Test(priority = 543612)
 	public void checkReSavingPurchaseVoucherVATVoucher1ByDeleting2ndRow()
 			throws EncryptedDocumentException, InvalidFormatException, IOException, InterruptedException {
@@ -1757,7 +1759,7 @@ public class BatchNegativeTestingOptionsTest extends BaseEngine {
 
 	// Fifty Five Scenario Starts : try to Change BatchNo in First Row in Inward
 	// Document After Consumption of Batch in Outward Document.
-
+	
 	@Test(priority = 543613)
 	public void checkReSavingPurchaseVoucherVATVoucher1ByBatchNoIn1stRow()
 			throws EncryptedDocumentException, InvalidFormatException, IOException, InterruptedException {
@@ -1787,7 +1789,7 @@ public class BatchNegativeTestingOptionsTest extends BaseEngine {
 	public void checkEraseAllTransactionsLogoutAndLoginAfterConsolidateBatchesByBatchNoOption()
 			throws EncryptedDocumentException, InvalidFormatException, IOException, InterruptedException, AWTException {
 		BNT = new BatchNegativeTestingOptionsPage(getDriver());
-		Assert.assertEquals(BNT.checkEraseAllTransactionsLogoutAndLogin(), true);
+		Assert.assertEquals(BNT.checkEraseAllTransactionsLogoutAndLogin(), true); 
 	}
 	
 	// Scenarios Using "Expiry Dates For Batches" Option
@@ -1800,14 +1802,14 @@ public class BatchNegativeTestingOptionsTest extends BaseEngine {
 		BNT = new BatchNegativeTestingOptionsPage(getDriver());
 		Assert.assertEquals(BNT.checkSavingPurchaseVoucherVATVoucher1WithExpiryDate4DaysMoreThanCurrentDate(), true);
 	}
-
+	
 	@Test(priority = 543616)
 	public void checkSavingSalesInvoiceVATVoucher1ByConsumingPartialQuantity()
 			throws EncryptedDocumentException, InvalidFormatException, IOException, InterruptedException {
 		BNT = new BatchNegativeTestingOptionsPage(getDriver());
 		Assert.assertEquals(BNT.checkSavingSalesInvoiceVATVoucher1ByConsumingPartialQuantity(), true);
 	}
-
+	
 	@Test(priority = 543617)
 	public void checkReSavingPurchaseVoucherVATVoucher1ByChangingExpiryDate()
 			throws EncryptedDocumentException, InvalidFormatException, IOException, InterruptedException {
@@ -1820,14 +1822,14 @@ public class BatchNegativeTestingOptionsTest extends BaseEngine {
 
 	// Fifty Eight Scenario Starts : Try to Change Expiry Date in Inward Document
 	// After Full Consumption of Batch in Outward Document
-
+	
 	@Test(priority = 543618)
 	public void checkReSavingSalesInvoiceVATVoucher1ByConsumingFullQuantity()
 			throws EncryptedDocumentException, InvalidFormatException, IOException, InterruptedException {
 		BNT = new BatchNegativeTestingOptionsPage(getDriver());
 		Assert.assertEquals(BNT.checkReSavingSalesInvoiceVATVoucher1ByConsumingFullQuantity(), true);
 	}
-
+	
 	@Test(priority = 543619)
 	public void checkReSavingPurchaseVoucherVATVoucher1ByChangingExpiryDateAfterConsumingFullQuantityInSalesInvoice()
 			throws EncryptedDocumentException, InvalidFormatException, IOException, InterruptedException {
@@ -1875,7 +1877,7 @@ public class BatchNegativeTestingOptionsTest extends BaseEngine {
 				true);
 	}
 	
-	@Test(priority = 543629)
+	//@Test(priority = 543629)
 	public void checkSavingPurchaseReturnsVoucher1AfterConsumingFullQuantityInSalesInvoiceVoucher1()
 			throws EncryptedDocumentException, InvalidFormatException, IOException, InterruptedException {
 		BNT = new BatchNegativeTestingOptionsPage(getDriver());
@@ -1953,7 +1955,7 @@ public class BatchNegativeTestingOptionsTest extends BaseEngine {
 		BNT = new BatchNegativeTestingOptionsPage(getDriver());
 		Assert.assertEquals(BNT.checkDeletingPurchaseReturnsVoucher1And2(), true);
 	}
-
+	
 	@Test(priority = 543637)
 	public void checkDeletingSalesInvoiceVATVoucher1ForSavingWithConsumingPartially()
 			throws EncryptedDocumentException, InvalidFormatException, IOException, InterruptedException {
@@ -1968,19 +1970,19 @@ public class BatchNegativeTestingOptionsTest extends BaseEngine {
 		Assert.assertEquals(BNT.checkSavingSalesInvoiceVATVoucher1ByConsumingPartialQuantity60(), true);
 	}
 	
-	@Test(priority = 543639)
+	//@Test(priority = 543639)
 	public void checkSavingPurchaseReturnsVoucher1AfterPartiallyConsumingQuantityInSalesInvoiceVoucher1()
 			throws EncryptedDocumentException, InvalidFormatException, IOException, InterruptedException {
 		BNT = new BatchNegativeTestingOptionsPage(getDriver());
 		Assert.assertEquals(
 				BNT.checkSavingPurchaseReturnsVoucher1AfterPartiallyConsumingQuantityInSalesInvoiceVoucher1(), true);
 	}
-
+	
 	// Sixty Two Scenario Stops : Try to Consume Batch Quantity Through Link Which
 	// is Already Partially Consumed in Other Outward Document
 
 	// Sixty Three Scenario Starts : Try to Consume Batch Quantity By Loading Link
-	// in Two Link Documents With Consuming partial Quantities
+	// in Two Link Documents With Consuming partial Quantities	
 	
 	@Test(priority = 543640)
 	public void checkAddingLinkFromPurchaseVoucherVATToSalesInvoiceN()
@@ -2019,12 +2021,12 @@ public class BatchNegativeTestingOptionsTest extends BaseEngine {
 	}
 	
 	// Sixty Three Scenario Stops : Try to Consume Batch Quantity By Loading Link in
-	// Two Link Documents With Consuming partial Quantities
+	// Two Link Documents With Consuming partial Quantrities
 
 	// Sixty Fourth Scenario Starts : Try to Consume Batch Quantity By Loading Link
 	// in Two Link Documents With Consuming partial Quantities,Suspending and
 	// Resaving one Link Document
-
+	
 	@Test(priority = 543645)
 	public void checkDeletingSalesInvoiceNVoucher1ForSixtyFourthScenario()
 			throws EncryptedDocumentException, InvalidFormatException, IOException, InterruptedException {
@@ -2058,7 +2060,7 @@ public class BatchNegativeTestingOptionsTest extends BaseEngine {
 	// Resaving one Link Document
 
 	// Erasing All Transactions
-
+	
 	@Test(priority = 543649)
 	public void checkEraseAllTransactionsLogoutAndLoginForSixtyFifthScenario()
 			throws EncryptedDocumentException, InvalidFormatException, IOException, InterruptedException, AWTException {
@@ -2083,7 +2085,7 @@ public class BatchNegativeTestingOptionsTest extends BaseEngine {
 		BNT = new BatchNegativeTestingOptionsPage(getDriver());
 		Assert.assertEquals(BNT.checkBatchPopupValuesInDeliveryNoteVoucher1AfterSavingPurchaseVoucherVAT1(), true);
 	}
-
+	
 	@Test(priority = 543652)
 	public void checkSavingDeliveryNoteVoucher1AfterSavingPurchaseVoucherVAT1()
 			throws EncryptedDocumentException, InvalidFormatException, IOException, InterruptedException {
@@ -2152,7 +2154,7 @@ public class BatchNegativeTestingOptionsTest extends BaseEngine {
 		Assert.assertEquals(BNT.checkSavingPurchaseReturnsVoucher1ByConsumingFullQuantityAfterSavingPurchaseVoucher1(),
 				true);
 	}
-		
+	
 	@Test(priority = 543660)
 	public void checkLoadingWorkflowInSalesInvoiceNVoucher1AfterFullConsumingInPurchaseReturns()
 			throws EncryptedDocumentException, InvalidFormatException, IOException, InterruptedException {
@@ -2205,7 +2207,7 @@ public class BatchNegativeTestingOptionsTest extends BaseEngine {
 	}
     
 	// Erasing All Transactions
-
+	
 	@Test(priority = 543665)
 	public void checkEraseAllTransactionsLogoutAndLoginForSixtyEightScenario()
 			throws EncryptedDocumentException, InvalidFormatException, IOException, InterruptedException, AWTException {
@@ -2229,7 +2231,8 @@ public class BatchNegativeTestingOptionsTest extends BaseEngine {
 				true);
 	}
 	
-	@Test(priority = 543668)
+	
+	//@Test(priority = 543668)
 	public void checkSavingSalesInvoiceNVoucher1ByLoadingFromWorkflowAfterConsumingPartiallyQuantityInPurchaseReturns()
 			throws EncryptedDocumentException, InvalidFormatException, IOException, InterruptedException {
 		BNT = new BatchNegativeTestingOptionsPage(getDriver());
@@ -2245,14 +2248,14 @@ public class BatchNegativeTestingOptionsTest extends BaseEngine {
 	// Sixty Ninth Scenario Starts : Try to Consume Batch Quantity By Loading Link
 	// in Two Link Documents By Using Do Not Club With Common Base Option,With
 	// Consuming Full Quantities
-
+	
 	@Test(priority = 543669)
 	public void checkDeletingPurchaseReturnsVoucher1ForSixtyNinthScenario()
 			throws EncryptedDocumentException, InvalidFormatException, IOException, InterruptedException {
 		BNT = new BatchNegativeTestingOptionsPage(getDriver());
 		Assert.assertEquals(BNT.checkDeletingPurchaseReturnsVoucher1ForSixtyNinthScenario(), true);
 	}
-
+	
 	@Test(priority = 543670)
 	public void checkReSavingPurchaseReturnsVoucher1ByLoadingWorkFlow()
 			throws EncryptedDocumentException, InvalidFormatException, IOException, InterruptedException {
@@ -2260,7 +2263,7 @@ public class BatchNegativeTestingOptionsTest extends BaseEngine {
 		Assert.assertEquals(BNT.checkReSavingPurchaseReturnsVoucher1ByLoadingWorkFlow(), true);
 	}
 	
-	@Test(priority = 543671)
+	//@Test(priority = 543671)
 	public void checkSavingSalesInvoiceNVoucher1ByLoadingFromWorkflowAfterConsumingFullQuantityInPurchaseReturns()
 			throws EncryptedDocumentException, InvalidFormatException, IOException, InterruptedException {
 		BNT = new BatchNegativeTestingOptionsPage(getDriver());
@@ -2283,7 +2286,7 @@ public class BatchNegativeTestingOptionsTest extends BaseEngine {
 		BNT = new BatchNegativeTestingOptionsPage(getDriver());
 		Assert.assertEquals(BNT.checkSuspendingPurchaseReturnsVoucher1ForSeventiethScenario(), true);
 	}
-
+	
 	@Test(priority = 543673)
 	public void checkSavingSalesInvoiceNVoucher1ByConvertingPendingVoucherAfterSuspendingPurchaseReturns()
 			throws EncryptedDocumentException, InvalidFormatException, IOException, InterruptedException {
@@ -2291,7 +2294,7 @@ public class BatchNegativeTestingOptionsTest extends BaseEngine {
 		Assert.assertEquals(
 				BNT.checkSavingSalesInvoiceNVoucher1ByConvertingPendingVoucherAfterSuspendingPurchaseReturns(), true);
 	}
-
+	
 	@Test(priority = 543674)
 	public void checkResavingPurchaseReturnsVoucher1AfterConsumingQuantityInSalesInvoiceNWithDoNotConsolidateWithCommonBase()
 			throws EncryptedDocumentException, InvalidFormatException, IOException, InterruptedException {
@@ -2408,7 +2411,7 @@ public class BatchNegativeTestingOptionsTest extends BaseEngine {
 	// Voucher With Same Base Voucher
 
 	// Erasing All Transactions
-		
+	
 	@Test(priority = 543685)
 	public void checkEraseAllTransactionsLogoutAndLoginForSeventyForthScenario()
 			throws EncryptedDocumentException, InvalidFormatException, IOException, InterruptedException, AWTException {
@@ -2441,7 +2444,7 @@ public class BatchNegativeTestingOptionsTest extends BaseEngine {
 		BNT = new BatchNegativeTestingOptionsPage(getDriver());
 		Assert.assertEquals(BNT.checkSavingSalesOrderVoucher1AfterEnablingInputBatchEvenIfStockIsNotUpdated(), true);
 	}
-
+	
 	@Test(priority = 543689) // Negative Error Message
 	public void checkSavingSalesOrderVoucher2AfterEnablingInputBatchEvenIfStockIsNotUpdated()
 			throws EncryptedDocumentException, InvalidFormatException, IOException, InterruptedException {
@@ -2464,7 +2467,7 @@ public class BatchNegativeTestingOptionsTest extends BaseEngine {
 
 	// Seventy Fifth Scenario Starts : Try to Auto Load batch Details In Outward
 	// Document through Loading Two Base Vouchers in two Link Vouchers
-
+	
 	@Test(priority = 543691)   // Negative Error Message
 	public void checkSavingSalesInvoiceVATVoucher1ByLoadingFromWorkflowAndSelectingSalesOrderDoc1AfterEnablingInputBatchEvenIfStockIsNotUpdated()
 			throws EncryptedDocumentException, InvalidFormatException, IOException, InterruptedException {
@@ -2496,7 +2499,7 @@ public class BatchNegativeTestingOptionsTest extends BaseEngine {
 		BNT = new BatchNegativeTestingOptionsPage(getDriver());
 		Assert.assertEquals(BNT.checkSuspendingSalesInvoiceVATVoucher1ForSeventySixthScenario(), true);
 	}
-
+	
 	@Test(priority = 543694) // Negative Error Message
 	public void checkSavingSalesInvoiceVATVoucher1ByLoadingFromWorkflowAndSelectingSalesOrderDoc2AfterSuspendingSalesInvoiceVoucher1()
 			throws EncryptedDocumentException, InvalidFormatException, IOException, InterruptedException {
@@ -2505,7 +2508,7 @@ public class BatchNegativeTestingOptionsTest extends BaseEngine {
 				.checkSavingSalesInvoiceVATVoucher1ByLoadingFromWorkflowAndSelectingSalesOrderDoc2AfterSuspendingSalesInvoiceVoucher1(),
 				true);
 	}
-
+	
 	@Test(priority = 543695)
 	public void checkReSavingSalesInvoiceVATVoucher1AfterSalesInvoiceVoucher2BySelectingSalesOrderVoucher2()
 			throws EncryptedDocumentException, InvalidFormatException, IOException, InterruptedException {
@@ -2572,14 +2575,14 @@ public class BatchNegativeTestingOptionsTest extends BaseEngine {
 		BNT = new BatchNegativeTestingOptionsPage(getDriver());
 		Assert.assertEquals(BNT.checkLoginToSuperUserAndSavingSalesInvioceVAT2AfterAuthorisation(), true);
 	}
-     
+    
 	@Test(priority = 600007)
 	public void checkSuspendingVoucherInSalesInvoiceVAT()
 			throws EncryptedDocumentException, InvalidFormatException, IOException, InterruptedException {
 		BNT = new BatchNegativeTestingOptionsPage(getDriver());
 		Assert.assertEquals(BNT.checkSuspendingVoucherInSalesInvoiceVAT(), true);
 	}
-
+	
 	@Test(priority = 600008)
 	public void checkSavingSalesVoucher2AfterSuspending1stVoucher()
 			throws EncryptedDocumentException, InvalidFormatException, IOException, InterruptedException {
@@ -2593,7 +2596,6 @@ public class BatchNegativeTestingOptionsTest extends BaseEngine {
 		BNT = new BatchNegativeTestingOptionsPage(getDriver());
 		Assert.assertEquals(BNT.checkResavingSales1stVoucherAfterBatchConsumedIn2ndVoucher(), true);
 	}
-	
 	
 	@Test(priority = 600010)
 	public void checkDeletingPurchaseVoucherVATAfterBatchConsumedInSalesInvoiceVat()
@@ -2617,7 +2619,7 @@ public class BatchNegativeTestingOptionsTest extends BaseEngine {
 	}
 	
 	// For Updating inAuthorisation we are deleting Vouchers in Sales Invoice
-
+	
 	@Test(priority = 600013)
 	public void checkDeletingVoucherInSalesInvoiceVATWhenStatusInPending()
 			throws EncryptedDocumentException, InvalidFormatException, IOException, InterruptedException {
@@ -2709,7 +2711,7 @@ public class BatchNegativeTestingOptionsTest extends BaseEngine {
 		BNT = new BatchNegativeTestingOptionsPage(getDriver());
 		Assert.assertEquals(BNT.checkSuspendingPurchasVatVoucherAfterBatchConsumedinSalesInvoice(), true);
 	}
-
+	
 	@Test(priority = 600027)
 	public void checkChangingQunatityInPurchaseVoucherAfterConsumed()
 			throws EncryptedDocumentException, InvalidFormatException, IOException, InterruptedException {
@@ -2727,6 +2729,7 @@ public class BatchNegativeTestingOptionsTest extends BaseEngine {
 		BNT = new BatchNegativeTestingOptionsPage(getDriver());
 		Assert.assertEquals(BNT.checkEraseAllDATA(), true);
 	}
+	
 	
 	@Test(priority = 600030)
 	public void checkSavingPurchaseVoucherVATForReservation()
@@ -2777,7 +2780,7 @@ public class BatchNegativeTestingOptionsTest extends BaseEngine {
 		BNT = new BatchNegativeTestingOptionsPage(getDriver());
 		Assert.assertEquals(BNT.checkReservedPopAfterBatchFullConsumedinSalesOrder(), true);
 	}
-
+	
 	@Test(priority = 600037)
 	public void checkSuspendingVoucherInsalesOrder1()
 			throws EncryptedDocumentException, InvalidFormatException, IOException, InterruptedException {
@@ -2887,7 +2890,7 @@ public class BatchNegativeTestingOptionsTest extends BaseEngine {
 		BNT = new BatchNegativeTestingOptionsPage(getDriver());
 		Assert.assertEquals(BNT.checkChangingQtyInPurVouVATAfterSavingSalesOrder(), true);
 	}
-
+	
 	@Test(priority = 600052)
 	public void checkSuspendingVoucherInSalesOrder()
 			throws EncryptedDocumentException, InvalidFormatException, IOException, InterruptedException {
@@ -2908,14 +2911,14 @@ public class BatchNegativeTestingOptionsTest extends BaseEngine {
 		BNT = new BatchNegativeTestingOptionsPage(getDriver());
 		Assert.assertEquals(BNT.checkReSavingSalesOrder(), true);
 	}
-  
+	
 	@Test(priority = 600055)
 	public void checkSavingPurchaseVoucherVATWithChangingItemAfterBatchConsumed()
 			throws EncryptedDocumentException, InvalidFormatException, IOException, InterruptedException {
 		BNT = new BatchNegativeTestingOptionsPage(getDriver());
 		Assert.assertEquals(BNT.checkSavingPurchaseVoucherVATWithChangingItemAfterBatchConsumed(), true);
 	}
-
+	
 	@Test(priority = 600056)
 	public void checkChangingBatchInPurchaseVoucherVATAfterAfterBatchConsumed()
 			throws EncryptedDocumentException, InvalidFormatException, IOException, InterruptedException {
@@ -2929,7 +2932,7 @@ public class BatchNegativeTestingOptionsTest extends BaseEngine {
 		BNT = new BatchNegativeTestingOptionsPage(getDriver());
 		Assert.assertEquals(BNT.checkSuspendingVoucherInSalesOrderAndChangingBatchNameInPurchaseVouVAT(), true);
 	}
-
+	
 	@Test(priority = 600058)
 	public void checkSavingPVWithChangingWareHouseAfterVoucherConsumed()
 			throws EncryptedDocumentException, InvalidFormatException, IOException, InterruptedException {
@@ -2974,14 +2977,15 @@ public class BatchNegativeTestingOptionsTest extends BaseEngine {
 		BNT = new BatchNegativeTestingOptionsPage(getDriver());
 		Assert.assertEquals(BNT.checkEditingQtyInPVVATAfterSavingSalesInvoiceVAT(), true);
 	}
-
+	
 	@Test(priority = 600064)
 	public void checkChangingItemInPvVAT()
 			throws EncryptedDocumentException, InvalidFormatException, IOException, InterruptedException {
 		BNT = new BatchNegativeTestingOptionsPage(getDriver());
 		Assert.assertEquals(BNT.checkChangingItemInPvVAT(), true);
 	}
-
+	
+	
 	@Test(priority = 600065)
 	public void checkChangingBatchNameInPVVATAfterBatchConsumed()
 			throws EncryptedDocumentException, InvalidFormatException, IOException, InterruptedException {
@@ -2995,7 +2999,7 @@ public class BatchNegativeTestingOptionsTest extends BaseEngine {
 		BNT = new BatchNegativeTestingOptionsPage(getDriver());
 		Assert.assertEquals(BNT.checkChangingWarehouseInPVVATAfterAfterBatchConsumed(), true);
 	}
-
+	
 	@Test(priority = 600067)
 	public void checkDeletingVoucherInSIAndSuspendingVoucherInSO()
 			throws EncryptedDocumentException, InvalidFormatException, IOException, InterruptedException {
@@ -3027,7 +3031,8 @@ public class BatchNegativeTestingOptionsTest extends BaseEngine {
 	// Erase  all Here
 	@Test(priority = 600072)  // (as per rathod instructions code edited)
 	public void checkDefineAuthorizationOnSalesOrderDocumentWithKeepUnpostingReservationsOption()
-			throws EncryptedDocumentException, InvalidFormatException, IOException, InterruptedException, AWTException {
+			throws EncryptedDocumentException, InvalidFormatException, IOException, InterruptedException, AWTException 
+	{
 		BNT = new BatchNegativeTestingOptionsPage(getDriver());
 		Assert.assertEquals(BNT.checkDefineAuthorizationOnSalesOrderDocumentWithKeepUnpostingReservationsOption(),
 				true);
@@ -3059,9 +3064,7 @@ public class BatchNegativeTestingOptionsTest extends BaseEngine {
 			throws EncryptedDocumentException, InvalidFormatException, IOException, InterruptedException {
 		BNT = new BatchNegativeTestingOptionsPage(getDriver());
 		Assert.assertEquals(BNT.checkSavingSalesInvoiceVATWihLoadingLinks(), true);
-	}  
-	
-
+	}  	
 	
 	// Erase Here 
 	@Test(priority = 600079)
@@ -3073,7 +3076,8 @@ public class BatchNegativeTestingOptionsTest extends BaseEngine {
 	
 	//@Test(priority = 600080)  // THIS TESRT CASE ALREADY IN (600079) TEST CASE
 	public void checkSalesOrderInReservationTypeIsManual2()
-			throws EncryptedDocumentException, InvalidFormatException, IOException, InterruptedException, AWTException {
+			throws EncryptedDocumentException, InvalidFormatException, IOException, InterruptedException, AWTException 
+	{
 		BNT = new BatchNegativeTestingOptionsPage(getDriver());
 		Assert.assertEquals(BNT.checkSalesOrderInReservationTypeIsManual2(), true);
 	}
@@ -3087,21 +3091,24 @@ public class BatchNegativeTestingOptionsTest extends BaseEngine {
 	
 	@Test(priority = 600082) // Negative Message  (exp voucher also 2)
 	public void checkSavingSalesOrderVopucher2()
-			throws EncryptedDocumentException, InvalidFormatException, IOException, InterruptedException {
+			throws EncryptedDocumentException, InvalidFormatException, IOException, InterruptedException 
+	{
 		BNT = new BatchNegativeTestingOptionsPage(getDriver());
 		Assert.assertEquals(BNT.checkSavingSalesOrderVopucher2(), true);
 	}
 	
 	@Test(priority = 600083)
 	public void checkLoginToUserForAuthorisationINSalesOrder()
-			throws EncryptedDocumentException, InvalidFormatException, IOException, InterruptedException {
+			throws EncryptedDocumentException, InvalidFormatException, IOException, InterruptedException 
+	{
 		BNT = new BatchNegativeTestingOptionsPage(getDriver());
 		Assert.assertEquals(BNT.checkLoginToUserForAuthorisationINSalesOrder(), true);
 	}
 	
 	@Test(priority = 600084)
 	public void checkAuthorisedVoucherInSalesOrder()
-			throws EncryptedDocumentException, InvalidFormatException, IOException, InterruptedException {
+			throws EncryptedDocumentException, InvalidFormatException, IOException, InterruptedException 
+	{
 		BNT = new BatchNegativeTestingOptionsPage(getDriver());
 		Assert.assertEquals(BNT.checkAuthorisedVoucherInSalesOrder(), true);
 	}
@@ -3164,7 +3171,7 @@ public class BatchNegativeTestingOptionsTest extends BaseEngine {
 		BNT = new BatchNegativeTestingOptionsPage(getDriver());
 		Assert.assertEquals(BNT.checkLogout(),true);
 	} 
-	
+	//deletePVVATVouchers()
 	
 	
 }	

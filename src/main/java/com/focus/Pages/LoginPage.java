@@ -40,6 +40,9 @@ public class LoginPage extends BaseEngine
  {
    excelReader=new ExcelReader(POJOUtility.getExcelPath());
   xlfile=getBaseDir()+"\\src\\main\\resources\\testdata\\FocusTestData.xlsx";
+  
+  
+  
 	
    System.out.println("******************************************************** checkBrowserIsOpen *************************************************************");
 	
@@ -80,10 +83,14 @@ public class LoginPage extends BaseEngine
 	
 	  //String actURLValue=excelReader.getCellData("LoginPage", 6, 6);
 	  
-	 //enterUrl(actURLValue);    
+	 //enterUrl(actURLValue);   
+	
+	//enterUrl("http://localhost/focusxNew#");
 	 
 	
-	enterUrl("http://localhost/FocusX#");                
+	enterUrl("http://localhost/FocusX#");
+	//enterUrl("http://localhost/focus10");
+	//enterUrl("https://focus-qa-133/focusx#");
    
     String actLoginTitle = getDriver().getTitle();
     String expLoginTitle="Focus";

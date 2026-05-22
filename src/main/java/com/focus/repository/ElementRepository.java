@@ -10,7 +10,14 @@ public class ElementRepository {
 	
 	// INVENTORY OPTIONS ELEMENTS
 	
+	@FindBy(xpath="//i[@class='NodeIcon icon-report-1']")
+	public static WebElement cnrBtn;
 	
+	@FindBy(xpath="(//i[@class='icon-edit'])[2]")
+	public static WebElement Level1editBtn;
+	
+	@FindBy(xpath="//a[contains(text(),'User selection')]")
+	public static WebElement userSelectionTab;
 	
 	@FindBy(xpath="//*[@id='idGlobalError']/div/div[2]")
 	public static List<WebElement> errorMessageList;
@@ -69,7 +76,9 @@ public class ElementRepository {
 	public static WebElement mandatoryMsgs;
 
 	// Fields of Company su Home Page
-	@FindBy(xpath = "//*[@id='companyLogo']/parent::a/following-sibling::ul/li[1]")
+	
+	//*[@id='companyLogo']/parent::a/following-sibling::ul/li[1]
+	@FindBy(xpath = "//strong[@class='ms-2']")
 	public static WebElement companyName;
 
 	@FindBy(xpath = "//*[@id='mainHeader_MainLayout']/a/img")
@@ -104,7 +113,7 @@ public class ElementRepository {
 	/*@FindBy(xpath = "//*[@id='dashName']")
 	public static WebElement dashboard;*/
 	
-	@FindBy(xpath="//a[text()='Dashboard']")
+	@FindBy(xpath="//a[text()='  Dashboard']")
 	public static WebElement dashboard;
 
 	@FindBy(xpath = "//ul[@id='ulCompanyDetails_HomePage']")
@@ -217,6 +226,12 @@ public class ElementRepository {
 	// Masters Menu
 	@FindBy(xpath = "//a[@id='1000'][contains(text(),'Masters')]")
 	public static WebElement mastersMenu;
+	
+	@FindBy(xpath = "//a[@id='1000']/span")
+	public static WebElement masterMenu;
+	
+	@FindBy(xpath = "//input[@id='id_header_268435460']")
+	public static WebElement purchaseVoucherN_WarehosueTxt;
 
 	// Accounts
 	@FindBy(xpath = "//a[@id='1104']//span[contains(text(),'Account')]")
@@ -1112,7 +1127,7 @@ public class ElementRepository {
 	@FindBy(xpath = "//input[@id='productQuery']")
 	public static WebElement itemTxt;
 
-	@FindBy(xpath = "//input[@class='FButton-Primary']")
+	@FindBy(xpath = "//input[@value='Get stock details']")
 	public static WebElement getStockBtn;
 
 	@FindBy(xpath = "//*[@id='openingStock']")
@@ -1275,6 +1290,15 @@ public class ElementRepository {
 
 	@FindBy(xpath = "//td[contains(text(), 'FIFO-BIN')]//preceding-sibling::td//label/input")
 	public static WebElement fifoItemCheckBox;
+	
+	@FindBy(xpath = "//td[contains(text(), 'WA-PB')]//preceding-sibling::td//label/input")
+	public static WebElement wapbItemCheckBox;
+	
+	@FindBy(xpath = "//td[contains(text(), 'FIFO-PB')]//preceding-sibling::td//label/input")
+	public static WebElement fifoPbItemCheckBox;
+	
+	@FindBy(xpath = "//td[contains(text(), 'BR-PB')]//preceding-sibling::td//label/input")
+	public static WebElement brPBItemCheckBox;
 
 	@FindBy(xpath = "//td[contains(text(), 'WA-RMA')]//preceding-sibling::td//label/input")
 	public static WebElement rmaItemCheckBox;
@@ -1364,6 +1388,8 @@ public class ElementRepository {
 	public static WebElement stockLedgerFilterWarehouseField4;
 	
 	
+	
+	
 
 	@FindBy(xpath = "(//tr[@id='trRender_10'])[1]/td[9]")
 	public static WebElement stockLedgerRmaItemHydBalanceQty;
@@ -1383,17 +1409,108 @@ public class ElementRepository {
 	@FindBy(xpath = "(//tr[@id='trRender_9'])[1]/td[13]")
 	public static WebElement stockLedgerrmaItemSecAvgRate;
 
-	@FindBy(xpath = "//*[@id='61']")
+	@FindBy(xpath = "//*[@id='61']/span")
 	public static WebElement financialsTransactionMenu;
 
-	@FindBy(xpath = "//*[@id='2007']")
+	@FindBy(xpath = "//*[@id='2007']/span")
 	public static WebElement financialsTransactionsPurchaseMenu;
 
-	@FindBy(xpath = "//*[@id='2014']")
+	@FindBy(xpath = "//*[@id='2014']/span")
 	public static WebElement financialsTransactionsSalesMenu;
 
-	@FindBy(xpath = "//a[@id='2008']")
+	@FindBy(xpath = "//a[@id='2008']/span")
 	public static WebElement PurchasesVoucher;
+	
+	@FindBy(xpath = "//td[text()='54']//..//input")
+	public static WebElement PurchasesVoucherNo54;
+	
+	@FindBy(xpath = "//td[text()='51']//..//input")
+	public static WebElement salesInvoiceVoucherNo51;
+	
+	@FindBy(xpath = "(//td[text()='46']//..//input)[1]")
+	public static WebElement ExcessInStockVoucherNo46;
+	
+	@FindBy(xpath = "//td[text()='48']//..//input")
+	public static WebElement purchasesReturnsVoucherNo48;
+	
+	@FindBy(xpath = "//td[text()='50']//..//input")
+	public static WebElement salesReturnsVoucherNo50;
+	
+	@FindBy(xpath = "(//td[text()='2']//..//input)[1]")
+	public static WebElement deliverNotes1VoucherNo2;
+	
+	@FindBy(xpath = "(//td[text()='2']//..//input)[1]")
+	public static WebElement salesInvoice1VoucherNo2;
+	
+	@FindBy(xpath = "//td[text()='51']//..//input")
+	public static WebElement salesReturnsVoucherNo51;
+	
+	@FindBy(xpath = "//label[text()='Posting details']")
+	public static WebElement postingDetailsField;
+	
+	
+	
+	@FindBy(xpath="//div[@id='id_transactionentry_postingdetail_debit']//div[not(contains(@class,'row'))]")
+	public static List<WebElement>  postingDetailsDebitList; 
+	
+	
+	@FindBy(xpath="//*[@id='id_transactionentry_postingdetail_popup']/div/div/div[2]/div/div[2]/div[1]/div/div[1]")
+	public static List<WebElement>  postingDetailsDebitSecList_AccList;
+	
+	
+	@FindBy(xpath="//*[@id='id_transactionentry_postingdetail_credit']//div[not(contains(@class,'row'))]")
+	public static List<WebElement>  postingDetailsCreditList; 
+	
+	
+	@FindBy(xpath="//*[@id='id_transactionentry_postingdetail_popup']/div/div/div[2]/div/div[2]/div[2]/div/div[1]")
+	public static List<WebElement>  postingDetailsCreditSec_AccList; 
+	
+	@FindBy(xpath="//div[@id='id_transactionentry_postingdetail_debittotal']/b")
+	public static WebElement  postingDetailsDebitSum; 
+	    	  	
+	@FindBy(xpath="//div[@id='id_transactionentry_postingdetail_credittotal']/b")
+	public static WebElement  postingDetailsCreditSum; 
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	@FindBy(xpath = "//div[@id='id_transactionentry_postingdetail_debit']//div[1]//div[1]")
+	public static WebElement postingDetailsBatchName;
+	
+	@FindBy(xpath = "//div[@id='id_transactionentry_postingdetail_debit']//div[1]//div[2]")
+	public static WebElement postingDetailsBatchAmount;
+	
+	@FindBy(xpath = "//div[@id='id_transactionentry_postingdetail_debit']//div[2]//div[1]")
+	public static WebElement postingDetailsFifoName;
+	
+	@FindBy(xpath = "//div[@id='id_transactionentry_postingdetail_debit']//div[2]//div[2]")
+	public static WebElement postingDetailsFifoAmount;
+	
+	@FindBy(xpath = "//div[@id='id_transactionentry_postingdetail_debit']//div[3]//div[1]")
+	public static WebElement postingDetailsWaName;
+	
+	@FindBy(xpath = "//div[@id='id_transactionentry_postingdetail_debit']//div[3]//div[2]")
+	public static WebElement postingDetailsWaAmount;
+	
+	
+	@FindBy(xpath = "//span[@title='Close']")
+	public static WebElement postingDetailsCloseBtn;
 
 	@FindBy(xpath = "//a[@id='2015']")
 	public static WebElement salesInvoiceVoucher;
@@ -1433,6 +1550,12 @@ public class ElementRepository {
 	
 	@FindBy(xpath = "//*[@id='MasterGroup__101']")
 	public static WebElement accountDropdown;
+	
+	@FindBy(xpath = "//*[@id='MasterGroup__101_option']")
+	public static WebElement accountDropdown1;
+	
+	
+	
 	
 	@FindBy(xpath="//a[@id='500']/span")
 	public static WebElement  financialReportsLedger;
@@ -1476,7 +1599,7 @@ public class ElementRepository {
 	@FindBy(xpath="//span[@class='icon-menudots hiconright2']")
 	public static WebElement  toggleBtn;
 	
-	@FindBy(xpath="//*[@id='id_search_menu']/input")
+	@FindBy(xpath="//input[@id='id_menu_search_input']")
 	public static WebElement  homepageManuSearchField;
 	
 	@FindBy(xpath="//span[@id='2057']")
@@ -1496,6 +1619,25 @@ public class ElementRepository {
 
 	@FindBy(xpath = "//*[@id='id_transaction_entry_detail_table_body']/tr[1]/td[2]")
 	public static WebElement select1stRow_1stColumn;
+	
+	@FindBy(xpath = "//*[@id='id_transaction_entry_detail_table_body']/tr[1]/td[5]")
+	public static WebElement select1stRow_4thColumn;
+	
+	
+	@FindBy(xpath = "//*[@id='id_transaction_entry_detail_table_body']/tr[2]/td[5]")
+	public static WebElement select2ndRow_4thColumn;
+	
+	@FindBy(xpath = "//*[@id='id_transaction_entry_detail_table_body']/tr[3]/td[5]")
+	public static WebElement select3rdRow_4thColumn;
+	
+	@FindBy(xpath = "//*[@id='id_transaction_entry_detail_table_body']/tr[4]/td[5]")
+	public static WebElement select4thRow_4thColumn;
+	
+	@FindBy(xpath = "//*[@id='id_transaction_entry_detail_table_body']/tr[5]/td[5]")
+	public static WebElement select5thRow_4thColumn;
+	
+	@FindBy(xpath = "//*[@id='id_transaction_entry_detail_table_body']/tr[6]/td[5]")
+	public static WebElement select6thRow_4thColumn;
 
 	@FindBy(xpath = "//*[@id='id_transaction_entry_detail_table_body']/tr[2]/td[2]")
 	public static WebElement select2ndRow_1stColumn;
@@ -1526,9 +1668,51 @@ public class ElementRepository {
 
 	@FindBy(xpath = "//*[@id='id_transaction_entry_detail_table_body']/tr[1]/td[11]")
 	public static WebElement select1stRow_10thColumn;
+	
+	@FindBy(xpath = "//*[@id='id_transaction_entry_detail_table_body']/tr[1]/td[12]")
+	public static WebElement select1stRow_11thColumn;
+	
+	
+	@FindBy(xpath = "//*[@id='id_transaction_entry_detail_table_body']/tr[1]/td[14]")
+	public static WebElement select1stRow_13thColumn;
+	
+	@FindBy(xpath = "//*[@id='id_transaction_entry_detail_table_body']/tr[2]/td[14]")
+	public static WebElement select2ndRow_13thColumn;
+	
+	@FindBy(xpath = "//*[@id='id_transaction_entry_detail_table_body']/tr[3]/td[14]")
+	public static WebElement select3rdRow_13thColumn;
+	
+	
+	@FindBy(xpath = "//*[@id='id_transaction_entry_detail_table_body']/tr[3]/td[15]")
+	public static WebElement select3rdRow_14thColumn;
+	
+	@FindBy(xpath = "//*[@id='id_transaction_entry_detail_table_body']/tr[4]/td[15]")
+	public static WebElement select4thRow_14thColumn;
+	
+	
+	@FindBy(xpath = "//*[@id='id_transaction_entry_detail_table_body']/tr[5]/td[16]")
+	public static WebElement select5thRow_15thColumn;
+	
+	@FindBy(xpath = "//*[@id='id_transaction_entry_detail_table_body']/tr[6]/td[16]")
+	public static WebElement select6thRow_15thColumn;
+	
+	@FindBy(xpath="//*[@id='txtNewReference']")
+	public static WebElement  billRefNewRefTxt;
+	
+	@FindBy(xpath="//span[@class='icon-pick']")
+	public static WebElement  billRefPickIcon;		
+	
+	@FindBy(xpath="//span[@class='icon-ok']")
+	public static WebElement  billRefOkBtn;	
 
 	@FindBy(xpath = "//*[@id='id_transaction_entry_detail_table_body']/tr[1]/td[9]")
 	public static WebElement select1stRow_8thColumn;
+	
+	@FindBy(xpath = "//*[@id='id_transaction_entry_detail_table_body']/tr[1]/td[15]")
+	public static WebElement select1stRow_14thColumn;
+	
+	@FindBy(xpath = "//*[@id='id_transaction_entry_detail_table_body']/tr[2]/td[15]")
+	public static WebElement select2ndRow_14thColumn;
 
 	@FindBy(xpath = "(//button[@id='div_PICKFIFO'])[1]")
 	public static WebElement batchPickOnFIFOIcon;
@@ -1565,9 +1749,18 @@ public class ElementRepository {
 
 	@FindBy(xpath = "//*[@id='id_transaction_entry_detail_table_body']/tr[3]/td[12]")
 	public static WebElement select3rdRow_11thColumn;
+	
+	@FindBy(xpath = "//*[@id='id_transaction_entry_detail_table_body']/tr[3]/td[13]")
+	public static WebElement select3rdRow_12thColumn;
 
 	@FindBy(xpath = "//*[@id='id_transaction_entry_detail_table_body']/tr[3]/td[10]")
 	public static WebElement select3rdRow_9thColumn;
+	
+	@FindBy(xpath = "//*[@id='id_transaction_entry_detail_table_body']/tr[3]/td[16]")
+	public static WebElement select3rdRow_15thColumn;
+	
+	@FindBy(xpath = "//*[@id='id_transaction_entry_detail_table_body']/tr[4]/td[16]")
+	public static WebElement select4thRow_15thColumn;
 
 	@FindBy(xpath = "//*[@id='id_body_84']")
 	public static WebElement bin2Txt;
@@ -1580,9 +1773,16 @@ public class ElementRepository {
 
 	@FindBy(xpath = "//*[@id='id_transaction_entry_detail_table_body']/tr[4]/td[12]")
 	public static WebElement select4thRow_11thColumn;
+	
+	@FindBy(xpath = "//*[@id='id_transaction_entry_detail_table_body']/tr[4]/td[13]")
+	public static WebElement select4thRow_12thColumn;
 
 	@FindBy(xpath = "//*[@id='id_transaction_entry_detail_table_body']/tr[7]/td[12]")
 	public static WebElement select7thRow_11thColumn;
+	
+	
+	@FindBy(xpath = "//*[@id='id_transaction_entry_detail_table_body']/tr[7]/td[14]")
+	public static WebElement select7thRow_13thColumn;
 
 	@FindBy(xpath = "//*[@id='id_transaction_entry_detail_table_body']/tr[3]/td[09]")
 	public static WebElement select3rdRow_8thColumn;
@@ -1604,6 +1804,11 @@ public class ElementRepository {
 
 	@FindBy(xpath = "//*[@id='id_transaction_entry_detail_table_body']/tr[9]/td[13]")
 	public static WebElement select9thRow_12thColumn;
+	
+	@FindBy(xpath = "//*[@id='id_transaction_entry_detail_table_body']/tr[8]/td[14]")
+	public static WebElement select8thRow_13thColumn;
+	
+	
 
 	@FindBy(xpath = "//*[@id='id_transaction_entry_detail_table_body']/tr[6]/td[09]")
 	public static WebElement select6thRow_8thColumn;
@@ -1628,15 +1833,38 @@ public class ElementRepository {
 
 	@FindBy(xpath = "//*[@id='id_transaction_entry_detail_table_body']/tr[5]/td[8]")
 	public static WebElement select5thRow_AvgRate;
+	
+	
+	@FindBy(xpath = "//*[@id='id_transaction_entry_detail_table_body']/tr[5]/td[9]")
+	public static WebElement select5thRow_AvgRateExcess;
+	
+	
+	@FindBy(xpath = "//*[@id='id_transaction_entry_detail_table_body']/tr[5]/td[9]")
+	public static WebElement select5thRow_AvgRate1;
+	
+	@FindBy(xpath = "//*[@id='id_transaction_entry_detail_table_body']/tr[6]/td[9]")
+	public static WebElement select6thRow_AvgRate1;
+	
+	@FindBy(xpath = "//*[@id='id_transaction_entry_detail_table_body']/tr[5]/td[10]")
+	public static WebElement select5thRow_OverAllAvgRate1;
+	
+	@FindBy(xpath = "//*[@id='id_transaction_entry_detail_table_body']/tr[6]/td[10]")
+	public static WebElement select6thRow_OverAllAvgRate1;
 
 	@FindBy(xpath = "//*[@id='id_transaction_entry_detail_table_body']/tr[5]/td[9]")
 	public static WebElement select5thRow_OverAllAvgRate;
 
 	@FindBy(xpath = "//*[@id='id_transaction_entry_detail_table_body']/tr[6]/td[8]")
 	public static WebElement select6thRow_AvgRate;
+	
+	@FindBy(xpath = "//*[@id='id_transaction_entry_detail_table_body']/tr[6]/td[9]")
+	public static WebElement select6thRow_AvgRateExcess;
 
 	@FindBy(xpath = "//*[@id='id_transaction_entry_detail_table_body']/tr[8]/td[10]")
 	public static WebElement select8thRow_AvgRate;
+	
+	@FindBy(xpath = "//*[@id='id_transaction_entry_detail_table_body']/tr[7]/td[10]")
+	public static WebElement select7thRow_AvgRate;
 
 	@FindBy(xpath = "//*[@id='id_transaction_entry_detail_table_body']/tr[9]/td[10]")
 	public static WebElement select9thRow_AvgRate;
@@ -1646,9 +1874,14 @@ public class ElementRepository {
 
 	@FindBy(xpath = "//*[@id='id_transaction_entry_detail_table_body']/tr[8]/td[9]")
 	public static WebElement select8thRow_OverAllAvgRate;
+	
+	@FindBy(xpath = "//*[@id='id_transaction_entry_detail_table_body']/tr[7]/td[9]")
+	public static WebElement select7thRow_OverAllAvgRate;
 
 	@FindBy(xpath = "//*[@id='id_transaction_entry_detail_table_body']/tr[8]/td[4]")
 	public static WebElement select8thRow_AvailaleStock;
+	
+	
 
 	@FindBy(xpath = "//*[@id='id_transaction_entry_detail_table_body']/tr[1]/td[4]")
 	public static WebElement select1thRow_AvailaleStock;
@@ -1712,6 +1945,9 @@ public class ElementRepository {
 
 	@FindBy(xpath = "//input[@id='id_body_23']")
 	public static WebElement enterItemttxt;
+	
+	@FindBy(xpath = "//input[@id='id_body_12']")
+	public static WebElement purchaseAccountTxt;
 
 	@FindBy(xpath = "//input[@id='id_body_33555468']")
 	public static WebElement enterAvailableStocktxt;
@@ -1721,6 +1957,9 @@ public class ElementRepository {
 
 	@FindBy(xpath = "//input[@id='id_body_27']")
 	public static WebElement enterRatetxt;
+	
+	@FindBy(xpath = "//input[@id='id_body_33555487']")
+	public static WebElement priceBookrate;
 
 	@FindBy(xpath="//*[@id='id_transaction_entry_detail_table_body']/tr[1]/td[8]")
 	public static WebElement  select1stRow_7thColumn;
@@ -1922,15 +2161,29 @@ public class ElementRepository {
 
 	@FindBy(xpath = "//*[@id='id_transaction_entry_detail_table_body']/tr[5]/td[11]")
 	public static WebElement select5thRow_10thColumn;
+	
+	@FindBy(xpath = "//*[@id='id_transaction_entry_detail_table_body']/tr[5]/td[17]")
+	public static WebElement select5thRow_16thColumn;
+	
+	
+	@FindBy(xpath = "//*[@id='id_transaction_entry_detail_table_body']/tr[6]/td[17]")
+	public static WebElement select6thRow_16thColumn;
 
 	@FindBy(xpath = "//*[@id='id_transaction_entry_detail_table_body']/tr[6]/td[11]")
 	public static WebElement select6thRow_10thColumn;
 
 	@FindBy(xpath = "//*[@id='id_transaction_entry_detail_table_body']/tr[6]/td[7]")
 	public static WebElement select6thRow_ExcessStockOverAllAvgRate;
+	
+	@FindBy(xpath = "//*[@id='id_transaction_entry_detail_table_body']/tr[6]/td[8]")
+	public static WebElement select6thRow_ExcessStockOverAllAvgRate1;
 
 	@FindBy(xpath = "//*[@id='id_transaction_entry_detail_table_body']/tr[5]/td[7]")
 	public static WebElement select5thRow_ExcessStockOverAllAvgRate;
+	
+	
+	@FindBy(xpath = "//*[@id='id_transaction_entry_detail_table_body']/tr[5]/td[8]")
+	public static WebElement select5thRow_ExcessStockOverAllAvgRate1;
 
 	@FindBy(xpath = "//*[@id='id_transaction_entry_detail_table_body']/tr[2]/td[9]")
 	public static WebElement select2ndRow_8thColumn;
@@ -1967,18 +2220,36 @@ public class ElementRepository {
 
 	@FindBy(xpath = "//*[@id='id_transaction_entry_detail_table_body']/tr[7]/td[10]")
 	public static WebElement select7thRow_9thColumn;
+	
+	
+	
+	@FindBy(xpath = "//*[@id='id_transaction_entry_detail_table_body']/tr[7]/td[11]")
+	public static WebElement select7thRow_10thColumn;
+	
 
 	@FindBy(xpath = "//*[@id='id_transaction_entry_detail_table_body']/tr[8]/td[10]")
 	public static WebElement select8thRow_9thColumn;
+	
+	@FindBy(xpath = "//*[@id='id_transaction_entry_detail_table_body']/tr[8]/td[11]")
+	public static WebElement select8thRow_10thColumn;
 
 	@FindBy(xpath = "//*[@id='id_transaction_entry_detail_table_body']/tr[9]/td[11]")
 	public static WebElement select9thRow_10thColumn;
+	
+	@FindBy(xpath = "//*[@id='id_transaction_entry_detail_table_body']/tr[9]/td[12]")
+	public static WebElement select9thRow_11thColumn;
 
 	@FindBy(xpath = "//*[@id='id_transaction_entry_detail_table_body']/tr[10]/td[11]")
 	public static WebElement select10thRow_10thColumn;
+	
+	@FindBy(xpath = "//*[@id='id_transaction_entry_detail_table_body']/tr[10]/td[12]")
+	public static WebElement select10thRow_11thColumn;
 
 	@FindBy(xpath = "//*[@id='id_transaction_entry_detail_table_body']/tr[11]/td[11]")
 	public static WebElement select11thRow_10thColumn;
+	
+	@FindBy(xpath = "//*[@id='id_transaction_entry_detail_table_body']/tr[11]/td[12]")
+	public static WebElement select11thRow_11thColumn;
 
 	@FindBy(xpath = "//*[@id='id_transaction_entry_detail_table_body']/tr[9]/td")
 	public static List<WebElement> Row9ShortageInStockVoucherBodyList;
@@ -2015,6 +2286,12 @@ public class ElementRepository {
 
 	@FindBy(xpath = "//*[@id='id_transaction_entry_detail_table_body']/tr[5]/td[9]")
 	public static WebElement select5thRow_SalesReturnsAvgRate;
+	
+	@FindBy(xpath = "//*[@id='id_transaction_entry_detail_table_body']/tr[3]/td[9]")
+	public static WebElement select3rdRow_DeliveryNote1OverAllAvgRate;
+	
+	@FindBy(xpath = "//*[@id='id_transaction_entry_detail_table_body']/tr[3]/td[10]")
+	public static WebElement select3rdRow_DeliveryNote1AvgRate;
 
 	@FindBy(xpath = "//*[@id='id_transaction_entry_detail_table_body']/tr[5]/td[8]")
 	public static WebElement select5thRow_SalesReturnsOverallAvgRate;
@@ -2114,6 +2391,45 @@ public class ElementRepository {
 	
 	@FindBy(xpath = "//*[@id='selectAllMasters_']//..//span")
 	public static WebElement selectAllItemChkBox;
+	
+	
+
+	// Reports Table Col List
+	@FindBy(xpath = "//*[@id='dvReportDetails']//tr/td[6]")
+	public static List<WebElement> reportsCol6List;
+	
+	@FindBy(xpath = "//*[@id='dvReportDetails']//tr/td[7]")
+	public static List<WebElement> reportsCol7List;
+	
+	@FindBy(xpath = "//*[@id='dvReportDetails']//tr/td[9]")
+	public static List<WebElement> reportsCol9List;
+	
+	@FindBy(xpath = "//*[@id='dvReportDetails']//tr/td[10]")
+	public static List<WebElement> reportsCol10List;
+	
+	@FindBy(xpath = "//*[@id='dvReportDetails']//tr/td[11]")
+	public static List<WebElement> reportsCol11List;
+	
+	@FindBy(xpath = "//div[@id='id_search_menu']/input")   
+	public static WebElement homePageMainSearch;
+	
+	@FindBy(xpath = "//span[@id='535']")
+	public static WebElement balanceSheetElement;
+	
+	@FindBy(xpath = "//*[@id='idFilterCustomizeIcon']")
+	public static WebElement filterCustamizationBtn;
+	
+	@FindBy(xpath = "(//a[contains(text(),'Account')])[1]//..//i")
+	public static WebElement filterCustamizationAccountExpandBtn;
+	
+	@FindBy(xpath = "(//input[@id='5002'])[1]//../span")
+	public static WebElement filterCustamizationNameFiledCheckBox;
+	
+	@FindBy(xpath = "//input[@id='FOption_535_0_DefaultFilter_0']")
+	public static WebElement filterCustamizationAccountTxt;
+	
+	
+	
 
 	// Reports Table Row List
 	@FindBy(xpath = "(//tr[@id='trRender_0'])[1]/td")
@@ -2256,7 +2572,95 @@ public class ElementRepository {
 	
 	
 	
-	// BATCH NEGATIVE SCENARIOS ELEMENTS
+	// DESIGN WORKFLOW OPTIONS ELEMENTS
+	
+	@FindBy(xpath = "//button[contains(text(),'AR/AP')]")
+	public static WebElement PurchaseOrderMiscellaneous_ARAPExpandBtn;
+	
+	@FindBy(xpath = "//select[@id='misc_arapDueDate']")
+	public static WebElement PurchaseOrderMiscellaneous_DueDateDropdown;	
+	
+	@FindBy(xpath="//*[@id='mapWorkflow_GrdId_body']/tr[12]/td[2]")
+	public static WebElement baseFieldRow12;
+	
+	@FindBy(xpath="//*[@id='mapWorkflow_GrdId_body']/tr[15]/td[2]")
+	public static WebElement baseFieldRow15;
+	
+	@FindBy(xpath="//*[@id='mapWorkflow_GrdId_body']/tr[16]/td[2]")
+	public static WebElement baseFieldRow16;
+	
+	@FindBy(xpath="//input[@id='id_header_6']")
+	public static WebElement PurchaseOrder_DueDateTxt;
+	
+	@FindBy(xpath="//input[@id='id_header_4']")
+	public static WebElement  purchasesVoucherN_VendorAccTxt;
+	
+	@FindBy(xpath="//*[@id='id_transaction_entry_detail_table_body']/tr[1]/td")
+	public static List<WebElement> purchasevoucherN_Row1BodyList;
+	
+	@FindBy(xpath="//*[@id='id_transaction_entry_detail_table_body']/tr[2]/td")
+	public static List<WebElement> purchasevoucherN_Row2BodyList;
+	
+	@FindBy(xpath="//*[@id='id_transaction_entry_detail_table_body']/tr[3]/td")
+	public static List<WebElement> purchasevoucherN_Row3BodyList;
+	
+	@FindBy(xpath="//*[@id='id_transaction_entry_detail_table_body']/tr[4]/td")
+	public static List<WebElement> purchasevoucherN_Row4BodyList;
+	
+	@FindBy(xpath="//select[@id='ddlTolearenceType']")
+	public static WebElement designWorkflowSettingTab_ToleranceDropdown;
+	
+	@FindBy(xpath="(//td[text()='PurOrd:3'])[2]//..//input")
+	public static WebElement purchasevoucherN_WorkflowCheckboxBasedOnVoucher;
+	
+	@FindBy(xpath="//td[text()='PurOrd:3']//following::td[text()='STOCK ITEM']//..//INPUT")
+	public static WebElement purchasevoucherN_WorkflowCheckboxBasedOnVoucher1;
+	
+	
+	@FindBy(xpath="//td[text()='STD RATE COGS ITEM']//..//input")
+	public static WebElement purchasevoucherN_WorkflowCheckboxBasedOnItemType;
+	
+	@FindBy(xpath="//select[@id='cmbToleranceType']")
+	public static WebElement itemMaster_TolerenceDropdown;
+	
+	@FindBy(xpath="//td[contains(text(),'STOCK ITEM')]//..//input")
+	public static WebElement itemMaster_CheckBoxBasedOnItemName;
+	
+	@FindBy(xpath="//a[@id='btnClose']")
+	public static WebElement itemMaster_CloseBtn;
+	
+	@FindBy(xpath="//td[text()='PurOrd:4']//following::td[text()='STOCK ITEM']//..//INPUT")
+	public static WebElement purchasevouchervAT_WorkflowCheckboxBasedOnVoucher;
+	
+	@FindBy(xpath="//td[text()='STD RATE COGS ITEM']//..//input")
+	public static WebElement purchasevouchervAT_WorkflowCheckboxBasedOnVoucher1;
+	
+	@FindBy(xpath="(//td[text()='2'])[2]//..//input")
+	public static WebElement purchasevouchervAT_HomepageCheckboxBasedOnVoucherNumber;
+	
+	
+	@FindBy(xpath="(//td[text()='1'])[2]//..//input")
+	public static WebElement purchasevouchervAT_HomepageCheckboxBasedOnVoucherNumber1;
+	
+	@FindBy(xpath="(//td[text()='2'])[2]//..//input")
+	public static WebElement purchaseOrder_HomepageCheckboxBasedOnVoucherNumber;
+	
+	@FindBy(xpath="(//td[text()='5'])[2]//..//input")
+	public static WebElement purchasevouchervAT_HomepageCheckboxBasedOnVoucherNumber5;
+	
+	@FindBy(xpath="(//td[text()='PurOrd:5'])[2]//..//input")
+	public static WebElement purchasevouchervat_WorkflowCheckboxBasedOnVoucher5;
+	
+	@FindBy(xpath="//div[@id='id_search_menu']")
+	public static WebElement purchasevouchervat_MenuSearchTxt;
+	
+	
+	@FindBy(xpath="(//td[text()='PurOrd:5'])[2]")
+	public static WebElement purchasevouchervat_WorkflowVoucherNumber;
+	
+	
+	
+	
 	
 	
 	

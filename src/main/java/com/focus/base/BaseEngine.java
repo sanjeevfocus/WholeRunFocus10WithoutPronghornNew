@@ -9,8 +9,13 @@ import java.io.IOException;
 import java.lang.reflect.Method;
 import java.text.DateFormat;
 import java.text.SimpleDateFormat;
+import java.time.LocalDate;
+import java.time.ZoneId;
+import java.time.ZonedDateTime;
+import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
 import java.util.Calendar;
+import java.util.Collections;
 import java.util.Date;
 import java.util.HashMap;
 import java.util.HashSet;
@@ -26,6 +31,7 @@ import org.apache.poi.ss.usermodel.Row;
 import org.apache.poi.ss.usermodel.Sheet;
 import org.apache.poi.ss.usermodel.Workbook;
 import org.openqa.selenium.Alert;
+import org.openqa.selenium.By;
 import org.openqa.selenium.JavascriptExecutor;
 import org.openqa.selenium.Keys;
 import org.openqa.selenium.NoAlertPresentException;
@@ -56,9 +62,15 @@ import org.testng.annotations.Parameters;
 import org.testng.log4testng.Logger;
 import org.openqa.selenium.support.ui.WebDriverWait;
 
-import com.relevantcodes.extentreports.ExtentReports;
-import com.relevantcodes.extentreports.ExtentTest;
-import com.relevantcodes.extentreports.LogStatus;
+import com.aventstack.extentreports.ExtentReports;
+import com.aventstack.extentreports.ExtentTest;
+import com.aventstack.extentreports.Status;
+import com.aventstack.extentreports.markuputils.ExtentColor;
+import com.aventstack.extentreports.markuputils.MarkupHelper;
+import com.aventstack.extentreports.reporter.ExtentSparkReporter;
+//import com.relevantcodes.extentreports.ExtentReports;
+//import com.relevantcodes.extentreports.ExtentTest;
+//import com.relevantcodes.extentreports.LogStatus;
 import com.focus.Pages.LoginPage;
 import com.focus.repository.ElementRepository;
 import com.focus.supporters.ExcelReader;
@@ -71,7 +83,10 @@ public class BaseEngine extends ElementRepository{
 	private static WebDriver driver;
 	private static String baseDir;
 	private static String tcName;
-	private static ExtentReports extentReports;
+	//private static ExtentReports extentReports;
+	//private static ExtentTest extentTest;
+	
+	public static ExtentReports extentReports;
 	private static ExtentTest extentTest;
 	private static Logger logger;
 	private static WebDriverWait wait;
@@ -90,6 +105,7 @@ public class BaseEngine extends ElementRepository{
 
 	// private String xlfile="\\E:\\ZFocusAI\\TestData.xls";
 
+	
 	@Parameters("browser")
 	@BeforeSuite
 	public void openBrowser(@Optional("chrome") String browser) {
@@ -106,6 +122,24 @@ public class BaseEngine extends ElementRepository{
 			chromePrefs.put("safebrowsing.enabled", "true");
 			ChromeOptions options = new ChromeOptions();
 			options.setExperimentalOption("prefs", chromePrefs);
+			
+			
+			/*options.addArguments("--incognito");
+		
+			
+			// automation browser popup start
+			
+			options.setExperimentalOption("useAutomationExtension", false);
+			options.setExperimentalOption("excludeSwitches",Collections.singletonList("enable-automation"));
+			
+			// automation browser popup end
+			 	
+			*/			
+			
+			
+			
+			
+			
 			DesiredCapabilities cap = DesiredCapabilities.chrome();
 			cap.setCapability(CapabilityType.ACCEPT_SSL_CERTS, true);
 			cap.setCapability(ChromeOptions.CAPABILITY, options);
@@ -147,7 +181,9 @@ public class BaseEngine extends ElementRepository{
 		logger = Logger.getLogger(BaseEngine.class);
 
 		getLogger().info("Currently Executing Test Case Name is : " + tcName);
-		extentTest = extentReports.startTest(tcName);
+		//extentTest = extentReports.startTest(tcName);
+		
+		extentTest =extentReports.createTest(tcName);
 
 		System.out.println("This Is Before Method Execution And Trying To Executing The Method: " + tcName);
 		// Excel Update is Written as below
@@ -164,7 +200,10 @@ public class BaseEngine extends ElementRepository{
 			res = "Pass";
 			getLogger().info("Test Case is Passed : " + tcName);
 			// excelReader.setCellData(xlfile, "Sheet3", 0, 0, res);
-			extentTest.log(LogStatus.PASS, "Test Case is Passed  : " + tcName);
+			//ExtentTest.log(LogStatus.PASS, "Test Case is Passed  : " + tcName);
+			
+			extentTest.log(Status.PASS, MarkupHelper.createLabel(result.getName()+" PASSED ", ExtentColor.GREEN));			
+			
 			System.out.println("Pass : Test Case is Passed from after Method : " + tcName);
 		}
 
@@ -172,7 +211,9 @@ public class BaseEngine extends ElementRepository{
 			res = "Fail";
 			getLogger().info("Test Case is Failed : " + tcName + "So Taking the Screenshot");
 			// excelReader.setCellData(xlfile, "Sheet3", 0, 1, res);
-			extentTest.log(LogStatus.FAIL, "Test Case is Failed : " + tcName);
+			//extentTest.log(LogStatus.FAIL, "Test Case is Failed : " + tcName);
+			extentTest.log(Status.FAIL, MarkupHelper.createLabel(result.getName()+" FAILED ", ExtentColor.RED));
+			extentTest.fail(result.getThrowable());
 			ScreenshotUtility.screenshot();
 			System.out.println("Fail : Test Case Is Failed After Method Execution : " + tcName);
 			// System.out.println("Log Message:: @AfterMethod:
@@ -183,14 +224,16 @@ public class BaseEngine extends ElementRepository{
 			res = "Skip";
 			getLogger().info("Test Case is Skipped : " + tcName + "So Taking the Screenshot");
 			// excelReader.setCellData(xlfile, "Sheet3", 0, 2, res);
-			extentTest.log(LogStatus.SKIP, "Test Case is Skipped : " + tcName);
+			//extentTest.log(LogStatus.SKIP, "Test Case is Skipped : " + tcName);
+			extentTest.log(Status.SKIP, MarkupHelper.createLabel(result.getName()+" SKIPPED ", ExtentColor.ORANGE));
+			extentTest.skip(result.getThrowable());
 			ScreenshotUtility.screenshot();
 			System.out.println("Skip : Test Case Is Skipped After Method Execution : " + tcName);
 		}
 
 	}
 
-	//@AfterSuite
+	@AfterSuite
 	public void closeBrowser() {
 		if (driver == null) {
 			getLogger().info("Driver is pointing to Null : @AfterSuite");
@@ -202,14 +245,20 @@ public class BaseEngine extends ElementRepository{
 
 	@BeforeTest
 	public void intialiseReports() {
-		extentReports = new ExtentReports(baseDir + "\\reports\\FocusAutomationReport.html");
-		extentReports.assignProject("FocusAI");
+		//extentReports = new ExtentReports(baseDir + "\\reports\\FocusAutomationReport.html");
+		//extentReports = new ExtentReports(baseDir +"\\reports\\"+getCurrentDateFormatWithTime()+"---FocusAutomationReport.html");
+		//extentReports.assignProject("FocusAI");
+		
+		extentReports 		=new ExtentReports();
+	
+		ExtentSparkReporter spark=new ExtentSparkReporter(baseDir +"\\reports\\"+getCurrentDateFormatWithTime()+"---FocusAutomationReport.html");
+		extentReports.attachReporter(spark);
 	}
 
 	@AfterTest
 	public void generateReports() {
 		extentReports.flush();
-		extentReports.endTest(extentTest);
+		//extentReports.endTest(extentTest);
 	}
 
 	public static String getTCName() {
@@ -283,6 +332,21 @@ public class BaseEngine extends ElementRepository{
 		return wait;
 
 	}
+	
+	public static String getCurrentDateFormatWithTime() {
+		
+		//String timeStamp = new SimpleDateFormat("ddMMyyyy_HHmmss").format(Calendar.getInstance().getTime());
+		String timeStamp = new SimpleDateFormat("MMM"+" "+"dd"+" "+"yyyy"+" "+"HH"+" "+"mm").format(Calendar.getInstance().getTime());
+
+		System.out.println(timeStamp );
+		return timeStamp;
+		/*Date date = Calendar.getInstance().getTime();
+		DateFormat dateFormat = new SimpleDateFormat("M/d/yyyy");
+		String strDate = dateFormat.format(date);
+		// System.out.println(strDate);
+		return strDate;*/
+
+	}
 
 	public static Wait getFluentWebDriverWait() {
 		Wait<WebDriver> wait = new FluentWait<WebDriver>(driver).withTimeout(40, TimeUnit.SECONDS)
@@ -334,6 +398,105 @@ public class BaseEngine extends ElementRepository{
 		return strDate;
 
 	}
+	
+	public void currentTimeDateAndDayWithPM()
+	{
+		
+		ZonedDateTime now = ZonedDateTime.now(ZoneId.systemDefault());
+		DateTimeFormatter formatter = DateTimeFormatter.ofPattern("EEEE, MMMM dd, yyyy HH:mm:ss a");
+
+        // 3. Format the ZonedDateTime object into a string
+        String formattedDateTime = now.format(formatter);
+
+        // 4. Print the result
+        System.out.println("Current Date and Time: " + formattedDateTime);
+		
+	}
+	
+	
+	public String addingDays(int i)
+	{
+		LocalDate futureDate = LocalDate.now().plusDays(i);		
+	     DateTimeFormatter formatter = DateTimeFormatter.ofPattern("dd/MM/yyyy");
+	     String dateStr = futureDate.format(formatter);	     
+	     System.out.println("after adding "+i+" days  :"+ dateStr);
+		return dateStr;
+
+	}
+	
+	public String addingWeeks(int i)
+	{
+		LocalDate futureDate = LocalDate.now().plusWeeks(i);		
+	     DateTimeFormatter formatter = DateTimeFormatter.ofPattern("dd/MM/yyyy");
+	     String dateStr = futureDate.format(formatter);	     
+	     System.out.println("after adding "+i+" Weeks  :"+ dateStr);
+		return dateStr;
+
+	}
+	
+	public String addingMonths(int i)
+	{
+		LocalDate futureDate = LocalDate.now().plusMonths(i);		
+	     DateTimeFormatter formatter = DateTimeFormatter.ofPattern("dd/MM/yyyy");
+	     String dateStr = futureDate.format(formatter);	     
+	     System.out.println("after adding "+i+" Months  :"+ dateStr);
+		return dateStr;
+
+	}
+	
+	public String addingYears(int i)
+	{
+		LocalDate futureDate = LocalDate.now().plusYears(i);		
+	     DateTimeFormatter formatter = DateTimeFormatter.ofPattern("dd/MM/yyyy");
+	     String dateStr = futureDate.format(formatter);
+	     System.out.println("after adding "+i+" Years  :"+ dateStr);
+		return dateStr;
+	     
+
+	}
+	
+	public String minusDays(int i)
+	{
+		LocalDate futureDate = LocalDate.now().minusDays(i);	
+	     DateTimeFormatter formatter = DateTimeFormatter.ofPattern("dd/MM/yyyy");
+	     String dateStr = futureDate.format(formatter);
+	     System.out.println("after removing "+i+" days  :"+ dateStr);
+		return dateStr;
+
+	}
+	
+	
+	public String minusWeeks(int i)
+	{
+		LocalDate futureDate = LocalDate.now().minusWeeks(i);	
+	     DateTimeFormatter formatter = DateTimeFormatter.ofPattern("dd/MM/yyyy");
+	     String dateStr = futureDate.format(formatter);
+	     System.out.println("after removing "+i+" weeks  :"+ dateStr);
+		return dateStr;
+
+	}
+	
+	public String minusMoths(int i)
+	{
+		LocalDate futureDate = LocalDate.now().minusMonths(i);	
+	     DateTimeFormatter formatter = DateTimeFormatter.ofPattern("dd/MM/yyyy");
+	     String dateStr = futureDate.format(formatter);
+	     System.out.println("after removing "+i+" Months  :"+ dateStr);
+		return dateStr;
+
+	}
+	
+	public String minusYears(int i)
+	{
+		LocalDate futureDate = LocalDate.now().minusYears(i);	
+	     DateTimeFormatter formatter = DateTimeFormatter.ofPattern("dd/MM/yyyy");
+	     String dateStr = futureDate.format(formatter);
+	     System.out.println("after removing "+i+" Years  :"+ dateStr);
+		return dateStr;
+
+	}
+	
+	
 
 	public static String getTextByJs(WebElement element) { // for only getText (Individual text only)
 		
@@ -348,14 +511,60 @@ public class BaseEngine extends ElementRepository{
 		js.executeScript("arguments[0].click();", element);
 
 	}
+	
+	
 
 	public static void click(WebElement element) {
+		
+		
 
 		new WebDriverWait(getDriver(), 50).until(ExpectedConditions.elementToBeClickable(element));
 
 		element.click();
 	}
+	
+	public static void handleComboBoxUsingByProp(By element, By purchasesAccComboList2, String Value) throws InterruptedException 
+	{
+		Thread.sleep(1200);
+		getDriver().findElement(element).sendKeys(Keys.SPACE);
+		
+		int warehouseCount = getDriver().findElements(purchasesAccComboList2).size();
 
+		System.out.println("Warehouse List Size: " + warehouseCount);
+
+		for (int i = 0; i < warehouseCount; i++) {
+			String warehouse = getDriver().findElements(purchasesAccComboList2).get(i).getText();
+
+			if (warehouse.equalsIgnoreCase(Value)) {
+				getDriver().findElements(purchasesAccComboList2).get(i).click();
+				getDriver().findElement(element).sendKeys(Keys.TAB);
+				break;
+			}
+		}
+	}
+
+	public static void handleComboBox(WebElement element, List<WebElement> ComboBoxList, String Value) throws InterruptedException 
+	{
+		Thread.sleep(1200);
+		element.sendKeys(Keys.SPACE);
+		
+		int warehouseCount = ComboBoxList.size();
+
+		System.out.println("Warehouse List Size: " + warehouseCount);
+
+		for (int i = 0; i < warehouseCount; i++) {
+			String warehouse = ComboBoxList.get(i).getText();
+
+			if (warehouse.equalsIgnoreCase(Value)) {
+				ComboBoxList.get(i).click();
+				element.sendKeys(Keys.TAB);
+				break;
+			}
+		}
+	}
+	
+	
+	
 	public static void enterText(WebElement element, String Value) {
 
 		new WebDriverWait(getDriver(), 50).until(ExpectedConditions.elementToBeClickable(element));
@@ -370,11 +579,26 @@ public class BaseEngine extends ElementRepository{
 		return element.getText();
 	}
 
-	public static void clearValueFromTextBox(WebElement element) {
+	public static void clearValueFromTextBox(WebElement element) throws InterruptedException {
 
 		new WebDriverWait(getDriver(), 50).until(ExpectedConditions.elementToBeClickable(element));
+		
+		element.sendKeys(Keys.CONTROL,"a");
+		Thread.sleep(1500);
+		element.sendKeys(Keys.BACK_SPACE);
+		Thread.sleep(1000);
+	}
+	
+	public static void copyTheValueFromTextBox(WebElement element) throws InterruptedException {
 
-		element.clear();
+		new WebDriverWait(getDriver(), 50).until(ExpectedConditions.elementToBeClickable(element));		
+		
+		element.sendKeys(Keys.CONTROL,"a");
+		Thread.sleep(1500);
+		element.sendKeys(Keys.CONTROL,"c");
+		Thread.sleep(1000);
+
+		//element.clear();
 	}
 
 	public static void tab(WebElement element) {
@@ -389,15 +613,90 @@ public class BaseEngine extends ElementRepository{
 		JavascriptExecutor js = (JavascriptExecutor) getDriver();
 		js.executeScript("arguments[0].scrollIntoView();", element);
 	}
+	public static void IsVisible(WebElement element) throws InterruptedException {
+		//highlightElement(element);
+		
+		Thread.sleep(1500);
+		new WebDriverWait(getDriver(), 50).until(ExpectedConditions.visibilityOf(element));	
+		//new WebDriverWait(getDriver(), 50).until(ExpectedConditions.);	
+		System.err.println("element is visible");
+	}
+	
+	
+	
+	
+	
+	public static void IsEnabled(WebElement element) throws InterruptedException {
+		
+		Thread.sleep(1000);
+		
+		while(element.isEnabled()==false) 
+		{
+			Thread.sleep(1200);
+			System.out.println(element.isEnabled());
+		}
+		System.out.println("Element is enabled");	
+	}
+	
+	public static void checkLoginToSelectedCompany(String cname,String username,String Password) throws InterruptedException
+	{
+		  Thread.sleep(3000);
+		     
+		     LoginPage lp= new LoginPage(getDriver());
+		     
+		     lp.enterUserName(username);
+		     
+		     lp.enterPassword(Password);
+		     
+				String compname = cname;
 
+				Select oSelect = new Select(companyDropDownList);
+
+				List<WebElement> elementCount = oSelect.getOptions();
+
+				int cqSize = elementCount.size();
+
+				System.out.println("CompanyDropdownList Count :" + cqSize);
+
+				int i;
+
+				for (i = 0; i < elementCount.size(); i++) {
+
+					elementCount.get(i).getText();
+
+					String optionName = elementCount.get(i).getText();
+					if (optionName.toUpperCase().startsWith(compname.toUpperCase())) {
+						System.out.println("Logined Company" + elementCount.get(i).getText());
+						elementCount.get(i).click();
+					}
+
+				}
+
+				Thread.sleep(2000);
+
+				lp.clickOnSignInBtn();
+				Thread.sleep(2000);
+				
+				
+	}
 	
 	
+public static String activeElement() {
+		
+		WebElement actualElement =getDriver().switchTo().activeElement();
+		 String actActiveElement  =actualElement.getAttribute("id");
+		 
+		 return actActiveElement;
+
+	}
 	public static String getMonth() {
 		DateFormat dateFormat = new SimpleDateFormat("MMMM");
 		Calendar cal = Calendar.getInstance();
 		// System.out.println(dateFormat.format(cal.getTime()));
 		return dateFormat.format(cal.getTime());
 	}
+	
+	
 
 	public static void dropDown(WebElement element, String value) {
 
@@ -417,7 +716,7 @@ public class BaseEngine extends ElementRepository{
 
 	}
 
-	public void contextClick(WebElement element) {
+	public static void contextClick(WebElement element) {
 
 		try {
 			Actions action = new Actions(getDriver()).contextClick(element);
@@ -448,6 +747,43 @@ public class BaseEngine extends ElementRepository{
 		} catch (Exception e) {
 			System.out.println("Element " + element + " was not clickable " + e.getStackTrace());
 		}
+	}
+
+	public static void ProghornRestart(String CompanyCode) throws AWTException, InterruptedException
+
+	{
+
+		Robot robot = new Robot();
+		robot.keyPress(KeyEvent.VK_CONTROL);
+		robot.keyPress(KeyEvent.VK_T);
+		robot.keyRelease(KeyEvent.VK_CONTROL);
+		robot.keyRelease(KeyEvent.VK_T);
+
+		Thread.sleep(4000);
+
+		ArrayList<String> openTabs = new ArrayList<String>(getDriver().getWindowHandles());
+
+		System.out.println("openTabs" + openTabs);
+
+		getDriver().switchTo().window(openTabs.get(0));
+
+		getDriver().switchTo().window(openTabs.get(1));
+
+//getDriver().get("http://localhost:8011/closecompany?coid=0D0");
+
+		getDriver().get("http://localhost:8011/closecompany?coid=" + CompanyCode + "");
+
+		Thread.sleep(6000);
+
+		getDriver().switchTo().window(openTabs.get(1));
+		Thread.sleep(2500);
+
+		getDriver().switchTo().window(openTabs.get(1)).close();
+		Thread.sleep(2000);
+
+		getDriver().switchTo().window(openTabs.get(0));
+		Thread.sleep(2500);
+
 	}
 	
 	
@@ -738,6 +1074,170 @@ public  static void reLogin1(String userName, String passWord) throws EncryptedD
 	System.out.println("Signing");
 }
 
+
+public  static void reLogin2(String userName, String passWord) throws EncryptedDocumentException, InvalidFormatException, IOException, InterruptedException {
+	
+	//excelReader = new ExcelReader(POJOUtility.getExcelPath());
+
+	Thread.sleep(3000);
+	click(userNameDisplayLogo);
+	Thread.sleep(1000);
+	click(logoutOption);
+	Thread.sleep(3000);
+
+	//String unamelt = excelReader.getCellData(xlSheetName, 102, 5);
+
+	//String pawslt = excelReader.getCellData(xlSheetName, 103, 5);
+
+	LoginPage.enterUserName(userName);
+	LoginPage.enterPassword(passWord);
+
+	/*Select company = new Select(companyDropDownList);
+	company.selectByValue("36");
+	Thread.sleep(2000);
+
+	LoginPage.clickOnSignInBtn();
+	
+	try {
+		
+		if(loginPageErrorMesg.isDisplayed())
+		{
+			
+			enterText(username, userName);
+			enterText(password, passWord);
+			Select company1 = new Select(companyDropDownList);
+			company1.selectByValue("36");
+			Thread.sleep(2000);
+			click(signIn);
+		}
+		
+	} catch (Exception e) {
+		
+		System.err.println("Error Message NOT Found or NOT Clickable");
+	System.err.println(e.getMessage());
+
+	String Exception = e.getMessage();
+
+	}*/
+
+	String compname="TESTING COGS";
+
+	Select oSelect = new Select(companyDropDownList);
+
+	List <WebElement> elementCount = oSelect.getOptions();
+
+	int cqSize = elementCount.size();
+
+	System.out.println("CompanyDropdownList Count :"+cqSize);
+
+	int i;
+
+	for(i=0; i<elementCount.size(); i++) 
+	{
+
+		elementCount.get(i).getText();
+
+		String optionName = elementCount.get(i).getText();
+		if(optionName.toUpperCase().startsWith(compname.toUpperCase()))
+		{
+			System.out.println("q"+elementCount.get(i).getText());
+			elementCount.get(i).click();
+		}
+	}
+
+
+	Thread.sleep(2000);
+	
+	
+
+	Thread.sleep(2000);
+	LoginPage.clickOnSignInBtn();
+
+	System.out.println("Signing");
+}
+
+
+public  static void reLogin3(String userName, String passWord) throws EncryptedDocumentException, InvalidFormatException, IOException, InterruptedException {
+	
+	//excelReader = new ExcelReader(POJOUtility.getExcelPath());
+
+	Thread.sleep(3000);
+	click(userNameDisplayLogo);
+	Thread.sleep(1000);
+	click(logoutOption);
+	Thread.sleep(3000);
+
+	//String unamelt = excelReader.getCellData(xlSheetName, 102, 5);
+
+	//String pawslt = excelReader.getCellData(xlSheetName, 103, 5);
+
+	LoginPage.enterUserName(userName);
+	LoginPage.enterPassword(passWord);
+
+	/*Select company = new Select(companyDropDownList);
+	company.selectByValue("36");
+	Thread.sleep(2000);
+
+	LoginPage.clickOnSignInBtn();
+	
+	try {
+		
+		if(loginPageErrorMesg.isDisplayed())
+		{
+			
+			enterText(username, userName);
+			enterText(password, passWord);
+			Select company1 = new Select(companyDropDownList);
+			company1.selectByValue("36");
+			Thread.sleep(2000);
+			click(signIn);
+		}
+		
+	} catch (Exception e) {
+		
+		System.err.println("Error Message NOT Found or NOT Clickable");
+	System.err.println(e.getMessage());
+
+	String Exception = e.getMessage();
+
+	}*/
+
+	String compname="Maintain quantity overall and value overall";
+
+	Select oSelect = new Select(companyDropDownList);
+
+	List <WebElement> elementCount = oSelect.getOptions();
+
+	int cqSize = elementCount.size();
+
+	System.out.println("CompanyDropdownList Count :"+cqSize);
+
+	int i;
+
+	for(i=0; i<elementCount.size(); i++) 
+	{
+
+		elementCount.get(i).getText();
+
+		String optionName = elementCount.get(i).getText();
+		if(optionName.toUpperCase().startsWith(compname.toUpperCase()))
+		{
+			System.out.println("q"+elementCount.get(i).getText());
+			elementCount.get(i).click();
+		}
+	}
+
+
+	Thread.sleep(2000);
+	
+	
+
+	Thread.sleep(2000);
+	LoginPage.clickOnSignInBtn();
+
+	System.out.println("Signing");
+}
+
 public static String checkValidationMessage(String ExpMessage) throws InterruptedException, EncryptedDocumentException, InvalidFormatException, IOException
 {
 	   Thread.sleep(2000);
@@ -842,7 +1342,7 @@ public static void ScrollIntoView(WebElement element)
 
 
 
-public void doubleClick(WebElement element) 
+	public void doubleClick(WebElement element) 
 {
 
 		try 
